@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"lotto-saving","name":"로또 대신 저축","nameEn":"Save Instead of Lotto","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.lotto_saving","tossUrl":"","playQrUrl":"/assets/img/play-qr/lotto-saving.png","tossQrUrl":"/assets/img/toss-qr/lotto-saving.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/lotto-saving/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0f1512" />
+    <title>로또 대신 저축</title>
+    <script type="module" crossorigin src="./assets/index-DUdnMIzN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CVvEK_84.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- ===== 홈(비교) — 이 앱의 후크는 "로또 샀다면 vs 저축했다면" 한 장이다. 첫 화면에서 바로 보인다. ===== -->
+      <section class="screen active" data-screen="home">
+        <header class="topbar">
+          <img class="topbar-icon" src="./icon.png" alt="" />
+          <span class="topbar-title" data-i18n="appName">로또 대신 저축</span>
+          <button type="button" class="topbar-btn" id="btn-settings" aria-label="설정">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            <span data-i18n="btnSettings">설정</span>
+          </button>
+        </header>
+
+        <!-- Play 의 '🔔 알림' 칩 자리(push-consent 가 홈 직계 .opts 에 붙인다). 비어 있으면 CSS 가 숨긴다. -->
+        <div class="opts"></div>
+
+        <!-- 비교 카드 -->
+        <div class="hero" id="hero">
+          <p class="hero-eyebrow" id="hero-eyebrow"></p>
+          <h2 class="hero-title" data-i18n="heroTitle">매주 로또 대신 저축했다면</h2>
+
+          <div class="vs">
+            <div class="vs-col lotto">
+              <span class="vs-label" data-i18n="vsLottoLabel">로또 샀다면</span>
+              <span class="vs-value" id="vs-lotto-value">-</span>
+              <span class="vs-sub" id="vs-lotto-sub"></span>
+            </div>
+            <div class="vs-divider"><span>VS</span></div>
+            <div class="vs-col saving">
+              <span class="vs-label" data-i18n="vsSavingLabel">저축했다면</span>
+              <span class="vs-value" id="vs-saving-value">-</span>
+              <span class="vs-sub" id="vs-saving-sub"></span>
+            </div>
+          </div>
+
+          <div class="bars" id="bars"></div>
+
+          <p class="verdict" id="verdict"></p>
+          <p class="hero-note" id="hero-note" hidden></p>
+        </div>
+
+        <!-- 숫자를 움직이는 두 개의 손잡이 — 기간 · 게임 수 -->
+        <div class="knob">
+          <span class="knob-label" data-i18n="rangeLabel">기간</span>
+          <div class="chips" id="chips-range"></div>
+        </div>
+        <div class="knob">
+          <span class="knob-label" data-i18n="gameCountLabel">매주 게임 수</span>
+          <div class="chips" id="chips-games"></div>
+          <div class="rate-row games-input-row">
+            <input class="text-input" id="games-input" type="number" inputmode="numeric" min="1" max="100" placeholder="직접 입력(1~100)" />
+            <button type="button" class="btn secondary small" id="btn-games-apply" data-i18n="rangeApply">적용</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn" id="btn-share-result" data-i18n="btnShareResult">이 결과 공유하기</button>
+        </div>
+
+        <!-- 내 번호 스트립 — 누르면 내 번호 탭으로 -->
+        <button type="button" class="card week-strip" id="mine-strip">
+          <div class="week-strip-head">
+            <span class="week-strip-title" id="mine-strip-title"></span>
+          </div>
+          <div class="ball-row sm" id="mine-strip-balls"></div>
+          <span class="week-strip-sub" id="mine-strip-sub"></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+
+        <p class="fine" data-i18n="disclaimerSim">
+          실제 복권 구매가 아닌 시뮬레이션이에요. 등수는 동행복권 공식 발표 번호로 대조하고, 1~3등 당첨금은 장기 평균
+          추정치예요.
+        </p>
+        <p class="fine" data-i18n="investmentDisclaimer">
+          금리는 직접 정한 가정값이며 실제 수익을 보장하지 않아요. 특정 금융상품을 추천하지 않습니다.
+        </p>
+
+        <div class="promo" id="promo-home"></div>
+      </section>
+
+      <!-- ===== 내 번호 — 저장한 번호마다 "2002년부터 매주 샀다면 몇 등 몇 번" ===== -->
+      <section class="screen" data-screen="mine">
+        <header class="topbar">
+          <span class="topbar-title" data-i18n="tabMine">내 번호</span>
+          <span class="topbar-meta" id="mine-count"></span>
+          <button type="button" class="topbar-btn accent" id="btn-add-set">
+            <span aria-hidden="true">＋</span><span data-i18n="btnAddSet">번호 추가</span>
+          </button>
+        </header>
+
+        <p class="fine left" id="mine-intro"></p>
+        <button type="button" class="btn wide" id="btn-mine-unlock" data-i18n="btnMineUnlock" hidden>
+          광고 보고 내 번호 성적 보기
+        </button>
+        <div id="mine-list"></div>
+        <p class="fine" data-i18n="mineNote">
+          모든 회차에 매주 1게임(1,000원)씩 이 번호로 샀다고 가정한 결과예요. 1~3등 당첨금은 장기 평균 추정치예요.
+        </p>
+      </section>
+
+      <!-- ===== 번호 추가(서브 화면) ===== -->
+      <section class="screen" data-screen="pick">
+        <header class="topbar">
+          <button type="button" class="icon-btn" id="btn-pick-back" aria-label="뒤로">←</button>
+          <span class="topbar-title" data-i18n="pickTitle">번호 추가</span>
+        </header>
+
+        <div class="card pick-card">
+          <div class="ball-row slots" id="pick-slots"></div>
+          <div class="num-grid" id="num-grid"></div>
+          <div class="pick-actions">
+            <button type="button" class="btn secondary small" id="btn-auto" data-i18n="btnAuto">자동 뽑기</button>
+            <button type="button" class="btn secondary small" id="btn-clear-pick" data-i18n="btnClearPick">지우기</button>
+          </div>
+        </div>
+
+        <div class="error" id="pick-error" hidden></div>
+        <button type="button" class="btn wide" id="btn-save-set" data-i18n="btnSaveSet">이 번호 저장</button>
+        <p class="fine" data-i18n="pickNote">
+          저장한 번호는 2002년 1회부터 지금까지 매주 샀다면 몇 등을 몇 번 맞았을지 대조해 드려요. 실제로 복권을 구매하지는
+          않아요.
+        </p>
+      </section>
+
+      <!-- 하단 탭바: position:fixed 를 쓰지 않는다 — #app 이 이미 --banner-h 만큼 줄어든
+           높이라 flex 자식으로 두면 저절로 배너 위에 놓인다. -->
+      <nav class="tabbar" id="tabbar">
+        <button type="button" class="tab active" data-tab="home">
+          <span class="tab-ico" id="tab-ico-home"></span>
+          <span data-i18n="tabHome">비교</span>
+        </button>
+        <button type="button" class="tab" data-tab="mine">
+          <span class="tab-ico" id="tab-ico-mine"></span>
+          <span data-i18n="tabMine">내 번호</span>
+        </button>
+      </nav>
+
+      <!-- 설정 시트: 금리·게임 수·단리/복리·세금·시작 회차 -->
+      <div class="mini-sheet" id="settings-sheet" hidden>
+        <div class="mini-sheet-body ls-sheet-body left">
+          <h3 data-i18n="settingsTitle">설정</h3>
+
+          <label class="field">
+            <span data-i18n="rateLabel">적금 연이율(가정)</span>
+            <div class="rate-row">
+              <input class="text-input" id="rate-input" type="number" inputmode="decimal" step="0.1" min="0" max="30" />
+              <span class="unit">%</span>
+            </div>
+          </label>
+
+          <div class="field">
+            <span data-i18n="gameCountLabel">매주 게임 수</span>
+            <div class="chips" id="chips-games-settings"></div>
+            <div class="rate-row">
+              <input class="text-input" id="games-input-settings" type="number" inputmode="numeric" min="1" max="100" placeholder="직접 입력(1~100)" />
+              <button type="button" class="btn secondary small" id="btn-games-apply-settings" data-i18n="rangeApply">적용</button>
+            </div>
+            <p class="fine left" id="games-note-settings"></p>
+            <p class="fine left" data-i18n="gamesLegalNote">1인당 1회 구매 한도가 10만 원(100게임)이라 100게임까지만 계산해요.</p>
+          </div>
+
+          <div class="field">
+            <span data-i18n="modeLabel">이자 방식</span>
+            <div class="chips" id="chips-mode"></div>
+          </div>
+
+          <div class="field">
+            <span data-i18n="taxTitle">세금</span>
+            <div class="chips" id="chips-tax"></div>
+          </div>
+
+          <div class="field">
+            <span data-i18n="startRoundLabel">시작 회차 직접 입력</span>
+            <div class="rate-row">
+              <input
+                class="text-input"
+                id="range-custom-input"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                data-i18n-placeholder="rangeCustomPlaceholder"
+                placeholder="예: 1000"
+              />
+              <button type="button" class="btn secondary small" id="btn-range-apply" data-i18n="rangeApply">적용</button>
+            </div>
+            <p class="fine left" id="range-summary"></p>
+          </div>
+
+          <p class="fine left" data-i18n="assumptionNote">
+            매주 초 납입 · 연이율 ÷ 52를 주 이자율로 계산해요. 실제 상품 금리가 아니라 직접 정한 가정값이에요.
+          </p>
+          <button type="button" class="btn secondary" id="btn-settings-close" data-i18n="close">닫기</button>
+        </div>
+      </div>
+
+      <!-- 광고 안내 시트(전체 기간 열기) — 광고가 언제 나오는지 먼저 알린다 -->
+      <div class="mini-sheet" id="unlock-sheet" hidden>
+        <div class="mini-sheet-body ls-sheet-body">
+          <h3 data-i18n="unlockTitle">5년 넘는 기간 보기</h3>
+          <p class="dim" data-i18n="unlockBody">광고를 한 번 보면 이 기기에서 계속 열려 있어요.</p>
+          <button type="button" class="btn" id="btn-unlock-ad" data-i18n="unlockCta">광고 보고 열기</button>
+          <button type="button" class="btn secondary" id="btn-unlock-cancel" data-i18n="later">다음에</button>
+        </div>
+      </div>
+
+      <div class="mini-toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

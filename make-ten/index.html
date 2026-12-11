@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"make-ten","name":"10 만들기","nameEn":"Make Ten","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.make_ten","tossUrl":"https://fadongkwon.com/toss/make-ten/","playQrUrl":"/assets/img/play-qr/make-ten.png","tossQrUrl":"/assets/img/toss-qr/make-ten.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/make-ten/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <!-- 파비콘 요청(404)을 만들지 않는다 -->
+    <link rel="icon" href="data:," />
+    <title>10 만들기</title>
+    <script type="module" crossorigin src="./assets/index-CpwJcOIj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D6EH7gYJ.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">🔟 10 만들기</h1>
+        <p class="dim" id="tagline">네모로 묶어서 합이 10이면 펑!<br />2분 안에 최대한 많이 지워요</p>
+        <div class="card" id="best-card" hidden>
+          <div class="dim" id="label-best-score">내 최고 점수</div>
+          <div class="big" id="best-score"></div>
+        </div>
+        <div class="modes" id="modes"></div>
+        <p class="dim mode-note" id="mode-note"></p>
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-guide">❓ 게임 방법</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="guide">
+        <h2 id="guide-title">게임 방법</h2>
+        <ul class="guide-list" id="guide-list"></ul>
+        <button class="btn secondary" id="btn-guide-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-time" id="hud-time">2:00</span>
+          <span class="hud-score" id="hud-score">0</span>
+          <span class="combo-chip" id="hud-combo" hidden></span>
+        </div>
+        <div class="time-bar"><div class="time-fill" id="time-fill"></div></div>
+        <div class="board-wrap" id="board-wrap">
+          <div class="board" id="board">
+            <div class="grid" id="grid"></div>
+            <div class="sel" id="sel" hidden></div>
+            <div class="sel-sum" id="sel-sum" hidden></div>
+            <div class="hint-box" id="hint-box" hidden></div>
+            <div class="pops" id="pops"></div>
+            <div class="stuck-msg" id="stuck-msg" hidden>더 만들 조합이 없어요!</div>
+            <!-- 시작 전 가림막: 터치하면 시작(시간제 모드). 시작 전에 판을 미리 읽는 것을 막는다 -->
+            <div class="ready" id="ready">
+              <div class="ready-msg" id="ready-msg">준비되면 터치해서 시작</div>
+              <div class="ready-how" id="ready-how">끌어서 네모를 그리고, 합이 10이면 펑!</div>
+            </div>
+            <!-- 시간 종료 시트: 보상형으로 +30초 1회 -->
+            <div class="end-sheet" id="extend-sheet" hidden>
+              <div class="sheet-title" id="extend-title">⏰ 시간 종료!</div>
+              <div class="sheet-score" id="extend-score">0</div>
+              <p class="dim" id="extend-desc">광고를 보면 30초 더 할 수 있어요</p>
+              <button class="btn" id="btn-extend">📺 +30초 더 하기</button>
+              <button class="btn secondary" id="btn-extend-skip">결과 보기</button>
+            </div>
+          </div>
+          <!-- 힌트 버튼은 판 바로 아래 — 남는 세로 공간이 판 위아래로 갈라지지 않고 한 덩어리로 가운데에 놓인다 -->
+          <div class="game-tools">
+            <button class="tool-btn" id="btn-hint" type="button">
+              <span class="tool-ico" id="hint-ico">📺</span>
+              <span id="label-hint">힌트</span>
+            </button>
+            <!-- 토스트는 힌트 버튼 바로 위에 뜬다(버튼을 가리거나 탭을 가로채지 않는다). #app 안이라 토스 배너에도 안 가린다 -->
+            <div class="toast" id="toast" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 기록 TOP 10</h2>
+        <div class="modes" id="records-tabs"></div>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.<br />첫 도전으로 1위를 새겨보세요!</p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">⏰ 시간 종료!</h2>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-score">점수</span><span class="big" id="result-score"></span></div>
+          <div class="row"><span class="dim" id="label-groups">지운 묶음</span><span id="result-groups"></span></div>
+          <div class="row"><span class="dim" id="label-combo">최대 콤보</span><span id="result-combo"></span></div>
+          <div class="row" id="bonus-row" hidden>
+            <span class="dim" id="label-bonus">남은 시간 보너스</span><span id="result-bonus"></span>
+          </div>
+          <div class="row" id="rank-row" hidden>
+            <span class="record" id="rank-text"></span>
+          </div>
+          <div class="row note-row" id="note-row" hidden>
+            <span class="dim" id="result-note"></span>
+          </div>
+        </div>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <button class="btn secondary" id="btn-notify" type="button" hidden>🔔 내일 오늘의 판 알림 받기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

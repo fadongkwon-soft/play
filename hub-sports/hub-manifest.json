@@ -1,0 +1,42 @@
+{
+  "hub": "sports",
+  "builtAt": "2026-12-09T14:45:51.239Z",
+  "bridge": false,
+  "pages": [
+    {
+      "page": "mini-golf",
+      "game": "mini-golf",
+      "mode": "production"
+    },
+    {
+      "page": "billiards",
+      "game": "billiards",
+      "mode": "production"
+    },
+    {
+      "page": "pixel-pong",
+      "game": "pixel-pong",
+      "mode": "production"
+    },
+    {
+      "page": "bowling",
+      "game": "bowling",
+      "mode": "production"
+    },
+    {
+      "page": "archery",
+      "game": "archery",
+      "mode": "production"
+    },
+    {
+      "page": "hoop-shot",
+      "game": "hoop-shot",
+      "mode": "production"
+    },
+    {
+      "page": "wobbly-baseball",
+      "game": "wobbly-baseball",
+      "mode": "production"
+    }
+  ]
+}

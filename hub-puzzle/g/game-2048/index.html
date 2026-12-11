@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-puzzle","name":"파동권 퍼즐카페","nameEn":"FDK Puzzle Cafe","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_puzzle","tossUrl":"https://fadongkwon.com/toss/hub-puzzle/","playQrUrl":"/assets/img/play-qr/hub-puzzle.png","tossQrUrl":"/assets/img/toss-qr/hub-puzzle.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-puzzle/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>2048</title>
+    <script src="../../hub-env.js" data-hub-game="game-2048" data-hub-page="game-2048" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-DgfWLe89.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CJRhNinq.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">🔢 2048</h1>
+        <p class="dim" id="tagline">같은 숫자를 밀어서 합치면<br />두 배가 돼요. 2048을 만들어보세요!</p>
+        <div class="card" id="best-card" hidden>
+          <div class="dim" id="label-best">최고 점수</div>
+          <div class="big" id="best-score"></div>
+        </div>
+        <button class="daily-card" id="btn-daily">
+          <span class="daily-label" id="daily-label">📅 오늘의 도전</span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <button class="btn" id="btn-continue" hidden>▶ 이어하기</button>
+        <button class="btn" id="btn-start">새 게임</button>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-stats">📊 통계</button>
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-mode dim" id="hud-mode"></span>
+          <div class="hud-scores">
+            <div class="score-box">
+              <span class="dim" id="label-score">점수</span>
+              <b id="hud-score">0</b>
+            </div>
+            <div class="score-box">
+              <span class="dim" id="label-best-hud">최고</span>
+              <b id="hud-best">0</b>
+            </div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div class="board2048" id="board"></div>
+        </div>
+        <div class="tools">
+          <button class="tool" id="btn-undo" disabled>
+            <span class="tool-ico">↩️</span>
+            <span id="label-undo">되돌리기</span>
+            <span class="tool-badge" id="undo-badge"></span>
+          </button>
+          <button class="tool" id="btn-restart">
+            <span class="tool-ico">🔄</span>
+            <span id="label-restart">다시 시작</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="stats">
+        <h2 id="stats-title">📊 통계</h2>
+        <div class="card stats" id="stats-table"></div>
+        <button class="btn secondary" id="btn-stats-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 기록</h2>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden></p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">게임 종료</h2>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-final-score">최종 점수</span><span class="big" id="clear-score"></span></div>
+          <div class="row"><span class="dim" id="label-tile">최고 타일</span><span id="clear-tile"></span></div>
+          <div class="row"><span class="dim" id="label-moves">이동 수</span><span id="clear-moves"></span></div>
+          <div class="row" id="best-row" hidden><span class="record" id="best-text"></span></div>
+        </div>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-stats">📊 통계</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

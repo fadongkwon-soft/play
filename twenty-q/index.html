@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"twenty-q","name":"스무고개","nameEn":"Twenty Questions","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.twenty_q","tossUrl":"","playQrUrl":"/assets/img/play-qr/twenty-q.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/twenty-q/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#241a4a" />
+    <title>스무고개</title>
+    <script type="module" crossorigin src="./assets/index-DgA6d-Zr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C3o8Uwuq.css">
+  </head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home">
+        <div class="top-row">
+          <h1 class="title" id="title">스무고개</h1>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <p class="dim tagline" id="tagline"></p>
+
+        <div class="block">
+          <div class="label" id="topic-label">주제 고르기</div>
+          <div class="topic-grid" id="topic-grid"></div>
+        </div>
+
+        <div class="block">
+          <button class="btn wide" id="btn-play">시작하기</button>
+          <div class="cta">
+            <button class="btn secondary wide" id="btn-rules">규칙 보기</button>
+          </div>
+        </div>
+
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="setup">
+        <h2 id="setup-title">모임 설정</h2>
+        <div class="block">
+          <div class="label" id="laps-label">라운드 수</div>
+          <div class="chips" id="laps-chips"></div>
+        </div>
+        <div class="block">
+          <div class="label" id="time-label">제한 시간</div>
+          <div class="chips" id="time-chips"></div>
+        </div>
+        <div class="block">
+          <div class="label" id="players-label">참가자</div>
+          <p class="dim small" id="players-hint"></p>
+          <!-- 인원 −/+ 와 번호로 채우기: 초성 퀴즈 모임 설정과 같은 UI -->
+          <div class="count-row">
+            <button class="chip" id="btn-count-minus" type="button" aria-label="-">−</button>
+            <input class="count-n" id="count-n" type="number" inputmode="numeric" min="2" value="2" aria-label="인원" />
+            <button class="chip" id="btn-count-plus" type="button" aria-label="+">+</button>
+            <button class="chip on" id="btn-fill-numbers" type="button">번호로 채우기</button>
+          </div>
+          <div id="player-list" class="slot-list"></div>
+          <button class="btn secondary wide" id="btn-add-player">+ 추가</button>
+        </div>
+        <div class="cta">
+          <button class="btn wide" id="btn-start">시작</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">&larr;</button>
+          <span class="hud-round" id="hud-round"></span>
+          <span class="hud-time" id="hud-time"></span>
+        </div>
+
+        <div class="score-strip" id="score-strip"></div>
+
+        <!-- 출제자 차례: 폰 건네기 + 단어 보기 -->
+        <div class="panel" id="panel-turn">
+          <div class="turn-card">
+            <div class="turn-title" id="turn-title"></div>
+            <p class="dim" id="turn-body"></p>
+            <div class="word-card" id="word-card" role="button" tabindex="0">
+              <div class="word-topic" id="word-topic"></div>
+              <div class="word-text" id="word-text"></div>
+            </div>
+            <p class="dim small" id="hold-hint"></p>
+          </div>
+          <div class="hints" id="hints">
+            <div class="label small" id="hints-label"></div>
+            <ul id="hints-list"></ul>
+          </div>
+          <button class="btn secondary wide" id="btn-toggle-word">단어 보기</button>
+          <button class="btn wide" id="btn-ask-start">질문 시작</button>
+        </div>
+
+        <!-- 질문 진행 -->
+        <div class="panel" id="panel-ask" hidden>
+          <div class="q-card">
+            <div class="q-label" id="q-label"></div>
+            <div class="q-num"><b id="q-n">0</b><span id="q-max"> / 20</span></div>
+            <div class="q-bar"><i id="q-bar"></i></div>
+          </div>
+          <p class="notice" id="ask-note" hidden></p>
+          <div class="answers">
+            <button class="ans yes" id="btn-yes" type="button">예</button>
+            <button class="ans no" id="btn-no" type="button">아니요</button>
+            <button class="ans maybe" id="btn-maybe" type="button">애매해요</button>
+          </div>
+          <div class="log" id="log"></div>
+          <div class="two">
+            <button class="btn secondary" id="btn-undo" type="button">되돌리기</button>
+            <button class="btn secondary" id="btn-giveup" type="button">못 맞혔어요 / 포기</button>
+          </div>
+          <button class="btn wide" id="btn-solved" type="button">맞혔어요!</button>
+        </div>
+
+        <!-- 누가 맞혔나요 -->
+        <div class="panel" id="panel-who" hidden>
+          <div class="label" id="who-label">누가 맞혔나요?</div>
+          <div class="who-chips" id="who-chips"></div>
+          <button class="btn secondary wide" id="btn-who-back">계속 질문하기</button>
+        </div>
+
+        <!-- 정답 공개 -->
+        <div class="panel" id="panel-reveal" hidden>
+          <div class="answer-box" id="answer-box"></div>
+          <button class="btn wide" id="btn-next">다음 라운드</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">결과</h2>
+        <div class="winner" id="winner"></div>
+        <ol class="rank-list" id="rank-list"></ol>
+        <div class="cta">
+          <button class="btn wide" id="btn-retry">다시 하기</button>
+          <button class="btn secondary wide" id="btn-home">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

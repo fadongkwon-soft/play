@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-arcade","name":"파동권 오락실","nameEn":"FDK Arcade","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_arcade","tossUrl":"https://fadongkwon.com/toss/hub-arcade/","playQrUrl":"/assets/img/play-qr/hub-arcade.png","tossQrUrl":"/assets/img/toss-qr/hub-arcade.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-arcade/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>버드 서바이버</title>
+    <script src="../../hub-env.js" data-hub-game="survivor-bird" data-hub-page="survivor-bird" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-DlC4vmsM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BtRdBKKd.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="Sound">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <div class="hero" aria-hidden="true">🐤</div>
+        <h1 class="title" id="title"></h1>
+        <p class="dim tagline" id="tagline"></p>
+        <button class="btn daily-btn" id="btn-daily">
+          <span id="daily-label"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <button class="btn" id="btn-continue" hidden></button>
+        <div class="start-row">
+          <button class="btn" id="btn-start"></button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records"></button>
+          <button class="btn secondary" id="btn-rules"></button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit">←</button>
+          <span class="hud-hp" id="hud-hp"></span>
+          <span class="hud-time" id="hud-time">0:00</span>
+          <span class="hud-lv" id="hud-lv">Lv 1</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+        <div class="stage" id="stage">
+          <canvas id="cv"></canvas>
+          <div class="tap-hint" id="tap-hint"><span id="tap-hint-1"></span><br /><span class="dim" id="tap-hint-2"></span></div>
+          <div class="levelup" id="levelup" hidden>
+            <div class="levelup-card">
+              <h2 id="lu-title"></h2>
+              <p class="dim lu-sub" id="lu-sub"></p>
+              <div class="lu-list" id="lu-list"></div>
+              <div class="lu-owned" id="lu-owned"></div>
+            </div>
+          </div>
+          <div class="boost" id="boost" hidden>
+            <button class="btn secondary" id="btn-boost"></button>
+            <p class="ad-notice dim" id="boost-ad-notice"></p>
+          </div>
+          <div class="toast" id="toast" hidden></div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <div class="hero" id="res-emoji">🏆</div>
+        <h2 id="res-title"></h2>
+        <div class="card res-card">
+          <div class="res-row"><span class="dim" id="label-res-time"></span><b id="res-time"></b></div>
+          <div class="res-row"><span class="dim" id="label-res-level"></span><b id="res-level"></b></div>
+          <div class="res-row"><span class="dim" id="label-res-kills"></span><b id="res-kills"></b></div>
+          <div class="res-row big"><span class="dim" id="label-res-score"></span><b id="res-score"></b></div>
+          <div class="res-best" id="res-best" hidden></div>
+          <div class="res-owned" id="res-owned"></div>
+        </div>
+        <button class="btn" id="btn-retry"></button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share"></button>
+          <button class="btn secondary" id="btn-result-records"></button>
+          <button class="btn secondary" id="btn-result-home"></button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title"></h2>
+        <div class="card stats">
+          <div><span class="dim" id="label-runs"></span><b id="st-runs">0</b></div>
+          <div><span class="dim" id="label-wins"></span><b id="st-wins">0</b></div>
+          <div><span class="dim" id="label-best-time"></span><b id="st-time">0:00</b></div>
+          <div><span class="dim" id="label-best-level"></span><b id="st-level">1</b></div>
+        </div>
+        <ol class="records" id="records-list"></ol>
+        <p class="dim" id="records-empty" hidden></p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden></button>
+        <button class="btn secondary" id="btn-records-back"></button>
+      </section>
+
+      <section class="screen" data-screen="rules">
+        <h2 id="rules-title"></h2>
+        <div class="card rules" id="rules-list"></div>
+        <div class="card rules weapons" id="rules-weapons"></div>
+        <button class="btn secondary" id="btn-rules-back"></button>
+      </section>
+    </div>
+  </body>
+</html>

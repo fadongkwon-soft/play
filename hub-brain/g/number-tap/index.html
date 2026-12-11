@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-brain","name":"파동권 뇌나이","nameEn":"FDK Brain Check","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_brain","tossUrl":"https://fadongkwon.com/toss/hub-brain/","playQrUrl":"/assets/img/play-qr/hub-brain.png","tossQrUrl":"/assets/img/toss-qr/hub-brain.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-brain/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>순발력 숫자판</title>
+    <script src="../../hub-env.js" data-hub-game="number-tap" data-hub-page="number-tap" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-COiKvy9S.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cfo_9qut.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">🔢 순발력 숫자판</h1>
+        <p class="dim" id="tagline">1부터 순서대로 빠르게 터치!<br />집중력과 시야를 훈련해요</p>
+        <div class="card" id="best-card" hidden>
+          <div class="dim" id="label-best-time">내 최고 기록</div>
+          <div class="big" id="best-time"></div>
+        </div>
+        <div class="modes" id="modes"></div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span id="hud-time">0.0초</span>
+          <span class="next-chip"><span class="dim" id="hud-next-label">다음</span> <b id="hud-next">1</b></span>
+          <span class="dim" id="hud-miss"></span>
+        </div>
+        <div class="board">
+          <div class="grid" id="grid"></div>
+          <!-- 시작 전에는 판을 가린다: 미리 훑어보고 시작하면 기록이 불공정해진다 -->
+          <div class="ready" id="ready">
+            <div class="ready-msg" id="ready-msg">준비되면 터치해서 시작</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 기록 TOP 10</h2>
+        <div class="modes" id="records-tabs"></div>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.<br />첫 도전으로 1위를 새겨보세요!</p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🎉 클리어!</h2>
+        <div class="grade" id="grade"></div>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-time">걸린 시간</span><span class="big" id="clear-time"></span></div>
+          <div class="row"><span class="dim" id="label-misses">실수</span><span id="clear-misses"></span></div>
+          <div class="row" id="rank-row" hidden>
+            <span class="record" id="rank-text"></span>
+          </div>
+        </div>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

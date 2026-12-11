@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"stretch-routine","name":"스트레칭 루틴","nameEn":"Stretch Routine","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.stretch_routine","tossUrl":"","playQrUrl":"/assets/img/play-qr/stretch-routine.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/stretch-routine/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4f6f8" />
+    <link rel="icon" href="./icon.png" />
+    <title>스트레칭 루틴</title>
+    <script type="module" crossorigin src="./assets/index-naey59yq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-AkF_0v7D.css">
+  </head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">스트레칭 루틴</h1>
+        <p class="dim" id="tagline"></p>
+
+        <div class="card today-card" id="best-card" role="button" tabindex="0">
+          <div class="today-pose" id="today-pose"></div>
+          <div class="today-text">
+            <div class="today-head">
+              <span class="today-title" id="today-title"></span>
+              <span class="today-streak" id="today-streak" hidden></span>
+            </div>
+            <p class="today-name" id="today-name"></p>
+            <p class="today-meta" id="today-meta"></p>
+            <p class="today-log" id="today-log"></p>
+          </div>
+        </div>
+
+        <div class="part-strip" id="part-strip" role="tablist"></div>
+        <div class="routine-list" id="routine-list"></div>
+
+        <div class="opts">
+          <button class="opt-chip" id="opt-voice"></button>
+          <button class="opt-chip" id="opt-vibe"></button>
+        </div>
+
+        <button class="btn" id="btn-start"></button>
+
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records"></button>
+          <button class="btn secondary" id="btn-help"></button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="routine">
+        <div class="hud">
+          <button class="hud-quit" id="btn-routine-back" aria-label="back">&larr;</button>
+          <h2 class="hud-title" id="r-title"></h2>
+        </div>
+        <p class="dim r-meta" id="r-meta"></p>
+        <ol class="card move-list" id="move-list"></ol>
+        <p class="dim r-safe" id="r-safe"></p>
+        <button class="btn" id="btn-go"></button>
+        <p class="ad-note" id="go-ad-note" hidden></p>
+      </section>
+
+      <section class="screen" data-screen="play">
+        <div class="hud">
+          <button class="hud-quit" id="btn-play-back" aria-label="back">&larr;</button>
+          <span class="hud-title" id="p-title"></span>
+          <span class="hud-set" id="p-count"></span>
+        </div>
+        <div class="stage" id="stage">
+          <div class="pose-box" id="p-pose"></div>
+          <div class="p-info">
+            <div class="ring-wrap" id="ring-wrap">
+              <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-bg" cx="60" cy="60" r="52" />
+                <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="ring-center">
+                <span class="ring-num" id="p-num"></span>
+                <span class="ring-phase" id="p-phase"></span>
+              </div>
+            </div>
+            <div class="p-text">
+              <p class="p-name" id="p-name"></p>
+              <p class="p-side" id="p-side"></p>
+              <p class="p-tip" id="p-tip"></p>
+            </div>
+          </div>
+          <div class="move-dots" id="move-dots"></div>
+          <p class="dim p-next" id="p-next"></p>
+          <p class="dim w-note" id="p-note" hidden></p>
+        </div>
+        <div class="w-actions" id="w-actions">
+          <button class="btn" id="btn-pause"></button>
+          <button class="btn secondary" id="btn-skip"></button>
+          <button class="btn secondary" id="btn-stop"></button>
+        </div>
+        <div class="card done-card" id="done-card" hidden>
+          <p class="done-title" id="done-title"></p>
+          <p class="done-sub" id="done-sub"></p>
+          <p class="done-streak" id="done-streak" hidden></p>
+          <div class="week-row" id="done-week"></div>
+        </div>
+        <div class="done-actions" id="done-actions" hidden>
+          <button class="btn" id="btn-again"></button>
+          <button class="btn secondary" id="btn-done-home"></button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <div class="hud">
+          <button class="hud-quit" id="btn-records-back" aria-label="back">&larr;</button>
+          <h2 class="hud-title" id="rec-title"></h2>
+        </div>
+        <div class="card rec-card">
+          <div class="rec-head">
+            <span class="rec-label" id="rec-week-label"></span>
+            <span class="today-streak" id="rec-streak" hidden></span>
+          </div>
+          <div class="week-row" id="rec-week"></div>
+          <p class="dim rec-sum" id="rec-sum"></p>
+        </div>
+        <div class="card rec-card">
+          <p class="rec-label" id="recent-title"></p>
+          <ul class="recent-list" id="recent-list"></ul>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="help">
+        <div class="hud">
+          <button class="hud-quit" id="btn-help-back" aria-label="back">&larr;</button>
+          <h2 class="hud-title" id="help-title"></h2>
+        </div>
+        <ol class="card help-list" id="help-list"></ol>
+        <p class="card disclaimer" id="disclaimer"></p>
+      </section>
+
+      <div class="mini-toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

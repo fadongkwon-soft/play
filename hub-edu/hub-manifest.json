@@ -1,0 +1,47 @@
+{
+  "hub": "edu",
+  "builtAt": "2026-12-09T14:45:03.781Z",
+  "bridge": false,
+  "pages": [
+    {
+      "page": "daily-history",
+      "game": "daily-history",
+      "mode": "production"
+    },
+    {
+      "page": "daily-econ",
+      "game": "daily-econ",
+      "mode": "production"
+    },
+    {
+      "page": "daily-spelling",
+      "game": "daily-spelling",
+      "mode": "production"
+    },
+    {
+      "page": "daily-idiom",
+      "game": "daily-idiom",
+      "mode": "production"
+    },
+    {
+      "page": "daily-science",
+      "game": "daily-science",
+      "mode": "production"
+    },
+    {
+      "page": "daily-geo",
+      "game": "daily-geo",
+      "mode": "production"
+    },
+    {
+      "page": "geo-history",
+      "game": "geo-history",
+      "mode": "production"
+    },
+    {
+      "page": "hangul-alchemy",
+      "game": "hangul-alchemy",
+      "mode": "production"
+    }
+  ]
+}

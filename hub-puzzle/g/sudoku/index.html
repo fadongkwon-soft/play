@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-puzzle","name":"파동권 퍼즐카페","nameEn":"FDK Puzzle Cafe","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_puzzle","tossUrl":"https://fadongkwon.com/toss/hub-puzzle/","playQrUrl":"/assets/img/play-qr/hub-puzzle.png","tossQrUrl":"/assets/img/toss-qr/hub-puzzle.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-puzzle/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>스도쿠</title>
+    <script src="../../hub-env.js" data-hub-game="sudoku" data-hub-page="sudoku" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-Duc4DbzA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CWaUow5W.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">9️⃣ 스도쿠</h1>
+        <p class="dim" id="tagline">매일 새 퍼즐로 즐기는<br />클래식 숫자 퍼즐</p>
+        <button class="daily-card" id="btn-daily">
+          <span class="daily-label" id="daily-label">📅 오늘의 스도쿠</span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <button class="btn" id="btn-continue" hidden>▶ 이어하기</button>
+        <div class="modes" id="modes"></div>
+        <button class="btn" id="btn-start">새 게임</button>
+        <div class="numgame-row">
+          <input class="numgame-input" id="input-gonum" type="number" inputmode="numeric" placeholder="번호 입력" />
+          <button class="btn secondary small" id="btn-gonum">번호로 시작</button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-stats">📊 통계</button>
+          <button class="btn secondary" id="btn-history">기록</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-diff" id="hud-diff"></span>
+          <span class="hud-number" id="hud-number"></span>
+          <span class="dim" id="hud-mistakes"></span>
+          <span class="hud-time" id="hud-time">0:00</span>
+        </div>
+        <div class="board-wrap">
+          <div class="sgrid" id="grid"></div>
+        </div>
+        <div class="tools">
+          <button class="tool" id="btn-undo"><span class="tool-ico">↩️</span><span id="label-undo">되돌리기</span></button>
+          <button class="tool" id="btn-erase"><span class="tool-ico">🧽</span><span id="label-erase">지우기</span></button>
+          <button class="tool" id="btn-notes"><span class="tool-ico">✏️</span><span id="label-notes">메모</span></button>
+          <button class="tool" id="btn-hint"><span class="tool-ico">📺</span><span id="label-hint">힌트</span></button>
+        </div>
+        <div class="numpad" id="numpad"></div>
+      </section>
+
+      <section class="screen" data-screen="stats">
+        <h2 id="stats-title">📊 통계</h2>
+        <div class="card stats-card">
+          <div class="row"><span class="dim" id="label-cur-streak">현재 연속</span><span id="stat-cur-streak"></span></div>
+          <div class="row"><span class="dim" id="label-best-streak">최장 연속</span><span id="stat-best-streak"></span></div>
+        </div>
+        <div class="card stats-card">
+          <table class="stats-table" id="stats-table"></table>
+        </div>
+        <button class="btn secondary" id="btn-stats-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="history">
+        <h2 id="history-title">기록</h2>
+        <div class="modes" id="history-modes"></div>
+        <div id="records-periods"></div>
+        <div class="card history-card">
+          <div class="history-list" id="history-list"></div>
+        </div>
+        <p class="dim" id="history-empty" hidden></p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-history-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🎉 퍼즐 완성!</h2>
+        <span class="hud-number" id="result-number"></span>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-time">걸린 시간</span><span class="big" id="clear-time"></span></div>
+          <div class="row"><span class="dim" id="label-mistakes">실수</span><span id="clear-mistakes"></span></div>
+          <div class="row"><span class="dim" id="label-hints">힌트</span><span id="clear-hints"></span></div>
+          <div class="row" id="best-row" hidden><span class="record" id="best-text"></span></div>
+        </div>
+        <button class="btn" id="btn-retry">한 판 더</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

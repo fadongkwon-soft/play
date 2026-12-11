@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"marble-race","name":"구슬 레이스","nameEn":"Marble Race","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.marble_race","tossUrl":"","playQrUrl":"/assets/img/play-qr/marble-race.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/marble-race/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d1420" />
+    <title>구슬 레이스 추첨기</title>
+    <script type="module" crossorigin src="./assets/index-BfjumQTj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CrMWZR9Q.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" type="button" aria-label="소리 켜기/끄기"></button>
+
+      <section class="screen active" data-screen="home">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <radialGradient id="lg1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" /><stop offset=".45" stop-color="#ff5a5f" /><stop offset="1" stop-color="#8f1f22" /></radialGradient>
+              <radialGradient id="lg2" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" /><stop offset=".45" stop-color="#4f8cff" /><stop offset="1" stop-color="#1c3f8f" /></radialGradient>
+              <radialGradient id="lg3" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" /><stop offset=".45" stop-color="#ffb400" /><stop offset="1" stop-color="#8a5a00" /></radialGradient>
+            </defs>
+            <path d="M6 20 L40 32 M58 36 L24 48" stroke="#7fd1c7" stroke-width="4" stroke-linecap="round" fill="none" />
+            <circle cx="14" cy="13" r="6.5" fill="url(#lg1)" />
+            <circle cx="46" cy="27" r="6.5" fill="url(#lg2)" />
+            <circle cx="22" cy="41" r="6.5" fill="url(#lg3)" />
+            <rect x="8" y="56" width="48" height="4" rx="1" fill="#fff" opacity=".85" />
+          </svg>
+          <h1 class="title" id="title">구슬 레이스 추첨기</h1>
+          <p class="dim tagline" id="tagline">이름마다 구슬이 굴러 내려가요<br />도착 순서로 당첨을 정해요</p>
+        </div>
+
+        <div class="names-box">
+          <div class="names-head">
+            <label for="names" id="t-names">참가자</label>
+            <span class="names-count" id="names-count"></span>
+            <button class="mini-btn" id="btn-clear" type="button">지우기</button>
+          </div>
+          <textarea id="names" rows="5" spellcheck="false" autocomplete="off"></textarea>
+          <!-- 인원 숫자 + 번호로 채우기(10/25 사용자 요청): 이름 안 쳐도 N명까지 1번·2번…으로 -->
+          <div class="names-fill">
+            <input id="fill-n" class="fill-n" type="number" inputmode="numeric" min="2" max="50" value="4" aria-label="인원" />
+            <button class="mini-btn" id="btn-fill" type="button">번호로 채우기</button>
+          </div>
+          <p class="names-help" id="names-help"></p>
+        </div>
+
+        <div class="purpose-box">
+          <label for="purpose" id="t-purpose">무엇을 정하나요? (선택)</label>
+          <input id="purpose" type="text" maxlength="24" autocomplete="off" />
+        </div>
+
+        <div id="opts"></div>
+
+        <div class="winner-row">
+          <label for="winner-k" id="t-winner-k">당첨 인원</label>
+          <div class="winner-ctrl">
+            <input id="winner-k" class="fill-n" type="number" inputmode="numeric" min="1" max="49" value="1" aria-label="당첨 인원" />
+            <span class="winner-max" id="winner-max"></span>
+          </div>
+        </div>
+
+        <button class="btn cta" id="btn-ready" type="button">레이스 준비</button>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" type="button" aria-label="나가기">←</button>
+          <span class="hud-map" id="hud-map"></span>
+          <span class="hud-time" id="hud-time"></span>
+          <button class="hud-btn" id="btn-speed" type="button">1배속</button>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="cv"></canvas>
+          <div class="countdown" id="countdown" hidden></div>
+          <div class="flash" id="flash" hidden></div>
+          <div class="slowmo-tag" id="slowmo" hidden></div>
+        </div>
+        <div class="lineup-bar" id="lineup">
+          <p class="lineup-hint" id="lineup-hint">출발 자리를 확인하고 출발을 누르세요</p>
+          <button class="btn secondary shuffle-btn" id="btn-shuffle" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4c4 0 6 10 10 10h4M3 17h4c1.6 0 2.8-1.6 3.9-3.6M14.1 9.6C15.2 7.6 16.4 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span id="t-shuffle">자리 섞기</span>
+          </button>
+          <div class="start-row go-row">
+            <button class="btn cta" id="btn-go" type="button">출발!</button>
+            <button class="hearts-badge" id="hearts" type="button" hidden></button>
+          </div>
+        </div>
+        <div class="race-bar" id="racebar" hidden>
+          <div class="arrivals" id="arrivals"></div>
+          <button class="btn secondary skip-btn" id="btn-skip" type="button" hidden>결과 보기</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <div class="share-card" id="card">
+          <div class="card-top">
+            <span class="card-brand" id="card-brand">구슬 레이스 추첨기</span>
+            <span class="card-date" id="card-date"></span>
+          </div>
+          <div class="card-purpose" id="card-purpose" hidden></div>
+          <div class="card-title" id="result-title">당첨!</div>
+          <div class="card-winners" id="card-winners"></div>
+          <div class="card-mode" id="card-mode"></div>
+          <div class="rank-head"><span id="rank-title">도착 순위</span><span class="rank-note" id="rank-note"></span></div>
+          <ol class="rank-list" id="rank-list"></ol>
+          <div class="card-code" id="card-code" hidden></div>
+        </div>
+        <div class="result-main">
+          <button class="btn secondary" id="btn-replay" type="button">다시 보기</button>
+          <button class="btn" id="btn-again" type="button">다시 하기</button>
+        </div>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share" type="button">공유하기</button>
+          <button class="btn secondary" id="btn-edit" type="button">명단 바꾸기</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

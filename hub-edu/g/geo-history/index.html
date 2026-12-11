@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-edu","name":"파동권 하루상식","nameEn":"FDK Daily Quiz","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_edu","tossUrl":"https://fadongkwon.com/toss/hub-edu/","playQrUrl":"/assets/img/play-qr/hub-edu.png","tossQrUrl":"/assets/img/toss-qr/hub-edu.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-edu/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>역사 지도 찍기</title>
+    <script src="../../hub-env.js" data-hub-game="geo-history" data-hub-page="geo-history" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-6oebh9cq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-yE4gsvh1.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <div class="home-logo" aria-hidden="true">🗺️</div>
+        <h1 class="title" id="title"></h1>
+        <p class="dim tagline" id="tagline"></p>
+        <button class="btn daily-btn" id="btn-daily">
+          <span id="daily-label"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <button class="btn" id="btn-continue" hidden></button>
+        <div class="start-row">
+          <button class="btn" id="btn-start"></button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records"></button>
+          <button class="btn secondary" id="btn-rules"></button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit">←</button>
+          <span class="hud-step" id="hud-step">1 / 5</span>
+          <span class="hud-score"><b id="hud-score">0</b><span class="dim" id="hud-unit"></span></span>
+        </div>
+        <div class="event-card" id="event-card">
+          <div class="event-when" id="ev-when"></div>
+          <div class="event-title" id="ev-title"></div>
+        </div>
+        <div class="map-wrap" id="map-wrap">
+          <svg id="map" class="map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="map-tools">
+            <button class="map-tool" id="btn-zoom">🔍＋</button>
+            <button class="map-tool" id="btn-cities">🏙️</button>
+          </div>
+          <p class="map-hint" id="map-hint"></p>
+        </div>
+        <div class="play-bar" id="play-bar">
+          <button class="btn" id="btn-guess" disabled></button>
+          <div class="hint-box" id="hint-box" hidden>
+            <button class="btn secondary hint-btn" id="btn-hint"></button>
+            <p class="ad-notice dim" id="hint-ad-notice"></p>
+          </div>
+        </div>
+        <div class="reveal" id="reveal" hidden>
+          <div class="reveal-head">
+            <span class="reveal-km" id="rv-km"></span>
+            <span class="reveal-score" id="rv-score"></span>
+          </div>
+          <p class="reveal-fact" id="rv-fact"></p>
+          <p class="reveal-src dim" id="rv-src"></p>
+          <button class="btn" id="btn-next"></button>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="res-title"></h2>
+        <div class="res-total"><b id="res-score">0</b><span class="dim" id="res-max"></span></div>
+        <div class="res-rank" id="res-rank"></div>
+        <p class="record-badge" id="res-best" hidden></p>
+        <svg id="res-map" class="res-map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+        <ol class="review" id="res-review"></ol>
+        <button class="btn" id="btn-retry"></button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share"></button>
+          <button class="btn secondary" id="btn-result-records"></button>
+          <button class="btn secondary" id="btn-home"></button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="rules">
+        <h2 id="rules-title"></h2>
+        <ol class="card rules-list" id="rules-list"></ol>
+        <button class="btn secondary" id="btn-rules-back"></button>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title"></h2>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim center" id="records-empty" hidden></p>
+        <div class="card stats">
+          <div class="row"><span class="dim" id="label-games"></span><span id="st-games">0</span></div>
+          <div class="row"><span class="dim" id="label-best"></span><span id="st-best">0</span></div>
+          <div class="row"><span class="dim" id="label-avg"></span><span id="st-avg">0</span></div>
+          <div class="row"><span class="dim" id="label-closest"></span><span id="st-closest">-</span></div>
+          <div class="row"><span class="dim" id="label-streak"></span><span id="st-streak">0</span></div>
+        </div>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden></button>
+        <button class="btn secondary" id="btn-records-back"></button>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"senior-brain","name":"매일 두뇌 체조","nameEn":"Daily Brain Workout","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.senior_brain","tossUrl":"","playQrUrl":"/assets/img/play-qr/senior-brain.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/senior-brain/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>매일 두뇌 체조</title>
+    <script type="module" crossorigin src="./assets/index-yAnwJ59j.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BZRU4bM-.css">
+  </head>
+  <body>
+    <div id="app">
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">매일 두뇌 체조</h1>
+        <p class="dim" id="tagline">하루 네 가지, 천천히 풀고<br />완주 도장을 받아 보세요</p>
+        <button class="daily-card" id="btn-daily" type="button">
+          <span class="daily-label" id="daily-label">오늘의 두뇌 체조</span>
+          <span class="daily-steps" id="daily-steps"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <div class="card week-card" id="best-card">
+          <div class="week-head">
+            <span id="week-title">이번 주 도장</span>
+            <span class="dim" id="week-streak"></span>
+          </div>
+          <div class="week-row" id="week-row"></div>
+        </div>
+        <div class="start-row">
+          <button class="btn" id="btn-start" type="button">종목 골라 연습하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-calendar" type="button">도장 달력</button>
+          <button class="btn secondary" id="btn-help" type="button">이용 방법</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="course">
+        <div class="hud">
+          <button class="hud-quit sub-back" id="btn-course-back" type="button" aria-label="나가기">&larr;</button>
+          <h2 class="hud-title" id="course-title">오늘의 두뇌 체조</h2>
+        </div>
+        <p class="course-cheer" id="course-cheer" hidden></p>
+        <p class="course-intro" id="course-intro"></p>
+        <ol class="course-steps" id="course-steps"></ol>
+        <button class="btn big-btn" id="btn-next-drill" type="button">첫 번째 종목 시작하기</button>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" type="button" aria-label="나가기">&larr;</button>
+          <span class="hud-name" id="hud-name"></span>
+          <span class="hud-step" id="hud-step"></span>
+        </div>
+        <p class="drill-guide" id="drill-guide" aria-live="polite"></p>
+        <div class="drill-area" id="drill-area"></div>
+        <div class="drill-tools" id="drill-tools"></div>
+      </section>
+
+      <section class="screen" data-screen="stamp">
+        <div class="stamp-wrap">
+          <div class="stamp" id="stamp-mark">참 잘했어요</div>
+        </div>
+        <h2 class="stamp-title" id="stamp-title">오늘 체조 완주!</h2>
+        <p class="stamp-body" id="stamp-body"></p>
+        <p class="milestone" id="stamp-milestone" hidden></p>
+        <div class="card week-card">
+          <div class="week-head">
+            <span id="stamp-week-title">이번 주 도장</span>
+            <span class="dim" id="stamp-streak"></span>
+          </div>
+          <div class="week-row" id="stamp-week"></div>
+        </div>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-stamp-share" type="button">자랑하기</button>
+          <button class="btn secondary" id="btn-stamp-cal" type="button">도장 달력 보기</button>
+        </div>
+        <button class="btn" id="btn-stamp-home" type="button">처음으로</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <p class="result-icon" id="result-icon"></p>
+        <h2 class="stamp-title" id="result-title">다 하셨어요!</h2>
+        <p class="stamp-body" id="result-body"></p>
+        <button class="btn big-btn" id="btn-again" type="button">한 번 더</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-other" type="button">다른 종목</button>
+          <button class="btn secondary" id="btn-result-home" type="button">처음으로</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="practice">
+        <div class="hud">
+          <button class="hud-quit sub-back" id="btn-practice-back" type="button" aria-label="나가기">&larr;</button>
+          <h2 class="hud-title" id="practice-title">종목 골라 연습하기</h2>
+        </div>
+        <p class="dim practice-note" id="practice-note"></p>
+        <div class="practice-grid" id="practice-grid"></div>
+      </section>
+
+      <section class="screen" data-screen="calendar">
+        <div class="hud">
+          <button class="hud-quit sub-back" id="btn-cal-back" type="button" aria-label="나가기">&larr;</button>
+          <h2 class="hud-title" id="calendar-title">도장 달력</h2>
+        </div>
+        <div class="cal-nav">
+          <button class="cal-arrow" id="btn-cal-prev" type="button" aria-label="이전 달">&lsaquo;</button>
+          <span class="cal-month" id="cal-month"></span>
+          <button class="cal-arrow" id="btn-cal-next" type="button" aria-label="다음 달">&rsaquo;</button>
+        </div>
+        <div class="card cal-card">
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+        <p class="cal-count" id="cal-count"></p>
+        <div class="card ms-card">
+          <p class="ms-title" id="ms-title">기념 도장</p>
+          <div class="ms-row" id="ms-row"></div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="help">
+        <div class="hud">
+          <button class="hud-quit sub-back" id="btn-help-back" type="button" aria-label="나가기">&larr;</button>
+          <h2 class="hud-title" id="help-title">이용 방법</h2>
+        </div>
+        <ul class="card help-list" id="help-list"></ul>
+      </section>
+
+      <div class="mini-toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

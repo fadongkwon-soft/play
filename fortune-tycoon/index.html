@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"fortune-tycoon","name":"띠 운세 공방","nameEn":"Zodiac Fortune Workshop","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.fortune_tycoon","tossUrl":"","playQrUrl":"/assets/img/play-qr/fortune-tycoon.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/fortune-tycoon/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>Zodiac Fortune Workshop</title>
+    <script type="module" crossorigin src="./assets/index-BeTqhjcT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-l0D5Bzil.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" data-i-aria="soundAria">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <div class="home-hero" aria-hidden="true">🏮</div>
+        <h1 class="title" data-i="title"></h1>
+        <p class="dim tagline" id="tagline"></p>
+        <button class="btn daily-btn" id="btn-daily">
+          <span data-i="dailyBtn"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <button class="btn" id="btn-start"></button>
+        <p class="dim home-summary" id="home-summary"></p>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records" data-i="records"></button>
+          <button class="btn secondary" id="btn-rules" data-i="rules"></button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="setup">
+        <h2 data-i="setupTitle"></h2>
+        <p class="dim small" data-i="setupDesc"></p>
+        <div class="year-row">
+          <input id="year-input" type="number" inputmode="numeric" min="1900" max="2100" data-i-ph="yearPh" data-i-aria="yearAria" />
+          <span class="dim" data-i="yearSuffix"></span>
+        </div>
+        <p class="dim small" id="year-note"></p>
+        <div class="zodiac-grid" id="zodiac-grid"></div>
+        <button class="btn" id="btn-setup-ok" data-i="setupOk" disabled></button>
+        <button class="btn secondary" id="btn-setup-back" data-i="back"></button>
+      </section>
+
+      <section class="screen game-screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" data-i-aria="quitAria">←</button>
+          <div class="hud-money">
+            <div class="money"><span class="shard-ico">✨</span><b id="hud-shards">0</b></div>
+            <div class="dim rate" id="hud-rate"></div>
+          </div>
+          <button class="card-chip" id="hud-card" type="button"></button>
+        </div>
+
+        <button class="tap-zone" id="tap-zone" type="button" data-i-aria="tapAria">
+          <span class="tap-animal" id="tap-animal"></span>
+          <span class="tap-label" id="tap-label"></span>
+        </button>
+        <div class="gauge-row">
+          <span class="gauge-label" id="gauge-label"></span>
+          <div class="gauge"><div class="gauge-fill" id="gauge-fill"></div></div>
+        </div>
+        <button class="prestige-banner" id="prestige-banner" type="button" hidden></button>
+
+        <div class="tabs" role="tablist">
+          <button class="tab on" data-tab="stations" type="button" data-i="tabStations"></button>
+          <button class="tab" data-tab="staff" type="button" data-i="tabStaff"></button>
+          <button class="tab" data-tab="honor" type="button" data-i="tabHonor"></button>
+        </div>
+        <div class="panel" data-panel="stations">
+          <div class="buy-mode" id="buy-mode">
+            <button type="button" data-n="1" class="on">×1</button>
+            <button type="button" data-n="10">×10</button>
+            <button type="button" data-n="max" data-i="buyMax"></button>
+          </div>
+          <div class="list" id="station-list"></div>
+        </div>
+        <div class="panel" data-panel="staff" hidden>
+          <p class="dim small" id="staff-note"></p>
+          <div class="list staff-list" id="staff-list"></div>
+        </div>
+        <div class="panel" data-panel="honor" hidden>
+          <div class="card honor-card">
+            <div class="row"><span class="dim" data-i="honorNow"></span><span id="hn-now">0</span></div>
+            <div class="row"><span class="dim" data-i="honorMult"></span><span id="hn-mult"></span></div>
+            <div class="row"><span class="dim" data-i="honorRun"></span><span id="hn-run"></span></div>
+            <div class="row"><span class="dim" data-i="honorGainLbl"></span><span id="hn-gain"></span></div>
+          </div>
+          <div class="bar"><div class="bar-fill" id="hn-bar"></div></div>
+          <p class="dim small" id="hn-note"></p>
+          <button class="btn" id="btn-prestige" data-i="prestigeBtn" disabled></button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="float-layer" id="float-layer"></div>
+        <div class="toast" id="toast" hidden></div>
+      </section>
+
+      <section class="screen" data-screen="card">
+        <h2 data-i="cardTitle"></h2>
+        <p class="dim" id="card-date"></p>
+        <div class="fortune-card" id="fortune-card">
+          <div class="fc-icon" id="fc-icon"></div>
+          <div class="fc-name" id="fc-name"></div>
+          <div class="fc-effect" id="fc-effect"></div>
+          <div class="fc-divider"></div>
+          <div class="fc-station" id="fc-station"></div>
+        </div>
+        <p class="dim small" id="card-note"></p>
+        <button class="btn" id="btn-card-go"></button>
+        <button class="btn secondary" id="btn-card-back" data-i="back"></button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <div class="home-hero" aria-hidden="true">🏅</div>
+        <h2 data-i="resTitle"></h2>
+        <div class="card">
+          <div class="row"><span class="dim" data-i="resGainLbl"></span><span class="big" id="res-gain"></span></div>
+          <div class="row"><span class="dim" data-i="resHonorLbl"></span><span id="res-honor"></span></div>
+          <div class="row"><span class="dim" data-i="resMultLbl"></span><span id="res-mult"></span></div>
+          <div class="row"><span class="dim" data-i="resRunLbl"></span><span id="res-earned"></span></div>
+          <div class="row"><span class="dim" data-i="resTimeLbl"></span><span id="res-time"></span></div>
+          <div class="row" id="res-best-row" hidden><span class="record" data-i="resFast"></span></div>
+        </div>
+        <button class="btn" id="btn-res-go" data-i="resGo"></button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share"></button>
+          <button class="btn secondary" id="btn-res-records" data-i="records"></button>
+          <button class="btn secondary" id="btn-res-home" data-i="home"></button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="rules">
+        <h2 data-i="rulesTitle"></h2>
+        <ol class="card rules-list" id="rules-list"></ol>
+        <button class="btn secondary" id="btn-rules-back" data-i="back"></button>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 data-i="recTitle"></h2>
+        <h3 class="sub-h" data-i="topTitle"></h3>
+        <ol class="records" id="top-list"></ol>
+        <p class="dim center" id="top-empty" hidden></p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden></button>
+        <div class="card">
+          <div class="row"><span class="dim" data-i="recZodiac"></span><span id="st-zodiac">-</span></div>
+          <div class="row"><span class="dim" data-i="recLife"></span><span id="st-life">0</span></div>
+          <div class="row"><span class="dim" data-i="recHonor"></span><span id="st-honor">0</span></div>
+          <div class="row"><span class="dim" data-i="recBest"></span><span id="st-best">-</span></div>
+          <div class="row"><span class="dim" data-i="recTaps"></span><span id="st-taps">0</span></div>
+        </div>
+        <h3 class="sub-h" id="ach-title"></h3>
+        <ol class="records ach-list" id="ach-list"></ol>
+        <button class="btn secondary" id="btn-change-zodiac" data-i="changeZodiac" hidden></button>
+        <button class="btn secondary" id="btn-records-back" data-i="back"></button>
+      </section>
+
+      <div class="modal" id="offline-modal" hidden>
+        <div class="modal-card">
+          <div class="home-hero small-hero" aria-hidden="true">🌙</div>
+          <h3 data-i="offTitle"></h3>
+          <p class="dim" id="off-time"></p>
+          <p class="off-earned" id="off-earned"></p>
+          <p class="dim small" id="off-note"></p>
+          <button class="btn" id="btn-off-ad" hidden></button>
+          <p class="ad-notice dim" id="off-ad-notice" hidden></p>
+          <button class="btn" id="btn-off-ok" data-i="offOk"></button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

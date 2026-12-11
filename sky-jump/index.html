@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"sky-jump","name":"하늘 점프","nameEn":"Sky Jump","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.sky_jump","tossUrl":"https://fadongkwon.com/toss/sky-jump/","playQrUrl":"/assets/img/play-qr/sky-jump.png","tossQrUrl":"/assets/img/toss-qr/sky-jump.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/sky-jump/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>하늘 점프</title>
+    <script type="module" crossorigin src="./assets/index-BtWHa8o2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DOuTe9RF.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">🪂 하늘 점프</h1>
+        <p class="dim" id="tagline">발판을 밟고 끝없이 위로!<br />기울이거나 좌우를 눌러 움직여요</p>
+        <div class="card" id="best-card" hidden>
+          <div class="dim" id="label-best">최고 높이</div>
+          <div class="big" id="best-score"></div>
+          <div class="dim" id="home-games"></div>
+        </div>
+        <div class="opts">
+          <button class="opt-chip" id="btn-items" type="button">🎁 아이템: 켬</button>
+          <button class="opt-chip" id="btn-tilt" type="button">📱 기울기 조작: 켬</button>
+        </div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-guide">📖 도감</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="guide">
+        <h2 id="guide-title">아이템 설명</h2>
+        <ul class="guide-list" id="guide-list"></ul>
+        <button class="btn secondary" id="btn-guide-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="game-wrap" id="wrap">
+          <canvas id="cv"></canvas>
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <button class="icon-btn hud-tilt" id="btn-tilt-hud" aria-label="기울기 조작 켬">📱</button>
+          <div class="score-float" id="score-float">0m</div>
+          <div class="hud-coins" id="hud-coins" hidden>🪙 <span id="hud-coins-n">0</span></div>
+          <div class="hud-effects" id="hud-effects"></div>
+          <div class="zone-banner" id="zone-banner" hidden></div>
+          <div class="ready-overlay" id="ready-overlay">
+            <div class="ready-msg" id="ready-msg">탭해서 시작!</div>
+            <div class="ready-hint" id="ready-hint">기울이거나 화면 좌/우를 눌러 이동</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 기록 TOP 10</h2>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.<br />첫 도전으로 1위를 새겨보세요!</p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🌪️ 떨어졌어요</h2>
+        <div class="grade" id="grade"></div>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-score">도달 높이</span><span class="big" id="clear-score"></span></div>
+          <div class="row"><span class="dim" id="label-best2">최고 높이</span><span id="clear-best"></span></div>
+          <div class="row" id="rank-row" hidden><span class="record" id="rank-text"></span></div>
+        </div>
+        <button class="btn revive" id="btn-revive" hidden>📺 광고 보고 이어하기</button>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

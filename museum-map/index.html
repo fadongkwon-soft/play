@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"museum-map","name":"박물관 지도","nameEn":"Korea Museum Map","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.museum_map","tossUrl":"","playQrUrl":"/assets/img/play-qr/museum-map.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/museum-map/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>박물관 지도</title>
+    <script type="module" crossorigin src="./assets/index-a3jpfouB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-TgFoaRoq.css">
+  </head>
+  <body>
+    <div id="app">
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12 16 5l12 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 14v10M13 14v10M19 14v10M24 14v10M4 27h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="title">박물관 지도</span></h1>
+        <p class="dim" id="tagline">가까운 박물관·미술관을 찾고<br />다녀온 곳에 도장을 찍어요</p>
+        <button class="daily-card" id="btn-daily">
+          <span class="daily-label" id="daily-label">오늘의 박물관</span>
+          <span class="daily-name" id="daily-name"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <div class="card" id="best-card" hidden><span id="best-text"></span></div>
+        <button class="btn" id="btn-start">지역별로 찾기</button>
+        <button class="btn" id="btn-near">내 주변 찾기</button>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-stamps">도장 수첩</button>
+          <button class="btn secondary" id="btn-about">정보 출처</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="map">
+        <div class="hud">
+          <button class="hud-quit" id="btn-map-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="map-title">지역별로 찾기</h2>
+          <button class="opt-chip free-chip" id="chip-free-map" type="button">무료만</button>
+        </div>
+        <div class="map-wrap" id="map-wrap">
+          <svg id="map" class="map" preserveAspectRatio="xMidYMid meet" role="img" aria-label="박물관 지도"></svg>
+          <button class="map-zoomout" id="btn-all-korea" type="button" hidden>전국</button>
+        </div>
+        <div class="chip-row" id="sido-row"></div>
+        <div class="chip-row" id="sgg-row" hidden></div>
+        <p class="dim list-count" id="map-count"></p>
+        <ul class="m-list" id="map-list"></ul>
+      </section>
+
+      <section class="screen" data-screen="near">
+        <div class="hud">
+          <button class="hud-quit" id="btn-near-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="near-title">내 주변</h2>
+          <button class="opt-chip free-chip" id="chip-free-near" type="button">무료만</button>
+        </div>
+        <p class="dim near-status" id="near-status"></p>
+        <div class="near-actions" id="near-actions" hidden>
+          <button class="btn secondary" id="btn-near-retry">다시 시도</button>
+          <button class="btn secondary" id="btn-near-region">지역별로 찾기</button>
+        </div>
+        <ul class="m-list" id="near-list"></ul>
+        <p class="dim fine" id="near-privacy"></p>
+      </section>
+
+      <section class="screen" data-screen="detail">
+        <div class="hud">
+          <button class="hud-quit" id="btn-detail-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="d-name"></h2>
+        </div>
+        <div class="d-badges" id="d-badges"></div>
+        <div class="card d-card">
+          <dl class="d-rows" id="d-rows"></dl>
+        </div>
+        <p class="dim fine" id="d-ref"></p>
+        <div class="d-actions" id="d-actions">
+          <div class="result-actions" id="d-actions-row">
+            <button class="btn secondary" id="btn-stamp">도장 찍기</button>
+            <button class="btn secondary" id="btn-next">다음 곳</button>
+            <button class="btn secondary" id="btn-d-home">처음으로</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="stamps">
+        <div class="hud">
+          <button class="hud-quit" id="btn-stamps-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="stamps-title">도장 수첩</h2>
+        </div>
+        <div class="card stamp-total"><span id="stamps-total"></span></div>
+        <div class="stamp-grid" id="stamp-grid"></div>
+        <p class="dim history-empty" id="stamps-empty" hidden></p>
+        <ul class="m-list" id="stamps-list"></ul>
+      </section>
+
+      <section class="screen" data-screen="about">
+        <div class="hud">
+          <button class="hud-quit" id="btn-about-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="about-title">정보 출처</h2>
+        </div>
+        <div class="card about-card">
+          <p id="about-body"></p>
+          <dl class="d-rows" id="about-rows"></dl>
+        </div>
+      </section>
+
+      <div class="mini-toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

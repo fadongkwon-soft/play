@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"quiz-battle","name":"상식 대결","nameEn":"Trivia Battle","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.quiz_battle","tossUrl":"","playQrUrl":"/assets/img/play-qr/quiz-battle.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/quiz-battle/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101b3d" />
+    <title>상식 대결</title>
+    <script type="module" crossorigin src="./assets/index-uRTLozO_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cb2xDgtV.css">
+  </head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home">
+        <div class="top-row">
+          <h1 class="title" id="title">상식 대결</h1>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <p class="dim tagline" id="tagline"></p>
+
+        <div class="block">
+          <div class="label" id="cat-label">분야 고르기</div>
+          <div class="cat-grid" id="cat-grid"></div>
+        </div>
+
+        <div class="block">
+          <button class="btn wide" id="btn-party">여럿이 하기</button>
+          <div class="cta">
+            <button class="btn wide duel-btn" id="btn-duel">둘이 대결</button>
+            <button class="btn secondary wide" id="btn-solo">혼자 하기</button>
+          </div>
+          <p class="dim small" id="best-line"></p>
+          <p class="dim small" id="home-msg" hidden></p>
+        </div>
+
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="setup">
+        <h2 id="setup-title">모임 설정</h2>
+        <div class="block">
+          <div class="label" id="rounds-label">문제 수</div>
+          <div class="chips" id="rounds-chips"></div>
+        </div>
+        <div class="block">
+          <div class="label" id="secs-label">제한 시간</div>
+          <div class="chips" id="secs-chips"></div>
+        </div>
+        <div class="block">
+          <div class="label" id="players-label">팀 / 사람</div>
+          <p class="dim small" id="players-hint"></p>
+          <div class="count-row">
+            <button class="chip" id="btn-count-minus" type="button" aria-label="-">−</button>
+            <input class="count-n" id="count-n" type="number" inputmode="numeric" min="2" value="2" aria-label="인원" />
+            <button class="chip" id="btn-count-plus" type="button" aria-label="+">+</button>
+            <button class="chip on" id="btn-fill-numbers" type="button">번호로 채우기</button>
+          </div>
+          <div id="player-list" class="slot-list"></div>
+          <button class="btn secondary wide" id="btn-add-player">+ 추가</button>
+        </div>
+        <div class="cta">
+          <button class="btn wide" id="btn-party-start">시작</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud-wrap" id="hud-wrap">
+          <div class="hud">
+            <button class="hud-quit" id="btn-quit" aria-label="나가기">&larr;</button>
+            <span class="hud-round" id="hud-round"></span>
+            <span class="hud-score" id="hud-score"></span>
+          </div>
+          <div class="mini-track" id="mini-track" hidden><div class="mini-bar" id="mini-bar"></div></div>
+        </div>
+
+        <!-- 여럿이 하기·혼자 하기 공용 -->
+        <div class="std" id="std-view">
+          <div class="score-strip" id="score-strip"></div>
+          <div class="q-card">
+            <div class="cat-tag" id="cat-tag"></div>
+            <div class="q-text" id="q-text"></div>
+          </div>
+          <div class="timer">
+            <div class="timer-track"><div class="timer-bar" id="timer-bar"></div></div>
+            <span class="timer-text" id="timer-text"></span>
+          </div>
+          <div class="choices" id="choices"></div>
+          <div class="feedback" id="feedback" hidden>
+            <div class="fb-msg" id="fb-msg"></div>
+            <div class="fb-explain" id="fb-explain"></div>
+          </div>
+          <div class="ctl" id="party-run">
+            <button class="btn wide" id="btn-reveal">정답 보기</button>
+          </div>
+          <div class="ctl" id="party-reveal" hidden>
+            <div class="label" id="who-label">누가 맞혔나요?</div>
+            <p class="dim small" id="who-hint"></p>
+            <div class="who-chips" id="who-chips"></div>
+            <button class="btn wide" id="btn-award" disabled>점수 주고 다음</button>
+            <button class="btn secondary wide" id="btn-nobody">아무도 못 맞혔어요</button>
+          </div>
+          <div class="ctl" id="solo-next" hidden>
+            <button class="btn wide" id="btn-next">다음</button>
+          </div>
+        </div>
+
+        <!-- 둘이 대결: 위쪽(1)은 180도 돌려 마주 앉은 사람이 읽는다 -->
+        <div class="duel-half top" id="duel-top" data-who="1" hidden>
+          <div class="dh-head"><span class="dh-name"></span><span class="dh-msg"></span><b class="dh-score"></b></div>
+          <div class="dh-q"></div>
+          <div class="dh-choices"></div>
+        </div>
+        <div class="duel-half bottom" id="duel-bottom" data-who="0" hidden>
+          <div class="dh-head"><span class="dh-name"></span><span class="dh-msg"></span><b class="dh-score"></b></div>
+          <div class="dh-q"></div>
+          <div class="dh-choices"></div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">결과</h2>
+        <div class="winner" id="winner"></div>
+        <ol class="rank-list" id="rank-list"></ol>
+        <div class="cta">
+          <button class="btn wide" id="btn-retry">다시 하기</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

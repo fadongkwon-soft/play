@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"penalty-roulette","name":"벌칙 룰렛","nameEn":"Penalty Wheel","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.penalty_roulette","tossUrl":"","playQrUrl":"/assets/img/play-qr/penalty-roulette.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/penalty-roulette/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d1230" />
+    <title>벌칙 룰렛</title>
+    <script type="module" crossorigin src="./assets/index-1JZeZZK-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Blgm2Ode.css">
+  </head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home">
+        <div class="top-row">
+          <h1 class="title" id="title">벌칙 룰렛</h1>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+          <button class="icon-btn" id="btn-sound" aria-label="소리">&#9835;</button>
+        </div>
+
+        <div class="wheel-box" id="wheelBox">
+          <div class="pointer" id="pointer"></div>
+          <div class="rim">
+            <canvas id="wheel"></canvas>
+            <div class="hub"></div>
+          </div>
+        </div>
+
+        <div class="cta">
+          <button class="btn spin-btn" id="btn-spin">돌리기</button>
+        </div>
+
+        <div class="row-btns">
+          <button class="btn secondary" id="btn-edit">칸 편집</button>
+        </div>
+
+        <div class="history" id="history">
+          <div class="history-head">
+            <span id="history-title">지난 결과</span>
+            <button class="link-btn" id="btn-clear-history">기록 지우기</button>
+          </div>
+          <ol id="history-list"></ol>
+          <p class="dim" id="history-empty">아직 돌린 적이 없어요</p>
+        </div>
+
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="edit">
+        <h2 id="edit-title">벌칙 칸 편집</h2>
+        <div class="block">
+          <div class="label" id="sets-label">기본 세트</div>
+          <div class="chips" id="set-chips"></div>
+        </div>
+        <div class="block">
+          <div class="label"><span id="slots-label">벌칙 칸</span> <span class="dim small" id="slots-hint"></span></div>
+          <div id="slot-list" class="slot-list"></div>
+          <button class="btn secondary wide" id="btn-add-slot">+ 칸 추가</button>
+          <p class="warn" id="slots-warn" hidden></p>
+        </div>
+        <div class="block">
+          <div class="label" id="roster-title">참가자 명단</div>
+          <p class="dim small" id="roster-hint"></p>
+          <!-- 인원 −/+ 와 번호로 채우기(10/23 사용자 요청): 이름을 안 쳐도 1번·2번…으로 걸린 사람 뽑기 -->
+          <div class="count-row">
+            <button class="chip" id="btn-count-minus" type="button" aria-label="-">−</button>
+            <input class="count-n" id="count-n" type="number" inputmode="numeric" min="0" value="0" aria-label="참가자 수" />
+            <button class="chip" id="btn-count-plus" type="button" aria-label="+">+</button>
+            <button class="chip on" id="btn-fill-numbers" type="button">번호로 채우기</button>
+          </div>
+          <div id="roster-list" class="slot-list"></div>
+          <button class="btn secondary wide" id="btn-add-person">+ 참가자 추가</button>
+        </div>
+        <button class="btn wide" id="btn-edit-done">완료</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <div class="result-card" id="result-card">
+          <div class="result-label" id="result-label">오늘의 벌칙</div>
+          <div class="result-text" id="result-text"></div>
+        </div>
+        <div class="who" id="who" hidden></div>
+        <div class="cta">
+          <button class="btn spin-btn" id="btn-again">한 번 더 돌리기</button>
+        </div>
+        <button class="btn secondary wide" id="btn-who" hidden>걸린 사람 뽑기</button>
+      </section>
+    </div>
+  </body>
+</html>

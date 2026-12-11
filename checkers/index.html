@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"checkers","name":"체커","nameEn":"Checkers","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.checkers","tossUrl":"https://fadongkwon.com/toss/checkers/","playQrUrl":"/assets/img/play-qr/checkers.png","tossQrUrl":"/assets/img/toss-qr/checkers.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/checkers/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>체커</title>
+    <script type="module" crossorigin src="./assets/index-BvCsn_tS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cv3Z94VA.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">🏁 체커</h1>
+        <p class="dim" id="tagline">뛰어넘어 잡고 킹이 되세요</p>
+
+        <div class="card stat-card" id="stat-card">
+          <div class="stat-row">
+            <span class="dim" id="stat-ai-label">컴퓨터 대전</span>
+            <span id="stat-ai-value"></span>
+          </div>
+        </div>
+
+
+        <div class="opt-grid" id="opt-grid"></div>
+        <div class="opts"></div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 전적</button>
+          <button class="btn secondary" id="btn-rules">📖 게임 방법</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-turn" id="hud-turn">검정 차례</span>
+          <button class="btn secondary undo-btn" id="btn-undo">↩️ 무르기</button>
+        </div>
+        <div class="score-row">
+          <span class="score-chip" id="score-black"><span class="mini-disc black"></span><b id="n-black">0</b></span>
+          <span class="score-label dim" id="score-label">잡은 말</span>
+          <span class="score-chip" id="score-red"><b id="n-red">0</b><span class="mini-disc red"></span></span>
+        </div>
+        <div class="board-wrap" id="board"></div>
+        <p class="must-note dim" id="must-note">잡을 수 있으면 반드시 잡아야 해요</p>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 전적</h2>
+        <div class="card records-card" id="records-body"></div>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🎉 승리!</h2>
+        <p class="result-detail" id="result-detail" hidden></p>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 전적</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

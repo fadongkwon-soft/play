@@ -1,0 +1,22 @@
+{
+  "name": "미용사 필기 문제은행",
+  "short_name": "미용사 필기",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#DB2777",
+  "theme_color": "#DB2777",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

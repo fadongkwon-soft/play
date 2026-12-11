@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"dots-boxes","name":"점 잇기","nameEn":"Dots and Boxes","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.dots_boxes","tossUrl":"https://fadongkwon.com/toss/dots-boxes/","playQrUrl":"/assets/img/play-qr/dots-boxes.png","tossQrUrl":"/assets/img/toss-qr/dots-boxes.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/dots-boxes/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>점 잇기</title>
+    <script type="module" crossorigin src="./assets/index-ChDZ9m2U.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CvhejIK5.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">🔳 점 잇기</h1>
+        <p class="dim" id="tagline">선을 이어 네모를 완성하고 더 많이 차지하세요</p>
+
+        <div class="card stat-card" id="stat-card">
+          <div class="stat-row">
+            <span class="dim" id="stat-ai-label">컴퓨터 대전</span>
+            <span id="stat-ai-value"></span>
+          </div>
+        </div>
+
+
+        <div class="opt-grid" id="opt-grid"></div>
+        <div class="opts"></div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 전적</button>
+          <button class="btn secondary" id="btn-rules">📖 게임 방법</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-turn" id="hud-turn">내 차례</span>
+          <button class="btn secondary undo-btn" id="btn-undo">↩️ 무르기</button>
+        </div>
+        <div class="score-row">
+          <span class="score-chip side-a" id="score-a"><i class="ico ico-a"></i><span class="who" id="who-a">나</span><b id="n-a">0</b></span>
+          <span class="score-chip side-b" id="score-b"><b id="n-b">0</b><span class="who" id="who-b">AI</span><i class="ico ico-b"></i></span>
+        </div>
+        <div class="board-wrap" id="board"></div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 전적</h2>
+        <div class="card records-card" id="records-body"></div>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🎉 승리!</h2>
+        <p class="result-detail" id="result-detail" hidden></p>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 전적</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

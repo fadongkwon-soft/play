@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"ladder","name":"사다리타기","nameEn":"Ladder Game","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.ladder","tossUrl":"","playQrUrl":"/assets/img/play-qr/ladder.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/ladder/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>사다리타기</title>
+    <script type="module" crossorigin src="./assets/index-eWtMwDWC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D2h8-nKw.css">
+  </head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">사다리타기</h1>
+        <p class="dim" id="tagline">이름만 적으면 바로 뽑기</p>
+
+        <div class="card setup">
+          <div class="setup-head">
+            <span class="setup-title" id="t-people">참가자</span>
+            <div class="stepper">
+              <button class="step-btn" id="p-minus" type="button">−</button>
+              <input class="step-n" id="p-n" type="number" inputmode="numeric" min="2" value="4" aria-label="참가자" />
+              <button class="step-btn" id="p-plus" type="button">+</button>
+            </div>
+          </div>
+          <div class="fields" id="names"></div>
+          <!-- 빈 이름 칸을 1번·2번…으로 한 번에(10/23 사용자 요청) -->
+          <button class="chip-btn fill-btn" id="btn-fill" type="button">번호로 채우기</button>
+          <p class="dim small" id="t-saved">이름은 이 기기에 기억돼요</p>
+        </div>
+
+        <div class="card setup">
+          <div class="setup-head">
+            <span class="setup-title" id="t-results">결과 칸</span>
+          </div>
+          <p class="dim small" id="t-results-hint"></p>
+          <div class="presets">
+            <button class="chip-btn" id="pre-win" type="button"></button>
+            <button class="chip-btn" id="pre-pen" type="button"></button>
+            <button class="chip-btn" id="pre-order" type="button"></button>
+            <button class="chip-btn" id="pre-clear" type="button"></button>
+          </div>
+          <div class="fields" id="results"></div>
+        </div>
+
+        <div class="start-row">
+          <button class="btn big-btn" id="btn-start">사다리 타기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-hint dim" id="hud-hint"></span>
+        </div>
+        <div class="game-actions">
+          <button class="btn secondary" id="btn-all">전체 한 번에 보기</button>
+          <button class="btn" id="btn-table" hidden>결과 표 보기</button>
+        </div>
+        <div class="lad-scroll" id="lad-scroll"></div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">결과</h2>
+        <div class="card result-card" id="result-table"></div>
+        <button class="btn big-btn" id="btn-retry">다시 하기</button>
+      </section>
+    </div>
+  </body>
+</html>

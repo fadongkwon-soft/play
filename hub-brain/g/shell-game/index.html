@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-brain","name":"파동권 뇌나이","nameEn":"FDK Brain Check","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_brain","tossUrl":"https://fadongkwon.com/toss/hub-brain/","playQrUrl":"/assets/img/play-qr/hub-brain.png","tossQrUrl":"/assets/img/toss-qr/hub-brain.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-brain/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>야바위</title>
+    <script src="../../hub-env.js" data-hub-game="shell-game" data-hub-page="shell-game" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-Y2zOhmZ_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CMZzFonC.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" type="button" aria-label="소리 켜기/끄기"></button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title"><span class="title-cup" aria-hidden="true"></span><span id="title-text">야바위</span></h1>
+        <p class="dim" id="tagline">공이 든 컵을 끝까지 눈으로 따라가세요<br />맞힐수록 더 빠르고 더 많이 섞여요</p>
+        <div class="card" id="best-card" hidden>
+          <div class="dim" id="label-best">내 최고 기록</div>
+          <div class="big" id="best-value"></div>
+        </div>
+        <div class="modes" id="modes"></div>
+        <div class="start-row">
+          <button class="btn" id="btn-start" type="button">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records" type="button">기록</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game" id="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" type="button" aria-label="나가기">←</button>
+          <span id="hud-round">라운드 1</span>
+          <span class="lives" id="hud-lives" aria-label="목숨"></span>
+          <span class="dim" id="hud-score">맞힘 0</span>
+        </div>
+        <div class="stage" id="stage"></div>
+        <p class="hint" id="hint">잘 보세요</p>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">기록 TOP 10</h2>
+        <div class="modes" id="records-tabs"></div>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.<br />첫 도전으로 1위를 새겨 보세요!</p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" type="button" hidden>토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back" type="button">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">결과</h2>
+        <div class="grade" id="grade"></div>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-score">맞힌 라운드</span><span class="big" id="res-score"></span></div>
+          <div class="row"><span class="dim" id="label-reached">도달 라운드</span><span id="res-reached"></span></div>
+          <div class="row"><span class="dim" id="label-swaps">최대 섞기 횟수</span><span id="res-swaps"></span></div>
+          <div class="row" id="rank-row" hidden>
+            <span class="record" id="rank-text"></span>
+          </div>
+        </div>
+        <button class="btn" id="btn-retry" type="button">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share" type="button">자랑하기</button>
+          <button class="btn secondary" id="btn-result-records" type="button">기록</button>
+          <button class="btn secondary" id="btn-home" type="button">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

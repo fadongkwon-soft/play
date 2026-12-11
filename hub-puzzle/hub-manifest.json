@@ -1,0 +1,82 @@
+{
+  "hub": "puzzle",
+  "builtAt": "2026-12-09T14:45:39.811Z",
+  "bridge": false,
+  "pages": [
+    {
+      "page": "sudoku",
+      "game": "sudoku",
+      "mode": "production"
+    },
+    {
+      "page": "nonogram",
+      "game": "nonogram",
+      "mode": "production"
+    },
+    {
+      "page": "lights-off",
+      "game": "lights-off",
+      "mode": "production"
+    },
+    {
+      "page": "minesweeper",
+      "game": "minesweeper",
+      "mode": "production"
+    },
+    {
+      "page": "slide-puzzle",
+      "game": "slide-puzzle",
+      "mode": "production"
+    },
+    {
+      "page": "box-push",
+      "game": "box-push",
+      "mode": "production"
+    },
+    {
+      "page": "block-escape",
+      "game": "block-escape",
+      "mode": "production"
+    },
+    {
+      "page": "mahjong-rogue",
+      "game": "mahjong-rogue",
+      "mode": "production"
+    },
+    {
+      "page": "screw-fill",
+      "game": "screw-fill",
+      "mode": "production"
+    },
+    {
+      "page": "merge-diner",
+      "game": "merge-diner",
+      "mode": "production"
+    },
+    {
+      "page": "game-2048",
+      "game": "game-2048",
+      "mode": "production"
+    },
+    {
+      "page": "make-ten",
+      "game": "make-ten",
+      "mode": "production"
+    },
+    {
+      "page": "block-fill",
+      "game": "block-fill",
+      "mode": "production"
+    },
+    {
+      "page": "merge-pop",
+      "game": "merge-pop",
+      "mode": "production"
+    },
+    {
+      "page": "bubble-pop",
+      "game": "bubble-pop",
+      "mode": "production"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-board","name":"파동권 한판승부","nameEn":"FDK Board Duel","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_board","tossUrl":"https://fadongkwon.com/toss/hub-board/","playQrUrl":"/assets/img/play-qr/hub-board.png","tossQrUrl":"/assets/img/toss-qr/hub-board.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-board/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>윷 땅따먹기</title>
+    <script src="../../hub-env.js" data-hub-game="yut-territory" data-hub-page="yut-territory" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-DM_RwVff.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CKQBJYFG.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="Sound">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <div class="logo" aria-hidden="true">
+          <span class="lg c0"></span><span class="lg c1"></span><span class="lg c2"></span><span class="lg c3"></span>
+        </div>
+        <h1 class="title" id="title"></h1>
+        <p class="dim tagline" id="tagline"></p>
+        <button class="btn daily-btn" id="btn-daily">
+          <span id="daily-label"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <button class="btn" id="btn-continue" hidden></button>
+        <div class="seg" id="seg" role="radiogroup">
+          <button class="seg-btn" data-rivals="2" role="radio"></button>
+          <button class="seg-btn" data-rivals="3" role="radio"></button>
+        </div>
+        <div class="start-row">
+          <button class="btn" id="btn-start"></button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records"></button>
+          <button class="btn secondary" id="btn-rules"></button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="Home">←</button>
+          <span class="hud-round" id="hud-round"></span>
+          <button class="hud-speed" id="btn-speed" aria-label="Speed"></button>
+        </div>
+        <div class="scores" id="scores"></div>
+        <div class="board-wrap" id="board-wrap">
+          <canvas id="board"></canvas>
+        </div>
+        <div class="ctrl">
+          <div class="yut-zone">
+            <div class="yut-sticks" id="sticks">
+              <span class="stick mark"><i>×</i><i>×</i><i>×</i></span>
+              <span class="stick"><i>×</i><i>×</i><i>×</i></span>
+              <span class="stick"><i>×</i><i>×</i><i>×</i></span>
+              <span class="stick"><i>×</i><i>×</i><i>×</i></span>
+            </div>
+            <div class="yut-result" id="yut-result"><b>&nbsp;</b><small>&nbsp;</small></div>
+          </div>
+          <div class="action">
+            <p class="turn-msg" id="turn-msg"></p>
+            <button class="btn throw-btn" id="btn-throw"></button>
+            <div class="dpad" id="dpad" hidden>
+              <button class="dir" data-dir="0">▲</button>
+              <button class="dir" data-dir="3">◀</button>
+              <span class="dpad-left" id="steps-left"></span>
+              <button class="dir" data-dir="1">▶</button>
+              <button class="dir" data-dir="2">▼</button>
+            </div>
+          </div>
+        </div>
+        <div class="rethrow-row" id="rethrow-row" hidden>
+          <button class="btn secondary rethrow-btn" id="btn-rethrow"></button>
+          <p class="ad-notice dim" id="rethrow-notice"></p>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title"></h2>
+        <p class="dim" id="result-sub"></p>
+        <div class="card result-card">
+          <div class="share-bars" id="share-bars"></div>
+          <div class="row"><span class="dim" id="label-myland"></span><span class="big" id="res-cells"></span></div>
+          <div class="row"><span class="dim" id="label-gain"></span><span id="res-gain"></span></div>
+          <div class="row"><span class="dim" id="label-cuts"></span><span id="res-cuts"></span></div>
+          <div class="row" id="res-best-row" hidden><span class="record" id="res-best"></span></div>
+        </div>
+        <button class="btn" id="btn-retry"></button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share"></button>
+          <button class="btn secondary" id="btn-result-records"></button>
+          <button class="btn secondary" id="btn-home"></button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="rules">
+        <h2 id="rules-title"></h2>
+        <ol class="card rules-list" id="rules-list"></ol>
+        <button class="btn secondary" id="btn-rules-back"></button>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title"></h2>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim center" id="records-empty" hidden></p>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-games"></span><span id="st-games">0</span></div>
+          <div class="row"><span class="dim" id="label-wins"></span><span id="st-wins">0</span></div>
+          <div class="row"><span class="dim" id="label-best"></span><span id="st-best">-</span></div>
+          <div class="row"><span class="dim" id="label-gain2"></span><span id="st-gain">0</span></div>
+        </div>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden></button>
+        <button class="btn secondary" id="btn-records-back"></button>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-edu","name":"파동권 하루상식","nameEn":"FDK Daily Quiz","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_edu","tossUrl":"https://fadongkwon.com/toss/hub-edu/","playQrUrl":"/assets/img/play-qr/hub-edu.png","tossQrUrl":"/assets/img/toss-qr/hub-edu.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-edu/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>한글 연금술</title>
+    <script src="../../hub-env.js" data-hub-game="hangul-alchemy" data-hub-page="hangul-alchemy" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-CdWnTHyN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BciHJpAs.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" >🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <div class="logo" aria-hidden="true"><span>ㄱ</span><span>ㅏ</span><span class="eq">→</span><span>가</span></div>
+        <h1 class="title" id="title"></h1>
+        <p class="dim tagline" id="tagline"></p>
+        <div class="start-row">
+          <button class="btn daily-btn" id="btn-daily">
+            <span id="daily-label"></span>
+            <span class="daily-sub" id="daily-sub"></span>
+          </button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <button class="btn" id="btn-free"></button>
+        <p class="dim free-sub" id="free-sub"></p>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-dex"></button>
+          <button class="btn secondary" id="btn-records"></button>
+          <button class="btn secondary" id="btn-rules"></button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit">←</button>
+          <div class="hud-goal">
+            <div class="hud-title" id="hud-title"></div>
+            <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+          </div>
+          <button class="hint-btn" id="btn-hint"><span id="hint-label"></span></button>
+        </div>
+        <p class="ad-notice dim" id="hint-ad-notice" hidden></p>
+        <div class="targets" id="targets" hidden></div>
+        <div class="bench">
+          <button class="slot" id="slot-a"></button>
+          <span class="op">+</span>
+          <button class="slot" id="slot-b"></button>
+          <span class="op">=</span>
+          <div class="slot result" id="slot-r"></div>
+        </div>
+        <p class="msg" id="msg"></p>
+        <div class="inv" id="inv"></div>
+        <div class="overlay" id="chapter-overlay" hidden>
+          <div class="overlay-card">
+            <div class="overlay-emoji">🎉</div>
+            <div class="overlay-title" id="chapter-title"></div>
+            <p class="dim" id="chapter-desc"></p>
+            <button class="btn" id="btn-chapter-ok"></button>
+          </div>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title"></h2>
+        <div class="result-words" id="res-words"></div>
+        <div class="card res-card">
+          <div class="row"><span class="dim" id="label-moves"></span><span id="res-moves"></span></div>
+          <div class="row"><span class="dim" id="label-hints"></span><span id="res-hints"></span></div>
+          <div class="row"><span class="dim" id="label-score"></span><span class="big" id="res-score"></span></div>
+          <div class="row"><span class="dim" id="label-par"></span><span id="res-par"></span></div>
+          <div class="row" id="res-best-row" hidden><span class="record" id="res-best"></span></div>
+        </div>
+        <button class="btn" id="btn-res-free"></button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share"></button>
+          <button class="btn secondary" id="btn-res-records"></button>
+          <button class="btn secondary" id="btn-res-home"></button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="dex">
+        <h2><span id="dex-title"></span> <span class="dim" id="dex-count"></span></h2>
+        <div class="dex" id="dex"></div>
+        <button class="btn secondary" id="btn-dex-back"></button>
+      </section>
+
+      <section class="screen" data-screen="rules">
+        <h2 id="rules-title"></h2>
+        <ol class="card rules-list" id="rules-list"></ol>
+        <button class="btn secondary" id="btn-rules-back"></button>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title"></h2>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-found"></span><span id="st-found"></span></div>
+          <div class="row"><span class="dim" id="label-st-moves"></span><span id="st-moves"></span></div>
+          <div class="row"><span class="dim" id="label-st-daily"></span><span id="st-daily"></span></div>
+          <div class="row"><span class="dim" id="label-st-streak"></span><span id="st-streak"></span></div>
+        </div>
+        <h3 class="dim" id="words-rec-title"></h3>
+        <ol id="words-list" class="records"></ol>
+        <p class="dim center" id="words-empty" hidden></p>
+        <h3 class="dim" id="daily-rec-title"></h3>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim center" id="records-empty" hidden></p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden></button>
+        <button class="btn secondary" id="btn-reset"></button>
+        <button class="btn secondary" id="btn-records-back"></button>
+      </section>
+    </div>
+  </body>
+</html>

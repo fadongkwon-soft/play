@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-arcade","name":"파동권 오락실","nameEn":"FDK Arcade","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_arcade","tossUrl":"https://fadongkwon.com/toss/hub-arcade/","playQrUrl":"/assets/img/play-qr/hub-arcade.png","tossQrUrl":"/assets/img/toss-qr/hub-arcade.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-arcade/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>타워 쌓기</title>
+    <script src="../../hub-env.js" data-hub-game="tower-stack" data-hub-page="tower-stack" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-BY3e9GpC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BtU7Ukvm.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">🏗️ 타워 쌓기</h1>
+        <p class="dim" id="tagline">
+          좌우로 움직이는 블록을 타이밍 맞춰 탭!<br />어긋나면 잘려나가요, 정확할수록 높이 쌓여요
+        </p>
+        <div class="card best-card" id="best-card" hidden>
+          <div class="best-col"><div class="dim" id="label-best-floor">최고 층수</div><div class="big" id="best-floor"></div></div>
+          <div class="best-col"><div class="dim" id="label-best-score">최고 점수</div><div class="big" id="best-score"></div></div>
+        </div>
+        <div class="opts"><button class="opt-chip" id="btn-items" type="button">🎁 아이템: 켬</button></div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-legend">🎁 아이템 도감</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-chip"><span class="dim" id="hud-floor-label">층</span> <b id="hud-floor">0</b></span>
+          <span class="hud-chip"><span class="dim" id="hud-score-label">점수</span> <b id="hud-score">0</b></span>
+          <span class="hud-effects" id="hud-effects"></span>
+        </div>
+        <div class="board" id="board">
+          <canvas id="canvas"></canvas>
+          <div class="popup" id="popup" hidden></div>
+          <div class="zone-banner" id="zone-banner" hidden></div>
+
+          <!-- 시작 전 안내: 터치하면 사라지고 게임 루프가 시작된다 -->
+          <div class="ready" id="ready">
+            <div class="ready-msg" id="ready-msg">탭해서 블록을 쌓아보세요</div>
+          </div>
+
+          <!-- 블록을 완전히 놓치면 뜨는 오버레이: 보상형 이어하기 1회 또는 종료 -->
+          <div class="gameover" id="gameover" hidden>
+            <div class="gameover-title" id="gameover-title">앗, 놓쳤어요!</div>
+            <div class="dim" id="gameover-floor"></div>
+            <button class="btn" id="btn-continue">📺 광고 보고 이어하기</button>
+            <button class="btn secondary" id="btn-finish">그만하기</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="legend">
+        <h2 id="legend-title">🎁 아이템 도감</h2>
+        <ul class="records legend-list" id="legend-list"></ul>
+        <button class="btn secondary" id="btn-legend-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 최고 층수 TOP 10</h2>
+        <div class="rec-tabs" id="records-tabs"></div>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.<br />첫 도전으로 1위를 새겨보세요!</p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🏗️ 타워 완성!</h2>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-clear-floor">쌓은 층수</span><span class="big" id="clear-floor"></span></div>
+          <div class="row"><span class="dim" id="label-clear-score">점수</span><span id="clear-score"></span></div>
+          <div class="row" id="combo-row" hidden>
+            <span class="dim" id="label-best-combo">최다 콤보</span><span id="clear-combo"></span>
+          </div>
+          <div class="row" id="rank-row" hidden>
+            <span class="record" id="rank-text"></span>
+          </div>
+        </div>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

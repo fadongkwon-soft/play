@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"wrecking-siege","name":"철퇴 공성전","nameEn":"Wrecking Siege","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.wrecking_siege","tossUrl":"","playQrUrl":"/assets/img/play-qr/wrecking-siege.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/wrecking-siege/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>철퇴 공성전</title>
+    <script type="module" crossorigin src="./assets/index-DLQmOABb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DAWj-R9n.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound">🔊</button>
+      <!-- 홈(가로): 왼쪽 제목·오늘의 성, 오른쪽 이어 하기·메뉴. 세로면 회전 안내가 덮는다 -->
+      <section class="screen active" data-screen="home">
+        <div class="home-col home-main">
+          <h1 class="title" id="title"></h1>
+          <p class="dim tagline" id="tagline"></p>
+          <button class="btn daily-btn" id="btn-daily">
+            <span id="daily-label"></span>
+            <span class="daily-sub" id="daily-sub"></span>
+          </button>
+          <button class="btn" id="btn-continue"></button>
+        </div>
+        <div class="home-col home-side">
+          <div class="home-links">
+            <button class="btn secondary" id="btn-levels"></button>
+            <button class="btn secondary" id="btn-records"></button>
+          </div>
+          <button class="btn secondary" id="btn-rules"></button>
+          <div class="promo" id="promo"></div>
+        </div>
+      </section>
+      <section class="screen" data-screen="levels">
+        <h2 id="levels-title"></h2>
+        <p class="dim" id="levels-stars"></p>
+        <div class="level-grid" id="level-grid"></div>
+        <button class="btn secondary" id="btn-levels-back"></button>
+      </section>
+      <!-- 게임: 캔버스가 화면 전체, HUD 칩은 위에 뜬다(오른쪽 위는 토스 ⋯ ✕ 자리라 비운다) -->
+      <section class="screen game-screen" data-screen="game">
+        <div class="stage" id="stage">
+          <canvas id="cv"></canvas>
+          <div class="float-layer" id="float-layer"></div>
+        </div>
+        <div class="hud-left">
+          <button class="hud-quit" id="btn-quit">←</button>
+          <span class="hud-stage" id="hud-stage"></span>
+        </div>
+        <div class="hud-rate" id="hud-rate-box">
+          <div class="rate-top"><span class="dim" id="hud-rate-label"></span><b id="hud-rate">0%</b></div>
+          <div class="rate-bar"><i id="rate-fill"></i><s class="goal" id="goal1"></s><s class="goal" id="goal2"></s><s class="goal" id="goal3"></s></div>
+          <div class="rate-balls" id="hud-balls"></div>
+        </div>
+        <p class="hint" id="hint"></p>
+        <div class="out-panel" id="out-panel" hidden>
+          <p class="out-title" id="out-title"></p>
+          <button class="btn" id="btn-ad-ball"></button>
+          <p class="ad-notice dim" id="ad-ball-notice"></p>
+          <button class="btn secondary" id="btn-see-result"></button>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+      </section>
+      <section class="screen" data-screen="result">
+        <h2 id="result-title"></h2>
+        <div class="result-stars" id="result-stars"></div>
+        <div class="result-row">
+          <div class="card result-card">
+            <div class="row"><span class="dim" id="label-rate"></span><span class="big" id="res-rate"></span></div>
+            <div class="row"><span class="dim" id="label-score"></span><span id="res-score"></span></div>
+            <div class="row"><span class="dim" id="label-balls"></span><span id="res-balls"></span></div>
+            <div class="row"><span class="dim" id="label-chain"></span><span id="res-chain"></span></div>
+            <div class="row" id="res-best-row" hidden><span class="record" id="res-best"></span></div>
+          </div>
+          <div class="result-actions">
+            <button class="btn" id="btn-next"></button>
+            <button class="btn secondary" id="btn-retry"></button>
+            <button class="btn secondary" id="btn-share"></button>
+            <div class="result-actions-row">
+              <button class="btn secondary" id="btn-result-levels"></button>
+              <button class="btn secondary" id="btn-home"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="screen" data-screen="rules">
+        <h2 id="rules-title"></h2>
+        <ol class="card rules-list" id="rules-list"></ol>
+        <button class="btn secondary" id="btn-rules-back"></button>
+      </section>
+      <section class="screen" data-screen="records">
+        <h2 id="records-title"></h2>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-st-stars"></span><span id="st-stars">0</span></div>
+          <div class="row"><span class="dim" id="label-st-cleared"></span><span id="st-cleared">0</span></div>
+          <div class="row"><span class="dim" id="label-st-rate"></span><span id="st-rate">0%</span></div>
+          <div class="row"><span class="dim" id="label-st-streak"></span><span id="st-streak">0</span></div>
+        </div>
+        <h3 class="sub-title" id="daily-title"></h3>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim center" id="records-empty" hidden></p>
+        <button class="btn secondary" id="btn-records-back"></button>
+      </section>
+    </div>
+    <div class="rotate-overlay" id="rotate-overlay" role="alert" aria-live="polite">
+      <svg class="rotate-ico" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="22" y="8" width="20" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="3" opacity=".45" />
+        <rect x="12" y="30" width="40" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="3.4" />
+        <path d="M50 14 A16 16 0 0 1 56 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <path d="M52 29 L56 28 L58 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <b class="rotate-title" id="rotate-title">기기를 가로로 돌려 주세요</b>
+      <span class="dim rotate-body" id="rotate-body">철퇴 공성전은 가로 화면에서 즐기는 게임이에요</span>
+    </div>
+  </body>
+</html>

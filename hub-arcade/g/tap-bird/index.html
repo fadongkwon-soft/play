@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-arcade","name":"파동권 오락실","nameEn":"FDK Arcade","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_arcade","tossUrl":"https://fadongkwon.com/toss/hub-arcade/","playQrUrl":"/assets/img/play-qr/hub-arcade.png","tossQrUrl":"/assets/img/toss-qr/hub-arcade.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-arcade/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>탭 버드</title>
+    <script src="../../hub-env.js" data-hub-game="tap-bird" data-hub-page="tap-bird" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-DsmqBAVz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DzXDlytS.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen home" data-screen="home">
+        <canvas class="home-demo" id="demo-cv" aria-hidden="true"></canvas>
+        <h1 class="title" id="title">🐤 탭 버드</h1>
+        <p class="dim" id="tagline">화면을 탭하면 새가 날아요.<br />기둥 사이를 지나 깃털을 모으고 새를 키우세요.</p>
+        <button class="card level-card" id="level-card" type="button">
+          <div class="level-row">
+            <span class="level-badge" id="home-level">Lv.1</span>
+            <span class="bird-chip" id="home-bird">🐤 참새</span>
+            <span class="feather-chip" id="home-feathers">🪶 0</span>
+          </div>
+          <div class="xp-bar"><div class="xp-fill" id="home-xp-fill"></div></div>
+          <div class="dim small" id="home-next"></div>
+          <div class="best-line" id="best-card" hidden><span id="label-best">🏁 클래식 최고</span> <b id="best-score"></b> <span class="dim" id="home-games"></span></div>
+        </button>
+        <div class="opts"><button class="opt-chip" id="btn-items" type="button">🎁 아이템: 켬</button></div>
+        <div class="main-row">
+          <button class="btn two-line" id="btn-start">🗺️ 모험 시작<span class="dim small" id="start-hint">스테이지 1-1</span></button>
+          <button class="btn two-line" id="btn-classic">🏁 클래식<span class="dim small" id="classic-hint">참새 고정 · 온라인 랭킹</span></button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-adv">🐦 새 · 강화</button>
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen adv" data-screen="adv">
+        <header class="adv-head">
+          <button class="adv-back" id="btn-adv-back" type="button" aria-label="돌아가기">←</button>
+          <h2 id="adv-title">🗺️ 모험</h2>
+          <span class="feather-chip" id="adv-feathers">🪶 0</span>
+        </header>
+        <div class="adv-tabs" id="adv-tabs">
+          <button type="button" data-tab="map" class="on" id="tab-map">🗺️</button>
+          <button type="button" data-tab="birds" id="tab-birds">🐦</button>
+          <button type="button" data-tab="up" id="tab-up">⬆️</button>
+          <button type="button" data-tab="style" id="tab-style">🎨</button>
+        </div>
+        <div class="adv-panel" id="panel-map">
+          <button class="daily-card" id="daily-card" type="button">
+            <span class="daily-title" id="daily-title">📅 오늘의 도전</span>
+            <span class="dim small" id="daily-sub"></span>
+          </button>
+          <div class="card missions" id="missions"></div>
+          <div id="worlds"></div>
+          <div class="home-links"><button class="btn secondary" id="btn-legend">🎁 아이템 도감</button></div>
+        </div>
+        <div class="adv-panel" id="panel-birds" hidden></div>
+        <div class="adv-panel" id="panel-up" hidden></div>
+        <div class="adv-panel" id="panel-style" hidden></div>
+        <div class="adv-start-wrap" id="adv-start-wrap">
+          <div class="adv-start-inner">
+            <button class="btn" id="btn-adv-start">▶</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="legend">
+        <h2 id="legend-title">🎁 아이템 도감</h2>
+        <ul class="legend-list" id="legend-list"></ul>
+        <button class="btn secondary" id="btn-legend-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="game-wrap">
+          <canvas id="cv"></canvas>
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <div class="score-float" id="score-float">0</div>
+          <div class="hud-fx" id="hud-fx"></div>
+          <div class="zone-banner" id="zone-banner" hidden></div>
+          <div class="perfect-pop" id="perfect-pop" hidden></div>
+          <div class="ready-overlay" id="ready-overlay">
+            <div class="ready-msg" id="ready-msg">탭해서 날기 시작!</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 기록</h2>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden></p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">💥 게임 오버</h2>
+        <div class="grade" id="grade"></div>
+        <div class="stars" id="stars" hidden></div>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-score">점수</span><span class="big" id="clear-score"></span></div>
+          <div class="row"><span class="dim" id="label-coins">코인</span><span id="clear-coins"></span></div>
+          <div class="row" id="best-line"><span class="dim" id="label-best2">최고 기록</span><span id="clear-best"></span></div>
+          <div class="row" id="best-row" hidden><span class="record" id="best-text"></span></div>
+          <div class="row gains" id="gain-row" hidden><span id="gain-feathers"></span><span id="gain-xp"></span></div>
+          <div class="xp-bar" id="res-xp-bar" hidden><div class="xp-fill" id="res-xp-fill"></div></div>
+          <div class="dim small" id="res-next" hidden></div>
+        </div>
+        <button class="btn revive" id="btn-revive" hidden>📺 광고 보고 이어하기</button>
+        <button class="btn revive" id="btn-double" hidden>📺 광고 보고 깃털 2배</button>
+        <button class="btn" id="btn-next" hidden>다음 스테이지</button>
+        <button class="btn" id="btn-retry">다시 날기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "hub": "monsters",
+  "builtAt": "2026-12-09T10:46:27.308Z",
+  "bridge": false,
+  "pages": [
+    {
+      "page": "hangul-monsters",
+      "game": "hangul-monsters",
+      "mode": "production"
+    },
+    {
+      "page": "math-monsters",
+      "game": "math-monsters",
+      "mode": "production"
+    },
+    {
+      "page": "english-monsters",
+      "game": "english-monsters",
+      "mode": "production"
+    }
+  ]
+}

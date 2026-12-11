@@ -1,0 +1,97 @@
+{
+  "hub": "board",
+  "builtAt": "2026-12-09T14:44:44.792Z",
+  "bridge": false,
+  "pages": [
+    {
+      "page": "janggi",
+      "game": "janggi",
+      "mode": "production"
+    },
+    {
+      "page": "mini-go",
+      "game": "mini-go",
+      "mode": "production"
+    },
+    {
+      "page": "gomoku",
+      "game": "gomoku",
+      "mode": "production"
+    },
+    {
+      "page": "board-cards",
+      "game": "board-cards",
+      "mode": "production"
+    },
+    {
+      "page": "yut-nori",
+      "game": "yut-nori",
+      "mode": "production"
+    },
+    {
+      "page": "yut-territory",
+      "game": "yut-territory",
+      "mode": "production"
+    },
+    {
+      "page": "gonu",
+      "game": "gonu",
+      "mode": "production"
+    },
+    {
+      "page": "reversi",
+      "game": "reversi",
+      "mode": "production"
+    },
+    {
+      "page": "checkers",
+      "game": "checkers",
+      "mode": "production"
+    },
+    {
+      "page": "four-in-a-row",
+      "game": "four-in-a-row",
+      "mode": "production"
+    },
+    {
+      "page": "mancala",
+      "game": "mancala",
+      "mode": "production"
+    },
+    {
+      "page": "backgammon",
+      "game": "backgammon",
+      "mode": "production"
+    },
+    {
+      "page": "morris",
+      "game": "morris",
+      "mode": "production"
+    },
+    {
+      "page": "hex",
+      "game": "hex",
+      "mode": "production"
+    },
+    {
+      "page": "amazons",
+      "game": "amazons",
+      "mode": "production"
+    },
+    {
+      "page": "ultimate-ttt",
+      "game": "ultimate-ttt",
+      "mode": "production"
+    },
+    {
+      "page": "sea-battle",
+      "game": "sea-battle",
+      "mode": "production"
+    },
+    {
+      "page": "dots-boxes",
+      "game": "dots-boxes",
+      "mode": "production"
+    }
+  ]
+}

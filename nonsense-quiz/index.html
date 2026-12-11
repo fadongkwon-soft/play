@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"nonsense-quiz","name":"넌센스 퀴즈","nameEn":"Nonsense Quiz","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.nonsense_quiz","tossUrl":"","playQrUrl":"/assets/img/play-qr/nonsense-quiz.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/nonsense-quiz/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fff3c4" />
+    <title>넌센스 퀴즈</title>
+    <script type="module" crossorigin src="./assets/index-CzG9xM3E.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DIZ7GJ1m.css">
+  </head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home">
+        <div class="top-row">
+          <h1 class="title" id="title">넌센스 퀴즈</h1>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <p class="dim tagline" id="tagline"></p>
+
+        <div class="block">
+          <div class="label" id="level-label">난이도</div>
+          <div class="chips" id="level-chips"></div>
+        </div>
+
+        <div class="block">
+          <button class="btn wide" id="btn-party">여럿이 하기</button>
+          <div class="cta">
+            <button class="btn secondary wide" id="btn-solo">혼자 하기</button>
+          </div>
+          <div class="sub-label" id="input-label">혼자 하기 방식</div>
+          <div class="chips" id="input-chips"></div>
+          <p class="dim small" id="best-line"></p>
+          <p class="dim small" id="ko-note" hidden></p>
+        </div>
+
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="setup">
+        <h2 id="setup-title">모임 설정</h2>
+        <div class="block">
+          <div class="label" id="rounds-label">문제 수</div>
+          <div class="chips" id="rounds-chips"></div>
+        </div>
+        <div class="block">
+          <div class="label" id="secs-label">생각할 시간</div>
+          <div class="chips" id="secs-chips"></div>
+        </div>
+        <div class="block">
+          <div class="label" id="players-label">참가자</div>
+          <p class="dim small" id="players-hint"></p>
+          <!-- 인원 −/+·번호로 채우기·숫자 직접 입력: 초성 퀴즈 모임 설정과 같은 UI -->
+          <div class="count-row">
+            <button class="chip" id="btn-count-minus" type="button" aria-label="-">−</button>
+            <input class="count-n" id="count-n" type="number" inputmode="numeric" min="2" value="2" aria-label="인원" />
+            <button class="chip" id="btn-count-plus" type="button" aria-label="+">+</button>
+            <button class="chip on" id="btn-fill-numbers" type="button">번호로 채우기</button>
+          </div>
+          <div id="player-list" class="slot-list"></div>
+          <button class="btn secondary wide" id="btn-add-player">+ 추가</button>
+        </div>
+        <div class="cta">
+          <button class="btn wide" id="btn-party-start">시작</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">&larr;</button>
+          <span class="hud-round" id="hud-round"></span>
+          <span class="hud-score" id="hud-score"></span>
+        </div>
+
+        <div class="score-strip" id="score-strip"></div>
+
+        <div class="q-card">
+          <div class="level-tag" id="level-tag"></div>
+          <p class="q-text" id="q-text"></p>
+          <p class="hint-box" id="hint-box" hidden></p>
+        </div>
+
+        <div class="timer" id="timer">
+          <div class="timer-track"><div class="timer-bar" id="timer-bar"></div></div>
+          <span class="timer-text" id="timer-text"></span>
+        </div>
+
+        <!-- 여럿이: 문제 진행 -->
+        <div class="ctl" id="party-run">
+          <button class="btn wide" id="btn-reveal">정답 보기</button>
+          <button class="btn secondary wide" id="btn-party-hint">힌트 보기</button>
+        </div>
+
+        <!-- 여럿이: 정답 공개 + 누가 맞혔나 -->
+        <div class="ctl" id="party-reveal" hidden>
+          <div class="answer-box" id="party-answer"></div>
+          <div class="label" id="who-label">누가 맞혔나요?</div>
+          <p class="dim small" id="who-hint"></p>
+          <div class="who-chips" id="who-chips"></div>
+          <div class="two" id="party-next-row">
+            <button class="btn secondary" id="btn-nobody">아무도 못 맞혔어요</button>
+            <button class="btn" id="btn-party-next" disabled>다음</button>
+          </div>
+        </div>
+
+        <!-- 혼자: 4지선다 -->
+        <div class="ctl" id="solo-choices" hidden>
+          <div class="choice-grid" id="choice-grid"></div>
+        </div>
+
+        <!-- 혼자: 직접 입력 -->
+        <form class="ctl" id="solo-type" hidden autocomplete="off">
+          <input class="solo-input" id="solo-input" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <p class="solo-msg" id="solo-msg"></p>
+          <button class="btn wide" id="btn-submit" type="submit">확인</button>
+        </form>
+
+        <!-- 혼자: 힌트·포기(두 방식 공용) -->
+        <div class="ctl" id="solo-tools" hidden>
+          <div class="two">
+            <button class="btn secondary" id="btn-solo-hint" type="button">힌트 보기</button>
+            <button class="btn secondary" id="btn-skip" type="button">모르겠어요</button>
+          </div>
+          <p class="dim small" id="hint-cost"></p>
+        </div>
+
+        <!-- 혼자: 채점 결과 + 풀이 -->
+        <div class="ctl" id="solo-feedback" hidden>
+          <div class="answer-box" id="solo-answer"></div>
+          <button class="btn wide" id="btn-solo-next">다음</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">결과</h2>
+        <div class="winner" id="winner"></div>
+        <ol class="rank-list" id="rank-list"></ol>
+        <div class="cta">
+          <button class="btn wide" id="btn-retry">다시 하기</button>
+          <button class="btn secondary wide" id="btn-home">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

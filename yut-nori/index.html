@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"yut-nori","name":"윷놀이","nameEn":"Yut Nori","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.yut_nori","tossUrl":"https://fadongkwon.com/toss/yut-nori/","playQrUrl":"/assets/img/play-qr/yut-nori.png","tossQrUrl":"/assets/img/toss-qr/yut-nori.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/yut-nori/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>윷놀이</title>
+    <script type="module" crossorigin src="./assets/index-CZ_Tpi1f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-3BLrbq5v.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">🐎 윷놀이</h1>
+        <p class="dim" id="tagline">윷을 던져 말을 업고 지름길로 먼저 나가세요</p>
+
+        <div class="card stat-card" id="stat-card">
+          <div class="stat-row">
+            <span class="dim" id="stat-ai-label">컴퓨터 대전</span>
+            <span id="stat-ai-value"></span>
+          </div>
+        </div>
+
+        <div class="opt-grid" id="opt-grid"></div>
+        <div class="opts"></div>
+
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 전적</button>
+          <button class="btn secondary" id="btn-rules">📖 게임 방법</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-turn" id="hud-turn"><i class="tdot p1" id="hud-dot"></i><span id="hud-text">내 차례</span></span>
+        </div>
+        <div class="yut-players">
+          <div class="yut-pl p1" id="pl-1">
+            <i class="pl-dot"></i><b class="pl-name" id="pl-name-1">빨강</b
+            ><span class="pl-tray" id="tray-1"><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i></span>
+          </div>
+          <div class="yut-pl p2" id="pl-2">
+            <i class="pl-dot"></i><b class="pl-name" id="pl-name-2">파랑</b
+            ><span class="pl-tray" id="tray-2"><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i></span>
+          </div>
+        </div>
+        <div class="yut-board" id="board"></div>
+        <div class="yut-zone">
+          <div class="yut-sticks" id="sticks">
+            <div class="stick mark"><i>×</i><i>×</i><i>×</i></div>
+            <div class="stick flat"><i>×</i><i>×</i><i>×</i></div>
+            <div class="stick"><i>×</i><i>×</i><i>×</i></div>
+            <div class="stick flat"><i>×</i><i>×</i><i>×</i></div>
+          </div>
+          <div class="yut-result" id="yut-result"></div>
+        </div>
+        <div class="yut-chips" id="chips"></div>
+        <p class="yut-status" id="yut-status"></p>
+        <button class="btn yut-throw p1" id="btn-throw" type="button">윷 던지기</button>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 전적</h2>
+        <div class="card records-card" id="records-body"></div>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🎉 승리!</h2>
+        <p class="result-detail" id="result-detail" hidden></p>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 전적</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

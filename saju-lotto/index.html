@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"saju-lotto","name":"사주로또","nameEn":"Saju Lotto","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.saju_lotto","tossUrl":"https://fadongkwon.com/toss/saju-lotto/","playQrUrl":"/assets/img/play-qr/saju-lotto.png","tossQrUrl":"/assets/img/toss-qr/saju-lotto.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/saju-lotto/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d1b2a" />
+    <title>사주로또</title>
+    <script type="module" crossorigin src="./assets/index-sT1gfu_Z.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ByQOD7aH.css">
+  </head>
+  <body>
+    <div id="app">
+      <nav class="tabbar" id="tabbar">
+        <button class="tab" data-tab="home"><span class="tab-ico">🎰</span><span data-i18n="tabDraw">뽑기</span></button>
+        <button class="tab" data-tab="today"><span class="tab-ico">🧾</span><span data-i18n="tabToday">오늘 결과</span></button>
+        <button class="tab" data-tab="saved"><span class="tab-ico">🔖</span><span data-i18n="tabSaved">내 번호</span></button>
+        <button class="tab" data-tab="rounds"><span class="tab-ico">🎯</span><span data-i18n="tabRounds">당첨 번호</span></button>
+        <button class="tab" data-tab="luck"><span class="tab-ico">📊</span><span data-i18n="tabMyLuck">내 운</span></button>
+      </nav>
+      <!-- 뽑기 탭: 요약 한 줄 + 큰 버튼. 상세는 접어 둔다 -->
+      <section class="screen active" data-screen="home">
+        <header class="topbar">
+          <img class="topbar-icon" src="./icon.png" alt="" />
+          <span class="topbar-title" data-i18n="appName">사주로또</span>
+          <span class="topbar-actions">
+          </span>
+        </header>
+
+        <!-- 사주: 평소에는 요약 한 줄. 누르면 입력이 열린다 -->
+        <button class="summary-row" id="btn-toggle-birth" aria-expanded="false" aria-controls="birthPanel">
+          <span class="summary-ico">🔮</span>
+          <span class="summary-main">
+            <span class="summary-label" data-i18n="myBirth">내 사주</span>
+            <span class="summary-value" id="birthSummary">생년월일을 입력해 주세요</span>
+          </span>
+          <span class="summary-caret">▾</span>
+        </button>
+        <div class="card panel" id="birthPanel" hidden>
+          <div class="chips-row" id="profileChips"></div>
+          <div class="row2">
+            <label class="field field-year"><span data-i18n="birthYear">출생 연도</span><select id="sel-year"></select></label>
+            <label class="field"><span data-i18n="birthMonth">월</span><select id="sel-month"></select></label>
+            <label class="field"><span data-i18n="birthDay">일</span><select id="sel-day"></select></label>
+          </div>
+          <div class="row2">
+            <div class="seg" id="seg-calendar"></div>
+            <div class="seg" id="seg-gender"></div>
+          </div>
+          <label class="leap-row" id="leap-row" hidden><input type="checkbox" id="chk-leap"><span data-i18n="leapMonth">윤달</span></label>
+          <label class="field"><span data-i18n="birthTimeLabel">출생 시간대</span><select id="sel-birthtime"></select></label>
+          <label class="leap-row" id="latezi-row" hidden><input type="checkbox" id="chk-latezi"><span data-i18n="lateZi">밤 11시 30분 이후 출생(야자시)</span></label>
+        </div>
+
+        <!-- 추첨 옵션: 요약 한 줄 + 펼침 -->
+        <button class="summary-row" id="btn-toggle-options" aria-expanded="false" aria-controls="optionPanel">
+          <span class="summary-ico">🎰</span>
+          <span class="summary-main">
+            <span class="summary-label"><span data-i18n="extractionOptions">추첨 옵션</span> <span class="card-sub" id="activePreset"></span></span>
+            <span class="summary-value" id="optionSummary"></span>
+          </span>
+          <span class="summary-caret">▾</span>
+        </button>
+        <div class="card panel" id="optionPanel" hidden>
+          <div class="chips-row" id="presetChips"></div>
+          <div class="seg" id="seg-gametype"></div>
+          <div id="lottoOptions">
+            <div class="row2">
+              <label class="field"><span data-i18n="extractionStart">추출 시작 번호</span><select id="sel-start"></select></label>
+              <label class="field"><span data-i18n="extractionEnd">추출 끝 번호</span><select id="sel-end"></select></label>
+            </div>
+            <label class="field"><span data-i18n="extractionCount">게임당 번호 수</span><select id="sel-count"></select></label>
+            <!-- 보너스 번호(본번호와 다른 추첨기 — 유로밀리언 럭키스타 등). 한국 복권 빌드에서는 main.ts 가 숨긴다 -->
+            <div class="row2" id="bonusRow">
+              <label class="field"><span data-i18n="bonusCount">보너스 번호 수</span><select id="sel-bonus-count"></select></label>
+              <label class="field" id="bonusEndField"><span data-i18n="bonusEnd">보너스 끝 번호</span><select id="sel-bonus-end"></select></label>
+            </div>
+          </div>
+          <div class="row2">
+            <label class="field"><span data-i18n="extractionBasis">추첨 주기</span><select id="sel-basis"></select></label>
+            <label class="field" id="drawdayField"><span data-i18n="drawingDay">추첨일</span><select id="sel-drawday"></select></label>
+          </div>
+          <label class="field"><span data-i18n="gameCount">게임</span><select id="sel-games"></select></label>
+          <button class="text-btn" id="btn-clear" data-i18n="clearSavedData">입력 정보 초기화</button>
+        </div>
+
+        <div class="error" id="homeError" hidden></div>
+        <button class="cta" id="btn-generate" data-i18n="drawNumbers">번호 뽑기</button>
+        <p class="ad-note" id="adBeforeDraw" hidden></p>
+        <p class="disclaimer" data-i18n="disclaimer">
+          오락용 번호 생성 기능입니다. 당첨을 보장하지 않으며 공식 복권 운영기관과 관련이
+          없습니다.
+        </p>
+        <!-- 이번 회차 당첨번호가 그대로 나온 사주(주 1회 CI 탐색 결과). 캐시에 있을 때만 첫 렌더에 채운다 -->
+        <div id="homeSajuHit"></div>
+        <div id="homeLastweek"></div>
+        <div class="promo-section" id="promoSection"></div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="screen" data-screen="result">
+        <header class="topbar">
+          <button class="icon-btn" data-back data-i18n-title="back" title="뒤로">←</button>
+          <span class="topbar-title" data-i18n="lottoResult">로또 번호 결과</span>
+          <span class="topbar-actions">
+            <button class="act-btn" id="btn-save-result" data-i18n-title="saveNumbers" title="번호 저장">
+              <span aria-hidden="true">🔖</span><span data-i18n="actSave">저장</span>
+            </button>
+            <button class="act-btn" id="btn-copy-result" data-i18n-title="copyResults" title="결과 복사">
+              <span aria-hidden="true">📋</span><span data-i18n="actCopy">복사</span>
+            </button>
+            <button class="act-btn" id="btn-share-result" data-i18n-title="shareResults" title="결과 공유">
+              <span aria-hidden="true">📤</span><span data-i18n="actShare">공유</span>
+            </button>
+          </span>
+        </header>
+        <div id="resultBody"></div>
+        <div class="promo-section" id="promoSectionResult"></div>
+      </section>
+
+      <!-- 오늘 뽑은 결과: 광고를 다시 보지 않고 되돌아본다. 자정이 지나면 비워진다 -->
+      <section class="screen" data-screen="today">
+        <header class="topbar">
+          <span class="topbar-title" data-i18n="tabToday">오늘 결과</span>
+        </header>
+        <div id="todayBody"></div>
+      </section>
+
+      <!-- 저장된 번호 -->
+      <section class="screen" data-screen="saved">
+        <header class="topbar">
+          <span class="topbar-title" data-i18n="savedNumbers">저장된 번호</span>
+          <span class="topbar-actions"></span>
+        </header>
+        <div id="savedBody"></div>
+      </section>
+
+      <!-- 내 사주로또 운 -->
+      <section class="screen" data-screen="luck">
+        <header class="topbar">
+          <span class="topbar-title" data-i18n="myLuckTitle">내 사주로또 운</span>
+          <span class="topbar-actions"></span>
+        </header>
+        <div id="luckBody"></div>
+      </section>
+
+      <!-- 지난주 결과 -->
+      <!-- 당첨 번호: 회차별 당첨 번호 + 내가 저장한 번호와 자동 대조 -->
+      <section class="screen" data-screen="rounds">
+        <header class="topbar">
+          <span class="topbar-title" data-i18n="winningNumbers">당첨 번호</span>
+        </header>
+        <div id="roundsBody"></div>
+      </section>
+
+      <section class="screen" data-screen="lastweek">
+        <header class="topbar">
+          <button class="icon-btn" data-back data-i18n-title="back" title="뒤로">←</button>
+          <span class="topbar-title" data-i18n="lastweekTitle">지난주에 샀다면?</span>
+          <span class="topbar-actions"></span>
+        </header>
+        <div id="lastweekBody"></div>
+      </section>
+
+      <!-- 이름 입력 다이얼로그 -->
+      <div class="sheet-backdrop" id="dialogBackdrop" hidden>
+        <div class="dialog">
+          <div class="dialog-title" id="dialogTitle"></div>
+          <input id="dialogInput" type="text" maxlength="40" autocomplete="off" />
+          <div class="dialog-actions">
+            <button class="dlg-btn" id="dialogCancel" data-i18n="cancel">취소</button>
+            <button class="dlg-btn primary" id="dialogOk" data-i18n="ok">확인</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 탭 — 기능마다 라벨이 붙은 입구를 항상 띄운다.
+           한국 전용 기능(당첨 번호·내 운)은 글로벌 빌드에서 main.ts 가 숨긴다. -->
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

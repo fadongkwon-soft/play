@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-arcade","name":"파동권 오락실","nameEn":"FDK Arcade","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_arcade","tossUrl":"https://fadongkwon.com/toss/hub-arcade/","playQrUrl":"/assets/img/play-qr/hub-arcade.png","tossQrUrl":"/assets/img/toss-qr/hub-arcade.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-arcade/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>뱀 게임</title>
+    <script src="../../hub-env.js" data-hub-game="snake" data-hub-page="snake" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-C6PoaSqQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DEySd5J3.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">🐍 뱀 게임</h1>
+        <p class="dim" id="tagline">스와이프(또는 화살표)로 방향을 바꿔<br />먹이를 먹고 몸을 늘려보세요</p>
+        <div class="card" id="best-card" hidden>
+          <div class="dim" id="label-best">내 최고 점수</div>
+          <div class="big" id="best-score"></div>
+          <div class="dim" id="home-games"></div>
+        </div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-guide">❓ 게임 방법</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="guide">
+        <h2 id="guide-title">아이템 설명</h2>
+        <ul class="guide-list" id="guide-list"></ul>
+        <button class="btn secondary" id="btn-guide-back">돌아가기</button>
+      </section>
+
+
+      <section class="screen" data-screen="game">
+        <div class="game-wrap">
+          <canvas id="cv"></canvas>
+          <div class="hud-float">
+            <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+            <span class="hud-score" id="score-float">0</span>
+            <span class="hud-level" id="hud-level">Lv.1</span>
+          </div>
+          <div class="level-toast" id="level-toast" hidden></div>
+          <div class="item-toast" id="item-toast" hidden></div>
+          <!-- 2차 QA: 방향키 오터치 → 가상 조이스틱(누른 채 밀면 방향, 스와이프와 병행) -->
+          <div class="joystick" id="joystick" aria-label="조이스틱">
+            <span class="joy-arrow up">▲</span><span class="joy-arrow down">▼</span>
+            <span class="joy-arrow left">◀</span><span class="joy-arrow right">▶</span>
+            <div class="joy-knob" id="joy-knob"></div>
+          </div>
+          <div class="ready-overlay" id="ready-overlay">
+            <div class="ready-msg" id="ready-msg">스와이프하거나 화살표로 시작</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 최고점 TOP 10</h2>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.<br />첫 도전으로 1위를 새겨보세요!</p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">💥 게임 오버</h2>
+        <div class="grade" id="grade"></div>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-score">점수</span><span class="big" id="clear-score"></span></div>
+          <div class="row"><span class="dim" id="label-best2">최고 점수</span><span id="clear-best"></span></div>
+          <div class="row"><span class="dim" id="label-level">도달 레벨</span><span id="clear-level"></span></div>
+          <div class="row" id="rank-row" hidden><span class="record" id="rank-text"></span></div>
+        </div>
+        <button class="btn revive" id="btn-revive" hidden>📺 광고 보고 부활하기</button>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

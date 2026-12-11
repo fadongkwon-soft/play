@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"mental-math","name":"번개 암산","nameEn":"Lightning Math","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.mental_math","tossUrl":"","playQrUrl":"/assets/img/play-qr/mental-math.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/mental-math/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>번개 암산</title>
+    <script type="module" crossorigin src="./assets/index-BUS-kv7-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D70oQmuK.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" type="button" aria-label="소리 켜기/끄기"></button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title"><span class="bolt" aria-hidden="true"></span><span id="title-text">번개 암산</span></h1>
+        <div class="mode-grid" id="mode-grid"></div>
+        <p class="dim" id="tagline">60초 동안 최대한 많이 맞혀요
+연속으로 맞히면 점수가 2배·3배·4배</p>
+        <div class="opt-panel" id="opt-panel">
+          <div class="seg" id="levels"></div>
+          <div class="dim level-hint" id="level-hint"></div>
+          <div class="party-row" id="party-row">
+            <div class="seg-group"><span class="seg-label dim" id="lbl-players">인원</span><div class="seg small" id="players"></div></div>
+            <div class="seg-group"><span class="seg-label dim" id="lbl-target">목표</span><div class="seg small" id="targets"></div></div>
+          </div>
+          <div class="best-line" id="best-line"><span class="dim" id="best-label">최고 기록</span><b id="best-value">-</b></div>
+        </div>
+        <div class="start-row">
+          <button class="btn" id="btn-start" type="button">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records" type="button">기록</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game" id="game">
+        <div class="hud" id="hud">
+          <button class="hud-quit" id="btn-quit" type="button" aria-label="나가기">←</button>
+          <div class="hud-stats" id="hud-stats"></div>
+        </div>
+        <div class="solo" id="solo">
+          <div class="timebar" id="timebar"><i id="timebar-fill"></i></div>
+          <div class="solo-meta" id="solo-meta"></div>
+          <div class="problem-wrap">
+            <div class="problem" id="problem"></div>
+            <div class="feedback" id="feedback"></div>
+          </div>
+          <div class="opts" id="opts"></div>
+          <div class="keys-hint dim" id="keys-hint" hidden></div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">기록 TOP 10</h2>
+        <div class="rec-modes" id="records-modes"></div>
+        <div class="rec-modes" id="records-levels"></div>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.<br />첫 도전으로 1위를 새겨 보세요!</p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" type="button" hidden>토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back" type="button">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">결과</h2>
+        <div class="result-main" id="result-main"></div>
+        <div class="card result-card" id="result-rows"></div>
+        <div class="result-note" id="result-note" hidden></div>
+        <button class="btn" id="btn-retry" type="button">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share" type="button">자랑하기</button>
+          <button class="btn secondary" id="btn-result-records" type="button">기록</button>
+          <button class="btn secondary" id="btn-home" type="button">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

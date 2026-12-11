@@ -1,0 +1,22 @@
+{
+  "hub": "health",
+  "builtAt": "2026-12-09T10:45:18.976Z",
+  "bridge": false,
+  "pages": [
+    {
+      "page": "exercise-count",
+      "game": "exercise-count",
+      "mode": "production"
+    },
+    {
+      "page": "stretch-routine",
+      "game": "stretch-routine",
+      "mode": "production"
+    },
+    {
+      "page": "food-calorie",
+      "game": "food-calorie",
+      "mode": "production"
+    }
+  ]
+}

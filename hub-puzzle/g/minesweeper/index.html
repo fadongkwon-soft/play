@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-puzzle","name":"파동권 퍼즐카페","nameEn":"FDK Puzzle Cafe","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_puzzle","tossUrl":"https://fadongkwon.com/toss/hub-puzzle/","playQrUrl":"/assets/img/play-qr/hub-puzzle.png","tossQrUrl":"/assets/img/toss-qr/hub-puzzle.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-puzzle/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>지뢰찾기</title>
+    <script src="../../hub-env.js" data-hub-game="minesweeper" data-hub-page="minesweeper" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-Ble3LxI3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CgHEXfMR.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">💣 지뢰찾기</h1>
+        <p class="dim" id="tagline">숫자를 보고 지뢰를 피해 모두 열어보세요<br />첫 탭은 항상 안전해요</p>
+        <button class="daily-card" id="btn-daily">
+          <span class="daily-label" id="daily-label">📅 오늘의 지뢰찾기</span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <button class="btn" id="btn-continue" hidden>▶ 이어하기</button>
+        <div class="modes" id="modes"></div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">새 게임</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" type="button" aria-label="나가기">←</button>
+          <span class="hud-mines" id="hud-mines">💣 0</span>
+          <button class="face-btn" id="btn-face" type="button" aria-label="새 게임"><span class="face" id="face">🙂</span><span class="face-label" id="face-label">새 게임</span></button>
+          <span class="hud-time" id="hud-time">0:00</span>
+        </div>
+        <div class="board-wrap">
+          <div class="msgrid" id="grid"></div>
+        </div>
+        <div class="tools">
+          <button class="flag-toggle" id="btn-flag-mode" type="button">
+            <span class="tool-ico">🚩</span><span id="label-flag-mode">깃발 모드</span>
+          </button>
+          <button class="flag-toggle size-btn" id="btn-cell-size" type="button">🔍 칸 크기: 보통</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 기록 TOP 10</h2>
+        <div class="card stats-card">
+          <div class="row"><span class="dim" id="label-cur-streak">현재 연속</span><span id="stat-cur-streak"></span></div>
+          <div class="row"><span class="dim" id="label-best-streak">최장 연속</span><span id="stat-best-streak"></span></div>
+        </div>
+        <div class="modes" id="records-tabs"></div>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.<br />첫 승리로 1위를 새겨보세요!</p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🎉 승리!</h2>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-time">시간</span><span class="big" id="clear-time"></span></div>
+          <div class="row"><span class="dim" id="label-mines">지뢰</span><span id="clear-mines"></span></div>
+          <div class="row" id="rank-row" hidden>
+            <span class="record" id="rank-text"></span>
+          </div>
+        </div>
+        <button class="btn" id="btn-revive" hidden>📺 광고 보고 이어하기</button>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share" hidden>📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

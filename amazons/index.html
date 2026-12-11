@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"amazons","name":"아마존스","nameEn":"Amazons","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.amazons","tossUrl":"","playQrUrl":"/assets/img/play-qr/amazons.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/amazons/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>아마존스</title>
+    <script type="module" crossorigin src="./assets/index-xA3yzdmt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-mX8W-2LB.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">👑 아마존스</h1>
+        <p class="dim" id="tagline">여왕을 옮기고 화살로 막아 상대를 가두세요</p>
+
+        <div class="card stat-card" id="stat-card">
+          <div class="stat-row">
+            <span class="dim" id="stat-ai-label">컴퓨터 대전</span>
+            <span id="stat-ai-value"></span>
+          </div>
+        </div>
+
+        <div class="opt-grid" id="opt-grid"></div>
+        <div class="opts"></div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 전적</button>
+          <button class="btn secondary" id="btn-rules">📖 게임 방법</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-turn" id="hud-turn">백 차례</span>
+          <button class="btn secondary undo-btn" id="btn-undo">↩️ 무르기</button>
+        </div>
+        <div class="score-row">
+          <span class="score-chip" id="score-white"><span class="mini-queen white"></span><span class="terr-label" id="terr-label-w">구역</span><b id="n-white">0</b></span>
+          <span class="score-chip" id="score-black"><b id="n-black">0</b><span class="terr-label" id="terr-label-b">구역</span><span class="mini-queen black"></span></span>
+        </div>
+        <div class="board-wrap" id="board"></div>
+        <div class="step-row" id="step-row">
+          <div class="step-play" id="step-play">
+            <span class="step-text" id="step-text"></span>
+            <button class="btn secondary step-btn" id="btn-cancel-move" type="button">이동 취소</button>
+          </div>
+          <div class="step-decided" id="step-decided" hidden>
+            <span class="step-text" id="decided-text"></span>
+            <span class="step-btns">
+              <button class="btn step-btn" id="btn-show-result" type="button">결과 보기</button>
+              <button class="btn secondary step-btn" id="btn-keep-playing" type="button">끝까지 두기</button>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 전적</h2>
+        <div class="card records-card" id="records-body"></div>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🎉 승리!</h2>
+        <p class="result-detail" id="result-detail" hidden></p>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 전적</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

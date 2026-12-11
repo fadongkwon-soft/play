@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"forest-map","name":"자연휴양림 지도","nameEn":"Korea Forest Map","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.forest_map","tossUrl":"","playQrUrl":"/assets/img/play-qr/forest-map.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/forest-map/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f3f6f1" />
+    <link rel="icon" href="./icon.png" />
+    <title>자연휴양림 지도</title>
+    <script type="module" crossorigin src="./assets/index-HUrpCE2P.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B1X_oLMP.css">
+  </head>
+  <body>
+    <div id="app">
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4 3 12h3l-4 7h12l-4-7h3z" fill="currentColor"/><path d="M8 19v4" stroke="currentColor" stroke-width="2"/><path d="M17 17l7-6 7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M19 16v9h10v-9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 27h28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="title">자연휴양림 지도</span></h1>
+        <p class="dim" id="tagline">전국 자연휴양림의 요금·시설·숙박을<br />지역·내 주변으로 찾아요</p>
+        <button class="card daily-card" id="best-card" type="button">
+          <span class="daily-head">
+            <span class="daily-label" id="daily-label">오늘의 휴양림</span>
+            <span class="daily-progress" id="daily-progress"></span>
+          </span>
+          <span class="daily-name" id="daily-name"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <button class="btn" id="btn-start">지역별로 찾기</button>
+        <button class="btn" id="btn-near">내 주변 찾기</button>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-compare">두 곳 비교</button>
+          <button class="btn secondary" id="btn-stamps">도장 수첩</button>
+          <button class="btn secondary" id="btn-about">정보 출처</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="map">
+        <div class="hud">
+          <button class="hud-quit" id="btn-map-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="map-title">지역별로 찾기</h2>
+        </div>
+        <div class="filter-row" id="filter-row">
+          <button class="chip stay-chip" id="chip-stay-map" type="button" aria-pressed="false">숙박 가능만</button>
+          <span class="seg" id="type-seg"></span>
+        </div>
+        <div class="map-wrap" id="map-wrap">
+          <svg id="map" class="map" preserveAspectRatio="xMidYMid meet" role="img" aria-label="휴양림 지도"></svg>
+          <button class="map-zoomout" id="btn-all-korea" type="button" hidden>전국</button>
+        </div>
+        <div class="chip-row" id="sido-row"></div>
+        <p class="dim list-count" id="map-count"></p>
+        <ul class="f-list" id="map-list"></ul>
+      </section>
+
+      <section class="screen" data-screen="near">
+        <div class="hud">
+          <button class="hud-quit" id="btn-near-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="near-title">내 주변</h2>
+          <button class="chip stay-chip" id="chip-stay-near" type="button" aria-pressed="false">숙박 가능만</button>
+        </div>
+        <p class="dim near-status" id="near-status"></p>
+        <div class="near-actions" id="near-actions" hidden>
+          <button class="btn secondary" id="btn-near-retry">다시 시도</button>
+          <button class="btn secondary" id="btn-near-region">지역별로 찾기</button>
+        </div>
+        <p class="dim fine" id="near-note" hidden></p>
+        <ul class="f-list" id="near-list"></ul>
+        <p class="dim fine" id="near-privacy"></p>
+      </section>
+
+      <section class="screen" data-screen="detail">
+        <div class="hud">
+          <button class="hud-quit" id="btn-detail-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="d-name"></h2>
+        </div>
+        <div class="d-badges" id="d-badges"></div>
+        <div class="card d-card">
+          <dl class="d-rows" id="d-rows"></dl>
+        </div>
+        <div class="d-actions" id="d-actions-row">
+          <button class="btn" id="btn-stamp">가 봤어요</button>
+          <button class="btn secondary" id="btn-add-compare">비교에 넣기</button>
+        </div>
+        <p class="dim fine" id="d-ref"></p>
+        <p class="dim fine" id="d-reserve"></p>
+      </section>
+
+      <section class="screen" data-screen="compare">
+        <div class="hud">
+          <button class="hud-quit" id="btn-compare-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="compare-title">두 곳 비교</h2>
+        </div>
+        <p class="dim fine" id="compare-hint"></p>
+        <div class="slots" id="slots"></div>
+        <div class="pick-panel" id="pick-panel" hidden>
+          <p class="sec-title" id="pick-title"></p>
+          <div class="chip-row" id="pick-sido"></div>
+          <ul class="f-list" id="pick-list"></ul>
+        </div>
+        <div class="compare-cta" id="compare-cta">
+          <button class="btn" id="btn-compare-run" type="button">비교하기</button>
+          <p class="ad-note" id="compare-ad-note" hidden></p>
+        </div>
+        <div class="card cmp-card" id="compare-result" hidden></div>
+      </section>
+
+      <section class="screen" data-screen="stamps">
+        <div class="hud">
+          <button class="hud-quit" id="btn-stamps-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="stamps-title">도장 수첩</h2>
+        </div>
+        <div class="card stamp-total"><span id="stamps-total"></span></div>
+        <div class="stamp-grid" id="stamp-grid"></div>
+        <p class="dim history-empty" id="stamps-empty" hidden></p>
+        <ul class="f-list" id="stamps-list"></ul>
+        <button class="btn secondary small-btn" id="btn-stamps-clear" type="button" hidden>도장 모두 지우기</button>
+      </section>
+
+      <section class="screen" data-screen="about">
+        <div class="hud">
+          <button class="hud-quit" id="btn-about-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="about-title">정보 출처</h2>
+        </div>
+        <div class="card about-card">
+          <p id="about-body"></p>
+          <dl class="d-rows" id="about-rows"></dl>
+          <p class="dim fine" id="about-location"></p>
+        </div>
+      </section>
+
+      <div class="mini-toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

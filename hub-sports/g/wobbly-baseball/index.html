@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-sports","name":"파동권 올림픽","nameEn":"FDK Olympics","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_sports","tossUrl":"https://fadongkwon.com/toss/hub-sports/","playQrUrl":"/assets/img/play-qr/hub-sports.png","tossQrUrl":"/assets/img/toss-qr/hub-sports.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-sports/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d1630" />
+    <title>말랑 야구</title>
+    <script src="../../hub-env.js" data-hub-game="wobbly-baseball" data-hub-page="wobbly-baseball" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-CXxUJ4Ig.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cm0IpoCJ.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">
+        <svg class="ico-on" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" /><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        <svg class="ico-off" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" /><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
+
+      <!-- 홈 -->
+      <section class="screen active" data-screen="home">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="92" height="92">
+            <circle cx="60" cy="68" r="44" fill="#f7f6f0" stroke="#c9c6ba" stroke-width="2" />
+            <path d="M30 40 C44 56 44 82 30 98" fill="none" stroke="#d23a3a" stroke-width="3" stroke-linecap="round" />
+            <path d="M90 40 C76 56 76 82 90 98" fill="none" stroke="#d23a3a" stroke-width="3" stroke-linecap="round" />
+            <g stroke="#d23a3a" stroke-width="2.4" stroke-linecap="round">
+              <path d="M33 50 l7 -3 M37 60 l7 -2 M38 71 l7 0 M37 82 l7 2 M33 91 l7 3" />
+              <path d="M87 50 l-7 -3 M83 60 l-7 -2 M82 71 l-7 0 M83 82 l-7 2 M87 91 l-7 3" />
+            </g>
+            <path d="M22 40 C24 14 96 14 98 40 Z" fill="#2457c5" />
+            <path d="M14 40 L106 40 C106 46 14 46 14 40 Z" fill="#1b3f93" />
+            <circle cx="60" cy="18" r="3.5" fill="#1b3f93" />
+            <circle cx="47" cy="66" r="4" fill="#26324a" />
+            <circle cx="73" cy="66" r="4" fill="#26324a" />
+            <path d="M50 80 Q60 88 70 80" fill="none" stroke="#26324a" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h1 class="title" id="title">말랑 야구</h1>
+        <p class="dim tagline" id="tagline"></p>
+        <ol class="rules card" id="rules">
+          <li><b>1</b><span id="rule1"></span></li>
+          <li><b>2</b><span id="rule2"></span></li>
+          <li><b>3</b><span id="rule3"></span></li>
+        </ol>
+        <button class="btn daily-btn" id="btn-daily">
+          <span id="daily-label">오늘의 도전</span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <div class="card level-card" id="best-card">
+          <span class="lv-name" id="home-level"></span>
+          <span class="xp-bar" aria-hidden="true"><i id="home-xp"></i></span>
+          <span class="lv-cards"><span class="card-ico" aria-hidden="true"></span><b id="home-cards">0</b></span>
+        </div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">모험 시작</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-upgrades">업그레이드</button>
+          <button class="btn secondary" id="btn-records">기록</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <!-- 경기 -->
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">&larr;</button>
+          <span class="hud-stage"><span id="hud-stage"></span><span class="boss-badge" id="hud-boss" hidden></span></span>
+          <span class="hud-score"><span class="dim" id="hud-score-label">점수</span> <b id="hud-score">0</b></span>
+          <span class="hud-cards"><span class="card-ico" aria-hidden="true"></span><b id="hud-cards">0</b></span>
+        </div>
+        <div class="arena" id="arena">
+          <canvas id="cv"></canvas>
+          <div class="hint" id="hint" hidden></div>
+          <div class="banner" id="banner" hidden></div>
+        </div>
+        <div class="bars" id="bars">
+          <div class="bar-row" id="hp-row">
+            <span class="bar-label" id="label-hp">체력</span>
+            <span class="bar hp"><i id="hp-fill"></i></span>
+            <span class="bar-num" id="hp-num">100</span>
+          </div>
+          <div class="bar-row" id="st-row">
+            <span class="bar-label" id="label-st">어깨</span>
+            <span class="bar st"><i id="st-fill"></i></span>
+            <span class="bar-num" id="st-num">100</span>
+          </div>
+        </div>
+        <div class="ballbar" id="ballbar"></div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">경기 종료</h2>
+        <div class="score-big" id="result-score">0</div>
+        <div class="card result-card">
+          <div class="row"><span class="dim" id="label-reached">도달 스테이지</span><span class="big-sm" id="result-stage">1</span></div>
+          <div class="row"><span class="dim" id="label-kos">KO</span><span class="big-sm" id="result-kos">0</span></div>
+          <div class="row"><span class="dim" id="label-cards-earned">얻은 카드</span><span class="big-sm" id="result-cards">0</span></div>
+          <div class="row"><span class="dim" id="label-xp-earned">얻은 XP</span><span class="big-sm" id="result-xp">0</span></div>
+        </div>
+        <div class="level-line" id="result-level-line">
+          <span class="lv-name" id="result-level"></span>
+          <span class="xp-bar" aria-hidden="true"><i id="result-xp-fill"></i></span>
+          <span class="dim lv-next" id="result-next"></span>
+        </div>
+        <div class="unlocks" id="result-unlocks" hidden></div>
+        <div class="record rank-line" id="rank-line" hidden></div>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">자랑하기</button>
+          <button class="btn secondary" id="btn-result-upgrades">업그레이드</button>
+          <button class="btn secondary" id="btn-result-records">기록</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <!-- 업그레이드·구종 장착 -->
+      <section class="screen" data-screen="upgrades">
+        <div class="rec-head">
+          <button class="hud-quit" id="btn-upgrades-back" aria-label="돌아가기">&larr;</button>
+          <h2 id="upgrades-title">업그레이드</h2>
+          <span class="up-cards"><span class="card-ico" aria-hidden="true"></span><b id="up-cards">0</b></span>
+        </div>
+        <div class="up-list" id="up-list"></div>
+        <div class="loadout-head">
+          <h3 id="loadout-title">구종 장착</h3>
+          <span class="dim" id="loadout-slots"></span>
+        </div>
+        <div class="ball-grid" id="ball-grid"></div>
+      </section>
+
+      <!-- 기록 -->
+      <section class="screen" data-screen="records">
+        <div class="rec-head">
+          <button class="hud-quit" id="btn-records-back" aria-label="돌아가기">&larr;</button>
+          <h2 id="records-title">기록 TOP 10</h2>
+        </div>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden></p>
+        <div class="card stats" id="stats">
+          <div class="row"><span class="dim" id="label-games">경기 수</span><span id="stat-games">0</span></div>
+          <div class="row"><span class="dim" id="label-best-stage">최고 스테이지</span><span id="stat-best-stage">-</span></div>
+          <div class="row"><span class="dim" id="label-total-kos">누적 KO</span><span id="stat-total-kos">0</span></div>
+          <div class="row"><span class="dim" id="label-cur-streak">연속 도전</span><span id="stat-cur-streak">0</span></div>
+          <div class="row"><span class="dim" id="label-best-streak">최고 연속</span><span id="stat-best-streak">0</span></div>
+          <div class="row"><span class="dim" id="label-daily-count">도전 완료</span><span id="stat-daily-count">0</span></div>
+        </div>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>토스 전체 랭킹</button>
+      </section>
+
+      <!-- 쓰러짐(부활) 시트 — 바닥 여백은 base.css 의 .mini-sheet-body 가 --banner-h 까지 비켜 준다 -->
+      <div class="mini-sheet" id="down-sheet" hidden>
+        <div class="mini-sheet-body">
+          <h3 id="down-title">쓰러졌어요</h3>
+          <p class="dim" id="down-body"></p>
+          <button type="button" class="btn" id="btn-revive">광고 보고 다시 일어나기</button>
+          <button type="button" class="btn secondary" id="btn-giveup">여기서 끝내기</button>
+        </div>
+      </div>
+
+      <div class="mini-toast" id="toast" role="status" hidden></div>
+    </div>
+  </body>
+</html>

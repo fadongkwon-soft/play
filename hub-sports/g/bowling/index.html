@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-sports","name":"파동권 올림픽","nameEn":"FDK Olympics","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_sports","tossUrl":"https://fadongkwon.com/toss/hub-sports/","playQrUrl":"/assets/img/play-qr/hub-sports.png","tossQrUrl":"/assets/img/toss-qr/hub-sports.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-sports/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>볼링</title>
+    <script src="../../hub-env.js" data-hub-game="bowling" data-hub-page="bowling" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-D6Ry2jSG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DiWQbJCO.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">
+        <svg class="ico-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+          <path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path class="cross" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <!-- 홈: 제목·태그라인 → 기록 카드 → 오늘의 레인 → 이어하기 → 새 게임(하트) → 보조 링크 → 프로모 -->
+      <section class="screen active" data-screen="home">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 120 96">
+            <defs>
+              <linearGradient id="lg-pin" x1="0" x2="1">
+                <stop offset="0" stop-color="#d8d4cc" />
+                <stop offset="0.35" stop-color="#ffffff" />
+                <stop offset="1" stop-color="#9c978f" />
+              </linearGradient>
+              <radialGradient id="lg-ball" cx="0.35" cy="0.3" r="0.8">
+                <stop offset="0" stop-color="#8fb4ff" />
+                <stop offset="0.5" stop-color="#2d4fd0" />
+                <stop offset="1" stop-color="#0d1650" />
+              </radialGradient>
+            </defs>
+            <g transform="translate(64 6)">
+              <path d="M10 0c5 0 7 5 6 11-1 5-4 7-4 11 0 5 7 12 8 24 1 14-5 30-10 30S-1 60 0 46C1 34 8 27 8 22c0-4-3-6-4-11C3 5 5 0 10 0z" fill="url(#lg-pin)" stroke="rgba(0,0,0,.25)" />
+              <rect x="3.6" y="17" width="12.8" height="2.6" rx="1" fill="#e8322f" />
+              <rect x="3.3" y="22" width="13.4" height="2.6" rx="1" fill="#e8322f" />
+            </g>
+            <g transform="translate(36 52)">
+              <circle r="30" fill="url(#lg-ball)" />
+              <circle cx="-6" cy="-12" r="3.6" fill="#050a2a" />
+              <circle cx="5" cy="-13" r="3.6" fill="#050a2a" />
+              <circle cx="-1" cy="-1" r="4.4" fill="#050a2a" />
+            </g>
+          </svg>
+        </div>
+        <h1 class="title" id="title">볼링</h1>
+        <p class="dim" id="tagline">당겼다 놓으면 투구!</p>
+        <div class="card best-card" id="best-card" hidden>
+          <div class="best-col"><div class="dim best-label" id="best-label">최고</div><div class="best-value" id="best-value">0</div></div>
+          <div class="best-col"><div class="dim best-label" id="avg-label">평균</div><div class="best-value" id="avg-value">0</div></div>
+        </div>
+        <button class="btn daily-btn" id="btn-daily">
+          <span class="daily-label" id="daily-label">오늘의 레인</span>
+          <span class="daily-lane" id="daily-lane"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <button class="btn continue-btn" id="btn-continue" hidden>이어하기</button>
+        <div class="start-row">
+          <button class="btn" id="btn-start">새 게임</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <!-- 같이 하기(사람 1~4명 + 컴퓨터) · 장비·레인(공 무게·색·볼링화·레인, 기록이나 광고로 해제) — 2026-10-24 -->
+        <button class="btn secondary wide-btn" id="btn-together">같이 하기</button>
+        <button class="btn secondary gear-btn" id="btn-gear"><span class="gear-label" id="gear-label">장비·레인</span><span class="gear-sub dim" id="gear-sub"></span></button>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">기록</button>
+          <button class="btn secondary" id="btn-guide">게임 방법</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <!-- 게임: HUD → 프레임 점수 줄 → 레인(캔버스) → 회전 고르기 -->
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-chip hud-frame" id="hud-frame">1 프레임</span>
+          <span class="hud-label" id="hud-ball">1구</span>
+          <span class="hud-score"><span class="dim" id="hud-score-label">점수</span> <b id="hud-score">0</b></span>
+        </div>
+        <div class="strip" id="strip"></div>
+        <!-- 같이 하기: 참가자 이름·점수 줄(혼자면 숨김) -->
+        <div class="players-bar" id="players-bar" hidden></div>
+        <div class="board-wrap" id="board-wrap">
+          <canvas id="cv" aria-label="볼링 레인"></canvas>
+          <div class="lane-chip" id="lane-chip"></div>
+          <div class="pin-ind" id="pin-ind" aria-hidden="true"></div>
+          <div class="speed" id="speed" hidden></div>
+          <div class="call" id="call" hidden><span class="call-main" id="call-main"></span><span class="call-sub" id="call-sub"></span></div>
+          <div class="aim-hint" id="aim-hint"></div>
+        </div>
+        <div class="game-bar">
+          <span class="spin-label" id="spin-label">회전</span>
+          <div class="spin" id="spin" role="radiogroup"></div>
+          <span class="spin-name" id="spin-name">곧게</span>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">게임 끝!</h2>
+        <div class="dim" id="result-mode"></div>
+        <div class="result-score"><span class="result-num" id="result-score">0</span></div>
+        <div class="row result-badge" id="rank-row" hidden><span class="record" id="rank-text"></span></div>
+        <!-- 같이 하기 순위(혼자면 숨김) -->
+        <ol class="rank-list" id="result-rank" hidden aria-labelledby="result-rank-label"></ol>
+        <span id="result-rank-label" hidden>순위</span>
+        <div class="sheet-wrap"><div class="sheet" id="result-sheet"></div></div>
+        <div class="card result-stats">
+          <div class="row"><span class="dim" id="label-strikes">스트라이크</span><span id="stat-strikes">0</span></div>
+          <div class="row"><span class="dim" id="label-spares">스페어</span><span id="stat-spares">0</span></div>
+          <div class="row"><span class="dim" id="label-best">최고 점수</span><span id="stat-best">0</span></div>
+        </div>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">기록</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">기록 TOP 10</h2>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.</p>
+        <div class="card stats" id="stats">
+          <div class="row"><span class="dim" id="label-games">게임 수</span><span id="st-games">0</span></div>
+          <div class="row"><span class="dim" id="label-rbest">최고 점수</span><span id="st-best">0</span></div>
+          <div class="row"><span class="dim" id="label-avg">평균</span><span id="st-avg">0</span></div>
+          <div class="row"><span class="dim" id="label-tstrikes">스트라이크 합계</span><span id="st-strikes">0</span></div>
+          <div class="row"><span class="dim" id="label-cur-streak">연속 데일리</span><span id="st-cur-streak">0</span></div>
+          <div class="row"><span class="dim" id="label-best-streak">최고 연속</span><span id="st-best-streak">0</span></div>
+        </div>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <!-- 장비·레인: 무게·색·볼링화·자유 게임 레인. 잠긴 칸은 조건(기록) 또는 보상형 광고로 연다(10/24) -->
+      <section class="screen" data-screen="gear">
+        <h2 id="gear-title">장비·레인</h2>
+        <div class="gear-groups" id="gear-groups"></div>
+        <div class="card unlock-panel" id="gear-unlock" hidden>
+          <div class="unlock-name" id="unlock-name"></div>
+          <p class="dim small" id="unlock-cond"></p>
+          <button class="btn" id="btn-unlock-ad">광고 보고 바로 열기</button>
+          <p class="dim small ad-note" id="unlock-note">광고가 끝나면 열려요</p>
+        </div>
+        <button class="btn secondary" id="btn-gear-back">돌아가기</button>
+      </section>
+
+      <!-- 같이 하기: 사람 수·이름·컴퓨터 상대·난이도(10/24) -->
+      <section class="screen" data-screen="setup">
+        <h2 id="setup-title">같이 하기</h2>
+        <div class="opt-grid" id="setup-grid"></div>
+        <div class="card setup-card">
+          <div class="label" id="names-label">이름</div>
+          <div class="fields" id="setup-names"></div>
+          <button class="chip-btn" id="btn-fill-numbers" type="button">번호로 채우기</button>
+        </div>
+        <p class="dim small" id="setup-lane"></p>
+        <button class="btn" id="btn-setup-start">시작</button>
+        <button class="btn secondary" id="btn-setup-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="guide">
+        <h2 id="guide-title">게임 방법</h2>
+        <ol class="guide-list" id="guide-list"></ol>
+        <button class="btn secondary" id="btn-guide-back">돌아가기</button>
+      </section>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+  </body>
+</html>

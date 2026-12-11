@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"draw-lots","name":"제비뽑기","nameEn":"Draw Lots","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.draw_lots","tossUrl":"","playQrUrl":"/assets/img/play-qr/draw-lots.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/draw-lots/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>제비뽑기</title>
+    <script type="module" crossorigin src="./assets/index-C0_S9qXq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CqOlidfT.css">
+  </head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">제비뽑기</h1>
+        <p class="dim" id="tagline">종이 제비를 돌려가며 한 장씩</p>
+
+        <div class="card setup">
+          <div class="setup-head">
+            <span class="setup-title" id="t-people">인원</span>
+            <div class="stepper">
+              <button class="step-btn" id="p-minus" type="button">−</button>
+              <input class="step-n" id="p-n" type="number" inputmode="numeric" min="2" value="4" aria-label="인원" />
+              <button class="step-btn" id="p-plus" type="button">+</button>
+            </div>
+          </div>
+          <div class="fields" id="names"></div>
+          <!-- 빈 이름 칸을 1번·2번…으로 한 번에(10/23 사용자 요청) -->
+          <button class="chip-btn fill-btn" id="btn-fill" type="button">번호로 채우기</button>
+          <p class="dim small" id="t-saved">이름은 이 기기에 기억돼요</p>
+        </div>
+
+        <div class="card setup">
+          <div class="seg">
+            <button class="seg-btn on" id="mode-win" type="button">당첨 수로</button>
+            <button class="seg-btn" id="mode-text" type="button">칸마다 문구</button>
+          </div>
+
+          <div id="win-box" class="box">
+            <div class="setup-head">
+              <span class="setup-title" id="t-winners">당첨 수</span>
+              <div class="stepper">
+                <button class="step-btn" id="w-minus" type="button">−</button>
+                <input class="step-n" id="w-n" type="number" inputmode="numeric" min="1" value="1" aria-label="당첨 수" />
+                <button class="step-btn" id="w-plus" type="button">+</button>
+              </div>
+            </div>
+            <div class="fields">
+              <label class="field"><span class="dim small" id="t-win-label">당첨 문구</span><input id="in-win" type="text" maxlength="14" /></label>
+              <label class="field"><span class="dim small" id="t-lose-label">꽝 문구</span><input id="in-lose" type="text" maxlength="14" /></label>
+            </div>
+          </div>
+
+          <div id="text-box" class="box" hidden>
+            <div class="presets">
+              <button class="chip-btn" id="pre-pen" type="button"></button>
+              <button class="chip-btn" id="pre-clear" type="button"></button>
+            </div>
+            <div class="fields" id="slips"></div>
+          </div>
+        </div>
+
+        <div class="start-row">
+          <button class="btn big-btn" id="btn-start">제비뽑기 시작</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-left dim" id="hud-left"></span>
+        </div>
+        <div class="turn" id="turn"></div>
+        <p class="dim" id="pick-hint">마음에 드는 제비를 한 장 눌러 보세요</p>
+        <div class="slip-grid" id="slip-grid"></div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">결과</h2>
+        <div class="dim" id="result-line"></div>
+        <div class="card result-card" id="result-table"></div>
+        <button class="btn big-btn" id="btn-retry">다시 하기</button>
+      </section>
+
+      <div class="reveal" id="reveal" hidden>
+        <div class="reveal-box">
+          <div class="reveal-who" id="reveal-who"></div>
+          <div class="paper" id="paper">
+            <div class="paper-text" id="paper-text"></div>
+          </div>
+          <button class="btn big-btn" id="btn-cover">가리고 다음 사람에게</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

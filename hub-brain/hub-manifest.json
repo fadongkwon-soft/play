@@ -1,0 +1,57 @@
+{
+  "hub": "brain",
+  "builtAt": "2026-12-09T14:44:51.669Z",
+  "bridge": false,
+  "pages": [
+    {
+      "page": "senior-brain",
+      "game": "senior-brain",
+      "mode": "production"
+    },
+    {
+      "page": "hangul-word",
+      "game": "hangul-word",
+      "mode": "production"
+    },
+    {
+      "page": "memory-card",
+      "game": "memory-card",
+      "mode": "production"
+    },
+    {
+      "page": "sequence-memory",
+      "game": "sequence-memory",
+      "mode": "production"
+    },
+    {
+      "page": "reaction",
+      "game": "reaction",
+      "mode": "production"
+    },
+    {
+      "page": "number-tap",
+      "game": "number-tap",
+      "mode": "production"
+    },
+    {
+      "page": "mental-math",
+      "game": "mental-math",
+      "mode": "production"
+    },
+    {
+      "page": "odd-one-out",
+      "game": "odd-one-out",
+      "mode": "production"
+    },
+    {
+      "page": "shell-game",
+      "game": "shell-game",
+      "mode": "production"
+    },
+    {
+      "page": "left-right",
+      "game": "left-right",
+      "mode": "production"
+    }
+  ]
+}

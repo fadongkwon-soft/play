@@ -1,0 +1,22 @@
+{
+  "hub": "weekend",
+  "builtAt": "2026-12-09T14:45:54.196Z",
+  "bridge": false,
+  "pages": [
+    {
+      "page": "travel-season",
+      "game": "travel-season",
+      "mode": "production"
+    },
+    {
+      "page": "museum-map",
+      "game": "museum-map",
+      "mode": "production"
+    },
+    {
+      "page": "forest-map",
+      "game": "forest-map",
+      "mode": "production"
+    }
+  ]
+}

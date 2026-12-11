@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"exercise-count","name":"홈트 카운터","nameEn":"Rep Counter Voice","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.exercise_count","tossUrl":"","playQrUrl":"/assets/img/play-qr/exercise-count.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/exercise-count/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4f6f8" />
+    <link rel="icon" href="./icon.png" />
+    <title>홈트 카운터</title>
+    <script type="module" crossorigin src="./assets/index-DL9_ILEZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CDZTQj4h.css">
+  </head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">홈트 카운터</h1>
+        <p class="dim" id="tagline"></p>
+
+        <div class="card today-card" id="best-card">
+          <div class="today-head">
+            <span class="today-title" id="today-title"></span>
+            <span class="today-streak" id="today-streak" hidden></span>
+          </div>
+          <p class="today-body" id="today-body"></p>
+        </div>
+
+        <div class="ex-strip" id="ex-strip" role="tablist"></div>
+
+        <div class="plan-grid" id="plan-grid">
+          <div class="stepper" data-key="reps">
+            <span class="stepper-label" id="lbl-reps"></span>
+            <div class="stepper-row">
+              <button class="step-btn" data-step="-1" aria-label="-">&minus;</button>
+              <span class="stepper-val" id="val-reps"></span>
+              <button class="step-btn" data-step="1" aria-label="+">+</button>
+            </div>
+          </div>
+          <div class="stepper" data-key="tempoSec">
+            <span class="stepper-label" id="lbl-tempoSec"></span>
+            <div class="stepper-row">
+              <button class="step-btn" data-step="-1" aria-label="-">&minus;</button>
+              <span class="stepper-val" id="val-tempoSec"></span>
+              <button class="step-btn" data-step="1" aria-label="+">+</button>
+            </div>
+          </div>
+          <div class="stepper" data-key="holdSec">
+            <span class="stepper-label" id="lbl-holdSec"></span>
+            <div class="stepper-row">
+              <button class="step-btn" data-step="-1" aria-label="-">&minus;</button>
+              <span class="stepper-val" id="val-holdSec"></span>
+              <button class="step-btn" data-step="1" aria-label="+">+</button>
+            </div>
+          </div>
+          <div class="stepper" data-key="sets">
+            <span class="stepper-label" id="lbl-sets"></span>
+            <div class="stepper-row">
+              <button class="step-btn" data-step="-1" aria-label="-">&minus;</button>
+              <span class="stepper-val" id="val-sets"></span>
+              <button class="step-btn" data-step="1" aria-label="+">+</button>
+            </div>
+          </div>
+          <div class="stepper" data-key="restSec">
+            <span class="stepper-label" id="lbl-restSec"></span>
+            <div class="stepper-row">
+              <button class="step-btn" data-step="-1" aria-label="-">&minus;</button>
+              <span class="stepper-val" id="val-restSec"></span>
+              <button class="step-btn" data-step="1" aria-label="+">+</button>
+            </div>
+          </div>
+        </div>
+        <p class="dim plan-summary" id="plan-summary"></p>
+
+        <div class="opts">
+          <button class="opt-chip" id="opt-voice"></button>
+          <button class="opt-chip" id="opt-vibe"></button>
+        </div>
+
+        <div class="start-row">
+          <button class="btn" id="btn-start"></button>
+          <div id="hearts"></div>
+        </div>
+
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records"></button>
+          <button class="btn secondary" id="btn-help"></button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="workout">
+        <div class="hud">
+          <button class="hud-quit" id="btn-workout-back" aria-label="back">&larr;</button>
+          <span class="hud-title" id="w-title"></span>
+          <span class="hud-set" id="w-set"></span>
+        </div>
+        <div class="ring-wrap" id="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="ring-center">
+            <span class="ring-phase" id="w-phase"></span>
+            <span class="ring-num" id="w-num"></span>
+            <span class="ring-sub" id="w-sub"></span>
+          </div>
+        </div>
+        <div class="set-dots" id="set-dots"></div>
+        <p class="dim w-note" id="w-note" hidden></p>
+        <div class="w-actions" id="w-actions">
+          <button class="btn" id="btn-pause"></button>
+          <button class="btn secondary" id="btn-skip" hidden></button>
+          <button class="btn secondary" id="btn-stop"></button>
+        </div>
+        <div class="card done-card" id="done-card" hidden>
+          <p class="done-title" id="done-title"></p>
+          <p class="done-sub" id="done-sub"></p>
+        </div>
+        <div class="done-actions" id="done-actions" hidden>
+          <button class="btn" id="btn-again"></button>
+          <button class="btn secondary" id="btn-done-home"></button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <div class="hud">
+          <button class="hud-quit" id="btn-records-back" aria-label="back">&larr;</button>
+          <h2 class="hud-title" id="rec-title"></h2>
+        </div>
+        <div class="week-nav">
+          <button class="week-arrow" id="btn-week-prev" aria-label="prev">&lsaquo;</button>
+          <span class="week-label" id="week-label"></span>
+          <button class="week-arrow" id="btn-week-next" aria-label="next">&rsaquo;</button>
+        </div>
+        <div class="week-grid" id="week-grid"></div>
+        <p class="dim week-sum" id="week-sum"></p>
+        <div class="card day-card">
+          <p class="day-title" id="day-title"></p>
+          <ul class="day-list" id="day-list"></ul>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="help">
+        <div class="hud">
+          <button class="hud-quit" id="btn-help-back" aria-label="back">&larr;</button>
+          <h2 class="hud-title" id="help-title"></h2>
+        </div>
+        <ol class="card help-list" id="help-list"></ol>
+      </section>
+
+      <div class="mini-toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "hub": "arcade",
+  "builtAt": "2026-12-09T14:44:32.961Z",
+  "bridge": false,
+  "pages": [
+    {
+      "page": "tap-bird",
+      "game": "tap-bird",
+      "mode": "production"
+    },
+    {
+      "page": "sky-jump",
+      "game": "sky-jump",
+      "mode": "production"
+    },
+    {
+      "page": "snake",
+      "game": "snake",
+      "mode": "production"
+    },
+    {
+      "page": "breakout",
+      "game": "breakout",
+      "mode": "production"
+    },
+    {
+      "page": "tower-stack",
+      "game": "tower-stack",
+      "mode": "production"
+    },
+    {
+      "page": "whack-a-mole",
+      "game": "whack-a-mole",
+      "mode": "production"
+    },
+    {
+      "page": "rock-paper-scissors",
+      "game": "rock-paper-scissors",
+      "mode": "production"
+    },
+    {
+      "page": "snake-2048",
+      "game": "snake-2048",
+      "mode": "production"
+    },
+    {
+      "page": "survivor-bird",
+      "game": "survivor-bird",
+      "mode": "production"
+    },
+    {
+      "page": "rhythm-mole",
+      "game": "rhythm-mole",
+      "mode": "production"
+    },
+    {
+      "page": "merge-defense",
+      "game": "merge-defense",
+      "mode": "production"
+    },
+    {
+      "page": "fortune-tycoon",
+      "game": "fortune-tycoon",
+      "mode": "production"
+    }
+  ]
+}

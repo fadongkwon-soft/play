@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"food-calorie","name":"칼로리 사전","nameEn":"Korean Food Calories","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.food_calorie","tossUrl":"","playQrUrl":"/assets/img/play-qr/food-calorie.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/food-calorie/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#f6f5f0" />
+    <link rel="icon" href="./icon.png" />
+    <title>칼로리 사전</title>
+    <script type="module" crossorigin src="./assets/index-CojcmWpT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-d3MTO7xn.css">
+  </head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">칼로리 사전</h1>
+        <p class="dim" id="tagline"></p>
+
+        <div class="card today-card" id="best-card">
+          <div class="today-head">
+            <span class="today-title" id="today-title"></span>
+            <span class="today-streak" id="today-streak" hidden></span>
+          </div>
+          <p class="today-kcal"><b id="today-kcal">0</b> <span id="today-kcal-unit">kcal</span></p>
+          <p class="today-nutri" id="today-nutri"></p>
+          <p class="dim fine" id="today-missing" hidden></p>
+        </div>
+
+        <div class="recent-wrap" id="recent-wrap" hidden>
+          <p class="sec-title" id="recent-title"></p>
+          <div class="chip-row" id="recent-row"></div>
+        </div>
+
+        <div class="card list-card" id="today-list-card">
+          <p class="sec-title" id="today-list-title"></p>
+          <p class="dim today-empty" id="today-empty"></p>
+          <ul class="entry-list" id="today-list"></ul>
+        </div>
+
+        <button class="btn" id="btn-start">음식 찾기</button>
+        <button class="btn" id="btn-compare">두 음식 비교</button>
+
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">지난 기록</button>
+          <button class="btn secondary" id="btn-about">정보 출처</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="search">
+        <div class="search-head">
+          <div class="hud">
+            <button class="hud-quit" id="btn-search-quit" aria-label="뒤로">&larr;</button>
+            <h2 class="hud-title" id="search-title">음식 찾기</h2>
+          </div>
+          <input
+            class="search-input"
+            id="search-input"
+            type="search"
+            inputmode="search"
+            enterkeyhint="search"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+          <p class="dim search-status" id="search-status"></p>
+        </div>
+        <ul class="food-list" id="search-list"></ul>
+        <p class="dim fine" id="search-more" hidden></p>
+      </section>
+
+      <section class="screen" data-screen="detail">
+        <div class="hud">
+          <button class="hud-quit" id="btn-detail-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="d-name"></h2>
+        </div>
+        <div class="d-badges" id="d-badges"></div>
+        <div class="amt-row" id="amt-row"></div>
+        <div class="custom-row" id="custom-row" hidden>
+          <input class="custom-input" id="custom-input" type="number" inputmode="decimal" min="1" max="3000" step="1" />
+          <span class="custom-unit" id="custom-unit">g</span>
+          <button class="btn secondary custom-apply" id="btn-custom-apply">적용</button>
+        </div>
+        <div class="card nutri-card">
+          <p class="nutri-basis" id="d-basis"></p>
+          <table class="nutri-table" id="d-table"></table>
+        </div>
+        <p class="dim fine" id="d-serving-note" hidden></p>
+        <div class="d-actions">
+          <button class="btn" id="btn-add">오늘 먹은 것에 담기</button>
+          <button class="btn secondary" id="btn-to-compare">비교에 넣기</button>
+        </div>
+        <p class="dim fine" id="d-ref"></p>
+      </section>
+
+      <section class="screen" data-screen="compare">
+        <div class="hud">
+          <button class="hud-quit" id="btn-compare-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="compare-title">두 음식 비교</h2>
+        </div>
+        <p class="dim" id="compare-intro"></p>
+        <div class="slots">
+          <button class="slot" id="slot-a" data-slot="a" type="button"></button>
+          <button class="slot" id="slot-b" data-slot="b" type="button"></button>
+        </div>
+        <div class="cta-wrap">
+          <button class="btn" id="btn-compare-run">비교하기</button>
+          <p class="ad-note" id="compare-ad-note" hidden></p>
+        </div>
+        <div class="card compare-result" id="compare-result" hidden></div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <div class="hud">
+          <button class="hud-quit" id="btn-records-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="records-title">지난 기록</h2>
+        </div>
+        <p class="dim" id="records-intro"></p>
+        <p class="dim" id="records-empty" hidden></p>
+        <ul class="day-list" id="records-list"></ul>
+      </section>
+
+      <section class="screen" data-screen="about">
+        <div class="hud">
+          <button class="hud-quit" id="btn-about-quit" aria-label="뒤로">&larr;</button>
+          <h2 class="hud-title" id="about-title">정보 출처</h2>
+        </div>
+        <div class="card about-card">
+          <p id="about-body"></p>
+          <dl class="d-rows" id="about-rows"></dl>
+        </div>
+        <p class="dim fine disclaimer" id="about-disclaimer"></p>
+      </section>
+
+      <div class="mini-toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

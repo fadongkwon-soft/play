@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-party","name":"파동권 복불복","nameEn":"FDK Lucky Pick","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_party","tossUrl":"https://fadongkwon.com/toss/hub-party/","playQrUrl":"/assets/img/play-qr/hub-party.png","tossQrUrl":"/assets/img/toss-qr/hub-party.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-party/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1b5e20" />
+    <title>주스 스피너</title>
+    <script src="../../hub-env.js" data-hub-game="juice-spinner" data-hub-page="juice-spinner" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-DeyimoWo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-lAbhVLu7.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home">
+        <div class="top-bar">
+          <div class="top-left" id="topPills">
+            <button class="pill" id="btn-promo">🎮 <span id="t-promo">다른 게임</span></button>
+            <button class="pill" id="btn-share">📤 <span id="t-share">앱 공유</span></button>
+            <button class="hearts-badge" id="hearts" type="button" hidden></button>
+          </div>
+          <button class="mute" id="btn-mute">🔊</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-col">
+            <label id="t-players">인원</label>
+            <input id="sel-players" class="num" type="number" inputmode="numeric" min="2" max="12" value="4" aria-label="인원" />
+          </div>
+          <div class="panel-col">
+            <label id="t-fruits">과일</label>
+            <select id="sel-fruit"></select>
+          </div>
+        </div>
+
+        <div class="wheel-wrap" id="wheelWrap">
+          <canvas id="wheel"></canvas>
+          <img id="bottle" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" draggable="false" />
+        </div>
+
+        <button class="spin-btn" id="btn-spin">돌리기</button>
+        <p class="ad-note" id="adBeforeSpin" hidden></p>
+      </section>
+
+      <div class="sheet-backdrop" id="promoSheet" hidden>
+        <div class="promo-sheet">
+          <div class="promo-sheet-grab"></div>
+          <div class="promo-sheet-body" id="promoBody"></div>
+        </div>
+      </div>
+
+      <audio id="sfx" src="./sound_effect.mp3" preload="auto"></audio>
+    </div>
+  </body>
+</html>

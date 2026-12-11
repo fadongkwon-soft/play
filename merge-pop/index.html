@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"merge-pop","name":"머지 팝","nameEn":"Merge Pop","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.merge_pop","tossUrl":"","playQrUrl":"/assets/img/play-qr/merge-pop.png","tossQrUrl":"/assets/img/toss-qr/merge-pop.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/merge-pop/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>머지 팝</title>
+    <script type="module" crossorigin src="./assets/index-DqhmggHN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CdnRBuXl.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">머지 팝</h1>
+        <p class="dim" id="tagline">같은 것끼리 닿으면 합쳐져 더 커져요!<br />선을 넘기 전에 끝까지 키워 보세요</p>
+        <div class="card" id="best-card" hidden>
+          <div class="dim" id="label-best-score">내 최고 점수</div>
+          <div class="big" id="best-score"></div>
+        </div>
+        <div class="modes" id="modes"></div>
+        <div class="theme-label dim" id="theme-label">테마 · 과일</div>
+        <div class="themes" id="themes"></div>
+        <!-- Play 판 매일 알림 칩(push-consent.ts)이 들어오는 자리. 비어 있으면 숨는다 -->
+        <div class="opts"></div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-guide">❓ 게임 방법</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="guide">
+        <h2 id="guide-title">❓ 게임 방법</h2>
+        <ul class="guide-list" id="guide-list"></ul>
+        <div class="chain-wrap">
+          <div class="dim chain-title" id="chain-title">단계 순서</div>
+          <canvas class="chain" id="chain-cv"></canvas>
+        </div>
+        <button class="btn secondary" id="btn-guide-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-score" id="hud-score">0</span>
+          <span class="hud-next"><span class="hud-next-label" id="label-next">다음</span><canvas id="next-cv"></canvas></span>
+        </div>
+        <div class="board" id="board">
+          <canvas id="cv"></canvas>
+          <div class="board-hint" id="board-hint">끌어서 놓으면 떨어져요</div>
+          <div class="celebrate" id="celebrate" hidden></div>
+        </div>
+        <div class="tools">
+          <button class="tool" id="btn-clean" type="button"><span class="tool-ico" id="clean-ico">📺</span><span id="label-clean">작은 것 정리</span></button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 기록 TOP 10</h2>
+        <div class="modes" id="records-tabs"></div>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.<br />첫 도전으로 1위를 새겨보세요!</p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">게임 오버</h2>
+        <div class="grade" id="grade"></div>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-score">점수</span><span class="big" id="result-score"></span></div>
+          <div class="row">
+            <span class="dim" id="label-maxtier">최고 단계</span>
+            <span class="tier-cell"><canvas id="result-tier-cv"></canvas><span id="result-tier"></span></span>
+          </div>
+          <div class="row"><span class="dim" id="label-merges">합친 횟수</span><span id="result-merges"></span></div>
+          <div class="row" id="rank-row" hidden>
+            <span class="record" id="rank-text"></span>
+          </div>
+        </div>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

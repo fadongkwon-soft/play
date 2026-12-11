@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"travel-season","name":"여행 언제 갈까","nameEn":"Best Time to Travel","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.travel_season","tossUrl":"","playQrUrl":"/assets/img/play-qr/travel-season.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/travel-season/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>여행 언제 갈까</title>
+    <script type="module" crossorigin src="./assets/index-DnObAUTu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CXpk2FTK.css">
+  </head>
+  <body>
+    <div id="app">
+
+      <!-- 홈: 제목 → 이번 달 카드 → 국내/해외 → 달력 보기 → 보조 링크 → 프로모 (HOME-UI-GUIDE 7단) -->
+      <section class="screen active" data-screen="home">
+        <h1 class="title"><svg class="cal-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 13h24M11 4v6M21 4v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><rect x="9" y="17" width="5" height="4" rx="1" fill="currentColor"/><rect x="18" y="17" width="5" height="4" rx="1" fill="currentColor" opacity="0.45"/></svg><span id="title"></span></h1>
+        <p class="dim" id="tagline"></p>
+        <div class="card month-card" id="month-card">
+          <div class="month-head">
+            <button type="button" class="month-step" id="btn-month-prev" aria-label="prev">&lsaquo;</button>
+            <span class="month-label" id="month-label"></span>
+            <button type="button" class="month-step" id="btn-month-next" aria-label="next">&rsaquo;</button>
+          </div>
+          <div class="top-list" id="top-list"></div>
+        </div>
+        <div class="seg" id="seg-kind" role="tablist">
+          <button type="button" class="seg-btn" data-kind="kr" id="seg-kr"></button>
+          <button type="button" class="seg-btn" data-kind="intl" id="seg-intl"></button>
+        </div>
+        <button class="btn" id="btn-start"></button>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-compare"></button>
+          <button class="btn secondary" id="btn-method"></button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <!-- 히트맵: 지역 × 12개월 -->
+      <section class="screen list-screen" data-screen="map">
+        <div class="hud">
+          <button class="hud-quit" id="btn-map-quit" aria-label="back">&larr;</button>
+          <h2 class="hud-title" id="map-title"></h2>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="heat-wrap">
+          <table class="heat" id="heat"></table>
+        </div>
+        <p class="fine" id="map-hint"></p>
+      </section>
+
+      <!-- 지역 상세(근거) -->
+      <section class="screen list-screen" data-screen="detail">
+        <div class="hud">
+          <button class="hud-quit" id="btn-detail-quit" aria-label="back">&larr;</button>
+          <h2 class="hud-title" id="detail-title"></h2>
+        </div>
+        <p class="detail-best" id="detail-best"></p>
+        <div class="strip" id="detail-strip"></div>
+        <h3 class="sec-title" id="detail-table-title"></h3>
+        <div class="table-wrap">
+          <table class="ev-table" id="detail-table"></table>
+        </div>
+        <h3 class="sec-title" id="detail-events-title"></h3>
+        <ul class="events" id="detail-events"></ul>
+        <h3 class="sec-title" id="detail-source-title"></h3>
+        <div class="card source-card" id="detail-source"></div>
+        <p class="fine" id="detail-approx"></p>
+      </section>
+
+      <!-- 두 곳 비교(보상형 광고 1회/세션) -->
+      <section class="screen list-screen" data-screen="compare">
+        <div class="hud">
+          <button class="hud-quit" id="btn-compare-quit" aria-label="back">&larr;</button>
+          <h2 class="hud-title" id="compare-title"></h2>
+        </div>
+        <div class="pick-row">
+          <label class="pick"><span id="pick-a-label"></span><select id="pick-a"></select></label>
+          <label class="pick"><span id="pick-b-label"></span><select id="pick-b"></select></label>
+        </div>
+        <!-- 광고 예고는 CTA 바로 아래(토스 승인 모양: 버튼 → 광고 → 결과) -->
+        <div class="cta-box">
+          <button class="btn" id="btn-compare-run"></button>
+          <p class="ad-note" id="compare-ad-note" hidden></p>
+        </div>
+        <div class="compare-result" id="compare-result" hidden></div>
+      </section>
+
+      <!-- 점수 계산 방법 -->
+      <section class="screen list-screen" data-screen="method">
+        <div class="hud">
+          <button class="hud-quit" id="btn-method-quit" aria-label="back">&larr;</button>
+          <h2 class="hud-title" id="method-title"></h2>
+        </div>
+        <div class="card method-card" id="method-body"></div>
+      </section>
+
+      <div class="mini-toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

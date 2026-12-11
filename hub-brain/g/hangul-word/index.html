@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-brain","name":"파동권 뇌나이","nameEn":"FDK Brain Check","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_brain","tossUrl":"https://fadongkwon.com/toss/hub-brain/","playQrUrl":"/assets/img/play-qr/hub-brain.png","tossQrUrl":"/assets/img/toss-qr/hub-brain.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-brain/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>단어 맞추기</title>
+    <script src="../../hub-env.js" data-hub-game="hangul-word" data-hub-page="hangul-word" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-mXF95HKH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BHbAoiQQ.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">📝 단어 맞추기</h1>
+        <p class="dim" id="tagline">자모 여섯 개로 숨은 한글 단어 추리!<br />초록=자리 일치 · 노랑=다른 자리</p>
+        <button class="daily-card" id="btn-daily">
+          <span class="daily-label" id="daily-label">📅 오늘의 단어</span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <button class="btn" id="btn-free">시작</button>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-stats">📊 통계</button>
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-title" id="hud-title"></span>
+          <span class="hud-tries dim" id="hud-tries"></span>
+        </div>
+        <div class="wboard" id="wboard"></div>
+        <div class="mid-row">
+          <div class="hint-chips" id="hint-chips"></div>
+          <button class="tool hint-btn" id="btn-hint"><span class="tool-ico">📺</span><span id="label-hint">힌트</span></button>
+        </div>
+        <div class="kbd" id="kbd"></div>
+      </section>
+
+      <section class="screen" data-screen="stats">
+        <h2 id="stats-title">📊 통계</h2>
+        <div class="card stats-card">
+          <div class="row"><span class="dim" id="label-played">플레이</span><span id="stat-played"></span></div>
+          <div class="row"><span class="dim" id="label-winrate">승률</span><span id="stat-winrate"></span></div>
+          <div class="row"><span class="dim" id="label-cur-streak">현재 연속</span><span id="stat-cur-streak"></span></div>
+          <div class="row"><span class="dim" id="label-best-streak">최장 연속</span><span id="stat-best-streak"></span></div>
+        </div>
+        <div class="card stats-card">
+          <div class="dim" id="dist-title">시도 분포</div>
+          <div class="dist" id="dist"></div>
+        </div>
+        <button class="btn secondary" id="btn-stats-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 기록</h2>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden></p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title"></h2>
+        <div class="answer-box">
+          <span class="dim" id="label-answer">정답</span>
+          <span class="answer-word" id="answer-word"></span>
+          <span class="answer-jamo dim" id="answer-jamo"></span>
+          <span class="answer-meaning" id="answer-meaning"></span>
+        </div>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-attempts">시도</span><span class="big" id="clear-attempts"></span></div>
+          <div class="row" id="best-row" hidden><span class="record" id="best-text"></span></div>
+        </div>
+        <button class="btn" id="btn-retry">한 판 더</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>

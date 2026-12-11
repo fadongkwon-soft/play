@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"mini-go","name":"한판 바둑","nameEn":"Quick Go","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.mini_go","tossUrl":"https://fadongkwon.com/toss/mini-go/","playQrUrl":"/assets/img/play-qr/mini-go.png","tossQrUrl":"/assets/img/toss-qr/mini-go.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/mini-go/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>한판 바둑</title>
+    <script type="module" crossorigin src="./assets/index-DsNIoTau.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-iUXBF-8R.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">⚫ 한판 바둑</h1>
+        <p class="dim" id="tagline">한 판의 바둑 — 입문 9×9부터 13×13·19×19까지 AI와</p>
+
+        <!-- 성장 프로그램: 10초 안에 바둑판이 바로 보이게(정적 마크업, 첫 화면 재렌더 없음) -->
+        <button class="preview-board" id="btn-preview" type="button" aria-label="시작하기">
+          <span class="pv-grid"><i class="pv-stone b" style="--r:2;--c:2"></i><i class="pv-stone w" style="--r:2;--c:6"></i><i class="pv-stone b" style="--r:6;--c:6"></i><i class="pv-stone w" style="--r:6;--c:2"></i><i class="pv-stone b" style="--r:4;--c:4"></i><i class="pv-stone w" style="--r:3;--c:4"></i><i class="pv-stone b" style="--r:3;--c:5"></i><i class="pv-stone w" style="--r:4;--c:5"></i><i class="pv-stone b" style="--r:5;--c:5"></i></span>
+        </button>
+        <p class="dim pv-hint" id="preview-hint">바둑판을 누르면 바로 시작해요</p>
+
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+
+        <button class="daily-card" id="btn-daily" type="button">
+          <span class="daily-head"><span id="daily-title">🧩 오늘의 사활</span><span class="daily-goal" id="daily-goal"></span></span>
+          <span class="daily-streak" id="daily-streak"></span>
+        </button>
+
+        <button class="rank-line" id="btn-rank" type="button"></button>
+        <p class="rank-warn" id="rank-warn" hidden></p>
+        <p class="grade-chip" id="home-grade"></p>
+
+        <div class="opts"></div>
+        <div class="home-links home-links-3">
+          <button class="btn secondary" id="btn-settings" type="button" aria-expanded="false">⚙️ 설정</button>
+          <button class="btn secondary" id="btn-records">🏅 전적</button>
+          <button class="btn secondary" id="btn-rules">📖 방법</button>
+        </div>
+        <div class="settings" id="settings" hidden>
+          <div class="card stat-card" id="stat-card">
+            <div class="stat-row">
+              <span class="dim" id="stat-ai-label">컴퓨터 대전</span>
+              <span id="stat-ai-value"></span>
+            </div>
+          </div>
+          <div class="opt-grid" id="opt-grid"></div>
+          <div class="opt-grid" id="opt-grid-go"></div>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud" id="game-hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-turn" id="hud-turn">흑 차례</span>
+          <button class="btn secondary undo-btn" id="btn-undo">↩️ 무르기</button>
+        </div>
+        <div class="score-row" id="score-row">
+          <span class="score-chip" id="score-black"><span class="mini-disc black"></span><span class="cap-label" id="cap-label-b">따낸 돌</span><b id="cap-black">0</b></span>
+          <span class="score-chip" id="score-white"><b id="cap-white">0</b><span class="cap-label" id="cap-label-w">따낸 돌</span><span class="mini-disc white"></span></span>
+        </div>
+        <div class="board-stage" id="board-stage">
+          <div class="board-wrap" id="board"></div>
+          <div class="zoom-bubble" id="zoom" hidden></div>
+        </div>
+        <p class="first-hint" id="first-hint" hidden></p>
+        <p class="rank-hint" id="rank-hint" hidden></p>
+        <div class="think-row" id="think-row" aria-live="polite">
+          <span class="think-text" id="think-text">생각 중…</span>
+          <div class="think-bar"><div class="think-fill" id="think-fill"></div></div>
+          <button class="btn secondary think-btn" id="btn-play-now" type="button" disabled>바로 두기</button>
+        </div>
+        <div class="go-tools" id="tools-play">
+          <button class="btn secondary" id="btn-pass">패스</button>
+          <button class="btn secondary" id="btn-hint">💡 형세</button>
+          <button class="btn secondary" id="btn-resign">기권</button>
+        </div>
+        <p class="puzzle-mission" id="puzzle-mission" hidden></p>
+        <div class="go-tools" id="tools-puzzle" hidden>
+          <button class="btn secondary" id="btn-puzzle-hint" type="button">💡 힌트</button>
+        </div>
+        <p class="hint-note" id="hint-note" hidden></p>
+        <p class="end-hint" id="end-hint" hidden></p>
+        <div class="go-tools" id="tools-mark" hidden>
+          <button class="btn secondary" id="btn-resume">계속 두기</button>
+          <button class="btn" id="btn-score">계가 확정</button>
+        </div>
+        <p class="mark-help dim" id="mark-help" hidden></p>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 전적</h2>
+        <div class="card grade-card" id="grade-card"></div>
+        <div class="card rank-card">
+          <div class="rank-title" id="rank-title"></div>
+          <div class="rank-now" id="rank-now"></div>
+          <p class="dim rank-rule" id="rank-rule"></p>
+          <p class="rank-rule rank-abuse" id="rank-abuse"></p>
+          <div id="records-periods"></div>
+          <ol id="records-list" class="records"></ol>
+          <p class="dim" id="records-empty" hidden></p>
+          <button class="btn" id="btn-records-toss" type="button" hidden>🏆 전체 순위</button>
+        </div>
+        <div class="card records-card" id="records-body"></div>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🎉 승리!</h2>
+        <p class="result-detail" id="result-detail" hidden></p>
+        <p class="result-grade" id="result-grade" hidden></p>
+        <p class="result-rank" id="result-rank" hidden></p>
+        <div class="card score-card" id="score-table" hidden></div>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-daily" id="result-daily" hidden>
+          <p class="result-streak" id="result-streak" hidden></p>
+          <button class="btn secondary daily-btn" id="btn-result-daily" type="button" hidden></button>
+          <p class="dim result-tomorrow" id="result-tomorrow" hidden></p>
+          <button class="btn secondary" id="btn-notify" type="button" hidden></button>
+        </div>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 전적</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

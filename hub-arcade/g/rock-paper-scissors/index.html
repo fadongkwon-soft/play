@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-arcade","name":"파동권 오락실","nameEn":"FDK Arcade","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_arcade","tossUrl":"https://fadongkwon.com/toss/hub-arcade/","playQrUrl":"/assets/img/play-qr/hub-arcade.png","tossQrUrl":"/assets/img/toss-qr/hub-arcade.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-arcade/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>가위바위보</title>
+    <script src="../../hub-env.js" data-hub-game="rock-paper-scissors" data-hub-page="rock-paper-scissors" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-DeIr4kXK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-1OzPV79J.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">✊✋✌️ 가위바위보</h1>
+        <p class="dim" id="tagline">AI와 연승 대결, 친구와 둘이서도!<br />패턴을 읽는 고수를 이겨보세요</p>
+        <div class="card" id="best-card" hidden>
+          <div class="dim" id="label-best">내 최고 연승</div>
+          <div class="big" id="best-streak"></div>
+        </div>
+        <div class="modes" id="levels"></div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">🤖 AI와 대결</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <button class="btn secondary" id="btn-start-2p">👥 둘이서 대결</button>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <!-- AI 대결 -->
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <span class="streak-chip">🔥 <b id="hud-streak">0</b> <span class="dim" id="hud-streak-label">연승</span></span>
+          <span class="dim" id="hud-level"></span>
+        </div>
+        <div class="arena">
+          <div class="side">
+            <div class="who dim" id="label-ai">AI</div>
+            <div class="hand-show ai" id="hand-ai">🤖</div>
+          </div>
+          <div class="center">
+            <div class="count" id="count" hidden></div>
+            <div class="vs" id="vs">VS</div>
+          </div>
+          <div class="side">
+            <div class="who dim" id="label-you">나</div>
+            <div class="hand-show me" id="hand-me">❔</div>
+          </div>
+        </div>
+        <div class="round-msg" id="round-msg">손을 골라요!</div>
+        <div class="hands" id="hands"></div>
+        <!-- 패배 시트: 부활(보상형) 또는 결과 보기 -->
+        <div class="lost-sheet" id="lost-sheet" hidden>
+          <div class="sheet-box">
+            <h2 id="lost-title">😢 연승 끝!</h2>
+            <div class="sheet-streak"><span class="dim" id="lost-label">최종 연승</span> <b id="lost-streak">0</b></div>
+            <button class="btn" id="btn-revive">📺 광고 보고 연승 이어가기</button>
+            <p class="dim small" id="revive-hold" hidden>광고를 끝까지 보면 이어갈 수 있어요</p>
+            <button class="btn secondary" id="btn-see-result">결과 보기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 같은 기기 2인 (상하 분할, 위쪽은 180° 회전) -->
+      <section class="screen" data-screen="duel">
+        <div class="half top" id="half-1">
+          <div class="half-hud"><b class="pname" id="pname-1">2P</b> <span class="score" id="score-1">0</span></div>
+          <div class="reveal" id="reveal-1"></div>
+          <div class="round-msg" id="msg-1"></div>
+          <div class="hands small" id="hands-1"></div>
+        </div>
+        <div class="divider">
+          <button class="quit-btn" id="btn-quit">✕</button>
+        </div>
+        <div class="half bottom" id="half-0">
+          <div class="half-hud"><b class="pname" id="pname-0">1P</b> <span class="score" id="score-0">0</span></div>
+          <div class="reveal" id="reveal-0"></div>
+          <div class="round-msg" id="msg-0"></div>
+          <div class="hands small" id="hands-0"></div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 연승 기록 TOP 10</h2>
+        <div class="modes" id="records-tabs"></div>
+        <p class="dim" id="records-stats"></p>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.<br />첫 연승을 새겨보세요!</p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">😢 연승 끝!</h2>
+        <div class="result-emoji" id="result-emoji">✊✋✌️</div>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-final">최종 연승</span><span class="big" id="final-streak"></span></div>
+          <div class="row"><span class="dim" id="label-stats">전적</span><span id="final-stats"></span></div>
+          <div class="row" id="rank-row" hidden>
+            <span class="record" id="rank-text"></span>
+          </div>
+        </div>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

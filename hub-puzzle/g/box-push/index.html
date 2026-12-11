@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-puzzle","name":"파동권 퍼즐카페","nameEn":"FDK Puzzle Cafe","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_puzzle","tossUrl":"https://fadongkwon.com/toss/hub-puzzle/","playQrUrl":"/assets/img/play-qr/hub-puzzle.png","tossQrUrl":"/assets/img/toss-qr/hub-puzzle.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-puzzle/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>상자 밀기</title>
+    <script src="../../hub-env.js" data-hub-game="box-push" data-hub-page="box-push" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-CIUq_ZrF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CfQEtuQD.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title"><span class="title-icon" id="title-icon"></span><span id="title">상자 밀기</span></h1>
+        <p class="dim" id="tagline">상자를 밀어 제자리에 넣어요.<br />끌 수는 없으니 신중하게!</p>
+        <!-- 홈 규격 2단: 오늘의 도전 카드(button.daily-card) — 기록 카드 위. 새 판 시작 자리라 전면 예고(.ad-note)가 바로 아래 붙는다 -->
+        <button class="daily-card" id="btn-daily" type="button">
+          <span class="daily-label" id="daily-label">📅 오늘의 퍼즐</span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <div class="card progress-card" id="best-card" hidden>
+          <div class="dim" id="label-progress">내 진행 상황</div>
+          <div class="big" id="best-stars"></div>
+          <div class="dim" id="best-cleared"></div>
+        </div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-levels">레벨 선택</button>
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-guide">❓ 방법</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="levelselect">
+        <div class="ls-head">
+          <button class="icon-btn ls-back" id="btn-ls-back" aria-label="처음으로">←</button>
+          <h2 id="ls-title">레벨 선택</h2>
+        </div>
+        <div class="ls-pager">
+          <button class="pg-btn" id="btn-pg-prev" type="button" aria-label="이전">‹</button>
+          <span class="pg-label" id="pg-label">1–10</span>
+          <button class="pg-btn" id="btn-pg-next" type="button" aria-label="다음">›</button>
+        </div>
+        <div class="level-grid" id="level-grid"></div>
+        <p class="dim" id="ls-summary"></p>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-level" id="hud-level">레벨 1</span>
+          <span class="hud-stats"><span class="hud-pushes" id="hud-pushes">밀기 0/0</span><span class="dim hud-moves" id="hud-moves">이동 0</span></span>
+        </div>
+        <p class="tip dim" id="tip" hidden></p>
+        <!-- #play = 판 + 도구 줄. HUD 아래부터 방향 패드 위(최소 간격 앞)까지 남는 높이를 차지하고, 판은 그 맨 위에 붙는다.
+             남는 높이는 도구 줄과 패드 사이의 간격이 된다. 판 밀기 제스처(스와이프·탭)도 이 영역에서 받는다. -->
+        <div class="play" id="play">
+          <div class="board-wrap" id="board-wrap">
+            <div class="board" id="board"></div>
+          </div>
+          <div class="tools" id="tools">
+            <button class="tool" id="btn-undo" type="button"><span class="tool-ico" id="ico-undo">↶</span><span id="label-undo">되돌리기</span></button>
+            <button class="tool" id="btn-restart" type="button"><span class="tool-ico" id="ico-restart">↺</span><span id="label-restart">다시 시작</span></button>
+            <button class="tool" id="btn-hint" type="button"><span class="tool-ico" id="ico-hint">📺</span><span id="label-hint">힌트</span></button>
+          </div>
+        </div>
+        <div class="pad" id="pad">
+          <button class="pad-btn pad-up" type="button" data-dir="0" aria-label="위"></button>
+          <button class="pad-btn pad-left" type="button" data-dir="3" aria-label="왼쪽"></button>
+          <button class="pad-btn pad-down" type="button" data-dir="2" aria-label="아래"></button>
+          <button class="pad-btn pad-right" type="button" data-dir="1" aria-label="오른쪽"></button>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 내 기록</h2>
+        <p class="dim" id="records-summary"></p>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.<br />첫 레벨을 클리어해 보세요!</p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="guide">
+        <h2 id="guide-title">❓ 게임 방법</h2>
+        <ol class="guide-list" id="guide-list"></ol>
+        <button class="btn secondary" id="btn-guide-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🎉 클리어!</h2>
+        <div class="stars" id="stars"></div>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-moves">이동</span><span class="big" id="result-moves"></span></div>
+          <div class="row"><span class="dim" id="label-pushes">밀기</span><span id="result-pushes"></span></div>
+          <div class="row"><span class="dim" id="label-optimal">최적 밀기 수</span><span id="result-optimal"></span></div>
+          <div class="row" id="best-row" hidden><span class="record" id="best-text"></span></div>
+        </div>
+        <p class="record" id="all-clear" hidden></p>
+        <button class="btn" id="btn-next">다음 레벨</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-retry">다시하기</button>
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"face-fortune","name":"AI 관상 · 손금","nameEn":"AI Face & Palm Reading","playUrl":"","tossUrl":"","playQrUrl":"","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/face-fortune/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0f1018" />
+    <title>AI 관상 · 손금</title>
+    <script type="module" crossorigin src="./assets/index-B-4bvJfP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-e2G0pmuE.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- ===== 홈 화면 ===== -->
+      <section class="screen active" data-screen="home" id="home">
+        <header class="hero">
+          <div class="hero-emblem" aria-hidden="true">✦</div>
+          <h1 class="title" id="title">AI 관상 · 손금</h1>
+          <p class="dim" id="tagline">사진 한 장으로 보는 전통 관상과 손금 이야기</p>
+        </header>
+
+        <div class="mode-tabs" role="tablist" aria-label="분석 모드">
+          <button type="button" class="mode-tab active" data-mode="face" role="tab" aria-selected="true" id="tab-face">
+            관상 보기
+          </button>
+          <button type="button" class="mode-tab" data-mode="palm" role="tab" aria-selected="false" id="tab-palm">
+            손금 보기
+          </button>
+          <button type="button" class="mode-tab" data-mode="compat" role="tab" aria-selected="false" id="tab-compat">
+            2인 궁합
+          </button>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-illus" id="guide-illus" aria-hidden="true"></div>
+          <p class="guide-text" id="guide-text"></p>
+          <p class="privacy-badge" id="privacy-badge"></p>
+        </div>
+
+        <p class="error-banner" id="error-banner" hidden role="alert"></p>
+
+        <!-- 단일 사진 모드 액션 -->
+        <div class="action-box" id="single-actions">
+          <button type="button" class="btn primary" id="btn-pick-photo">📷 사진 선택 / 촬영하기</button>
+        </div>
+
+        <!-- 2인 궁합 모드 액션 -->
+        <div class="action-box" id="compat-actions" hidden>
+          <div class="compat-row">
+            <button type="button" class="btn secondary" id="btn-pick-a">📷 첫 번째 사진</button>
+            <button type="button" class="btn secondary" id="btn-pick-b">📷 두 번째 사진</button>
+          </div>
+          <button type="button" class="btn primary" id="btn-run-compat" disabled>✨ 두 분의 관상 궁합 보기</button>
+        </div>
+
+        <input type="file" id="file-input" accept="image/*" hidden />
+        <input type="file" id="file-input-a" accept="image/*" hidden />
+        <input type="file" id="file-input-b" accept="image/*" hidden />
+
+        <p class="disclaimer" id="home-disclaimer"></p>
+        <div class="home-links" id="home-links"></div>
+        <div id="promo"></div>
+      </section>
+
+      <!-- ===== 스캔(분석 중) 화면 ===== -->
+      <section class="screen" data-screen="scan" id="scan">
+        <h2 class="scan-title" id="scan-title">기운을 읽고 있어요…</h2>
+        <div class="scan-frame">
+          <canvas id="scan-canvas"></canvas>
+          <div class="scan-beam" aria-hidden="true"></div>
+        </div>
+        <p class="scan-status" id="scan-status"></p>
+      </section>
+
+      <!-- ===== 결과 화면 ===== -->
+      <section class="screen" data-screen="result" id="result">
+        <div class="result-visual" id="result-visual">
+          <canvas id="result-canvas"></canvas>
+        </div>
+
+        <div class="reading-card">
+          <span class="reading-badge" id="reading-badge"></span>
+          <h2 class="reading-title" id="reading-title"></h2>
+          <p class="reading-summary" id="reading-summary"></p>
+
+          <div class="lucky-grid">
+            <div class="lucky-item">
+              <span class="lucky-label" id="lucky-color-label"></span>
+              <strong class="lucky-value" id="lucky-color"></strong>
+            </div>
+            <div class="lucky-item">
+              <span class="lucky-label" id="lucky-tip-label"></span>
+              <span class="lucky-tip" id="lucky-tip"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 보상형 광고 상세 풀이 게이트 -->
+        <div class="detail-gate" id="detail-gate">
+          <button type="button" class="btn gold" id="btn-reveal-detail"></button>
+          <p class="ad-note" id="ad-note"></p>
+        </div>
+
+        <!-- 상세 풀이 영역 (광고 완료/미가용 시 표시) -->
+        <div class="detail-list" id="detail-list" hidden></div>
+
+        <div class="result-actions">
+          <button type="button" class="btn secondary" id="btn-save-card"></button>
+          <button type="button" class="btn secondary" id="btn-share"></button>
+        </div>
+        <button type="button" class="btn ghost" id="btn-retry"></button>
+
+        <p class="disclaimer" id="result-disclaimer"></p>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  </body>
+</html>

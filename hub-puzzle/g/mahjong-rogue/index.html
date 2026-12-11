@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-puzzle","name":"파동권 퍼즐카페","nameEn":"FDK Puzzle Cafe","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_puzzle","tossUrl":"https://fadongkwon.com/toss/hub-puzzle/","playQrUrl":"/assets/img/play-qr/hub-puzzle.png","tossQrUrl":"/assets/img/toss-qr/hub-puzzle.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-puzzle/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>마작 원정</title>
+    <script src="../../hub-env.js" data-hub-game="mahjong-rogue" data-hub-page="mahjong-rogue" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-BdD4icKf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CfolT0ph.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">🀄 마작 원정</h1>
+        <p class="dim tagline" id="tagline"></p>
+        <button class="btn daily-btn" id="btn-daily">
+          <span id="daily-label"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <button class="btn" id="btn-continue" hidden></button>
+        <div class="start-row">
+          <button class="btn" id="btn-start"></button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records"></button>
+          <button class="btn secondary" id="btn-rules"></button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit">←</button>
+          <span class="hud-stage" id="hud-stage"></span>
+          <span class="hud-coins" id="hud-coins"></span>
+        </div>
+        <div class="goal">
+          <div class="goal-row">
+            <span><b id="hud-score">0</b> <span class="dim">/ <span id="hud-target">0</span></span></span>
+            <span class="combo" id="hud-combo"></span>
+          </div>
+          <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+        </div>
+        <div class="relic-row" id="relic-row"></div>
+        <div class="board-wrap" id="board-wrap"><div class="board" id="board"></div></div>
+        <div class="recent" id="recent"></div>
+        <div class="toolbar">
+          <button class="tool" id="btn-hint"><span class="tool-ico">💡</span><span id="label-hint"></span></button>
+          <button class="tool" id="btn-shuffle"><span class="tool-ico">🔀</span><span id="label-shuffle"></span></button>
+          <button class="tool accent" id="btn-end"><span class="tool-ico">🏁</span><span id="label-end"></span></button>
+        </div>
+        <p class="ad-notice dim" id="tool-ad-notice" hidden></p>
+        <div class="float-layer" id="float-layer"></div>
+        <div class="toast" id="toast" hidden></div>
+        <div class="stuck-overlay" id="stuck" hidden>
+          <div class="stuck-card">
+            <div class="stuck-title" id="stuck-title"></div>
+            <p class="dim" id="stuck-desc"></p>
+            <button class="btn" id="btn-stuck-shuffle"></button>
+            <button class="btn" id="btn-stuck-ad"></button>
+            <p class="ad-notice dim" id="stuck-ad-notice"></p>
+            <button class="btn secondary" id="btn-stuck-buy"></button>
+            <button class="btn secondary" id="btn-stuck-end"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="shop">
+        <h2 id="shop-title"></h2>
+        <div class="card" id="shop-summary"></div>
+        <p class="dim center" id="pick-relic"></p>
+        <div class="offer" id="offer"></div>
+        <div class="shop-actions">
+          <button class="btn secondary" id="btn-reroll"></button>
+          <button class="btn secondary" id="btn-skip"></button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title"></h2>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-reached"></span><span id="res-stage"></span></div>
+          <div class="row"><span class="dim" id="label-total"></span><span class="big" id="res-score"></span></div>
+          <div class="row"><span class="dim" id="label-res-combo"></span><span id="res-combo"></span></div>
+          <div class="row"><span class="dim" id="label-res-relics"></span><span id="res-relics"></span></div>
+          <div class="row" id="res-best-row" hidden><span class="record" id="res-best"></span></div>
+        </div>
+        <button class="btn" id="btn-retry"></button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share"></button>
+          <button class="btn secondary" id="btn-result-records"></button>
+          <button class="btn secondary" id="btn-home"></button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="rules">
+        <h2 id="rules-title"></h2>
+        <ol class="card rules-list" id="rules-list"></ol>
+        <button class="btn secondary" id="btn-rules-back"></button>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title"></h2>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim center" id="records-empty" hidden></p>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-runs"></span><span id="st-runs">0</span></div>
+          <div class="row"><span class="dim" id="label-wins"></span><span id="st-wins">0</span></div>
+          <div class="row"><span class="dim" id="label-best-stage"></span><span id="st-stage">0</span></div>
+          <div class="row"><span class="dim" id="label-best-score"></span><span id="st-score">0</span></div>
+          <div class="row"><span class="dim" id="label-best-combo"></span><span id="st-combo">0</span></div>
+          <div class="row"><span class="dim" id="label-daily-streak"></span><span id="st-streak">0</span></div>
+        </div>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden></button>
+        <button class="btn secondary" id="btn-records-back"></button>
+      </section>
+    </div>
+  </body>
+</html>

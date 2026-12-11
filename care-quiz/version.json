@@ -1,0 +1,5 @@
+{
+  "app": "cdb72d3f39b",
+  "data": "e5a5fcc3",
+  "note": "생성물 — 손으로 고치지 말 것. tools/cbt_build.py 를 다시 돌리면 app·data 값이 해시로 함께 바뀐다."
+}

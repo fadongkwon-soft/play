@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-puzzle","name":"파동권 퍼즐카페","nameEn":"FDK Puzzle Cafe","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_puzzle","tossUrl":"https://fadongkwon.com/toss/hub-puzzle/","playQrUrl":"/assets/img/play-qr/hub-puzzle.png","tossQrUrl":"/assets/img/toss-qr/hub-puzzle.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-puzzle/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>나사 퍼즐 블록</title>
+    <script src="../../hub-env.js" data-hub-game="screw-fill" data-hub-page="screw-fill" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-BI5GaQgq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BolbcXh1.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <div class="logo" aria-hidden="true"><span class="logo-plate"></span><span class="logo-screw"></span></div>
+        <h1 class="title" id="title"></h1>
+        <p class="dim tagline" id="tagline"></p>
+        <button class="btn daily-btn" id="btn-daily">
+          <span id="daily-label"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <button class="btn" id="btn-continue" hidden></button>
+        <div class="start-row">
+          <button class="btn" id="btn-next"></button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-levels"></button>
+          <button class="btn secondary" id="btn-records"></button>
+        </div>
+        <button class="btn secondary" id="btn-rules"></button>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen game-screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit">←</button>
+          <span class="hud-title" id="hud-title"></span>
+          <span class="hud-moves"><span class="dim" id="label-moves"></span> <b id="hud-moves">0</b><span class="dim"> / <span id="hud-par">0</span></span></span>
+          <span class="hud-stars" id="hud-stars"></span>
+        </div>
+        <div class="peg" id="peg"></div>
+        <div class="tray-head">
+          <span class="dim"><span id="label-tray"></span> <span class="tray-tip" id="tray-tip"></span></span>
+          <span class="tray-count" id="tray-count">0 / 3</span>
+        </div>
+        <div class="tray" id="tray">
+          <div class="slot" data-slot="0"></div>
+          <div class="slot" data-slot="1"></div>
+          <div class="slot" data-slot="2"></div>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="hint-row" id="hint-row" hidden>
+          <button class="btn hint-btn" id="btn-hint"></button>
+          <p class="ad-notice dim" id="hint-ad-notice"></p>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+        <div class="rescue-overlay" id="rescue" hidden>
+          <div class="rescue-card">
+            <div class="rescue-title" id="rescue-title"></div>
+            <p class="dim" id="rescue-desc"></p>
+            <button class="btn" id="btn-rescue-ad"></button>
+            <p class="ad-notice dim" id="rescue-ad-notice"></p>
+            <button class="btn secondary" id="btn-rescue-end"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title"></h2>
+        <div class="result-stars" id="result-stars"></div>
+        <p class="dim" id="result-desc"></p>
+        <div class="card result-card">
+          <div class="row"><span class="dim" id="label-res-moves"></span><span id="res-moves"></span></div>
+          <div class="row"><span class="dim" id="label-res-score"></span><b id="res-score"></b></div>
+          <div class="row"><span class="dim" id="label-res-lines"></span><span id="res-lines"></span></div>
+          <div class="row" id="res-best-row" hidden><span class="record" id="res-best"></span></div>
+        </div>
+        <button class="btn" id="btn-res-next"></button>
+        <button class="btn" id="btn-res-retry"></button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share"></button>
+          <button class="btn secondary" id="btn-res-levels"></button>
+          <button class="btn secondary" id="btn-res-home"></button>
+        </div>
+      </section>
+
+      <section class="screen levels-screen" data-screen="levels">
+        <h2 id="levels-title"></h2>
+        <p class="dim" id="levels-sum"></p>
+        <button class="btn" id="btn-level-start"></button>
+        <div class="level-grid" id="level-grid"></div>
+        <button class="btn secondary" id="btn-levels-back"></button>
+      </section>
+
+      <section class="screen" data-screen="rules">
+        <h2 id="rules-title"></h2>
+        <ol class="card rules-list" id="rules-list"></ol>
+        <button class="btn secondary" id="btn-rules-back"></button>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title"></h2>
+        <div class="card stats-card">
+          <div class="row"><span class="dim" id="label-st-cleared"></span><span id="st-cleared"></span></div>
+          <div class="row"><span class="dim" id="label-st-stars"></span><span id="st-stars"></span></div>
+          <div class="row"><span class="dim" id="label-st-plays"></span><span id="st-plays"></span></div>
+          <div class="row"><span class="dim" id="label-st-streak"></span><span id="st-streak"></span></div>
+        </div>
+        <h3 class="dim" id="daily-records-title"></h3>
+        <ol class="records" id="records-list"></ol>
+        <p class="dim center" id="records-empty"></p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden></button>
+        <button class="btn secondary" id="btn-records-back"></button>
+      </section>
+    </div>
+  </body>
+</html>

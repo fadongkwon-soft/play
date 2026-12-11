@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-siege","name":"파동권 공성전","nameEn":"FDK Siege","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_siege","tossUrl":"","playQrUrl":"/assets/img/play-qr/hub-siege.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-siege/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>당구 공성전</title>
+    <script src="../../hub-env.js" data-hub-game="billiards-castle" data-hub-page="billiards-castle" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-Cdk4q4G5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-XDLWqv5c.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <!-- 가로 전용 홈 배경(11/10) — 세로 화면에서는 숨긴다(style.css). 당구대 모서리·블록 성·수구 실루엣 -->
+        <div class="home-art" aria-hidden="true">
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice">
+            <rect x="380" y="40" width="460" height="230" rx="26" fill="#2a2018" />
+            <rect x="404" y="62" width="420" height="200" rx="14" fill="#173a2d" />
+            <circle cx="404" cy="62" r="17" fill="#0d0f14" />
+            <circle cx="614" cy="56" r="15" fill="#0d0f14" />
+            <g fill="#3b4a40" stroke="#173a2d" stroke-width="3">
+              <rect x="640" y="118" width="34" height="34" /><rect x="674" y="118" width="34" height="34" />
+              <rect x="640" y="152" width="34" height="34" /><rect x="674" y="152" width="34" height="34" />
+              <rect x="657" y="84" width="34" height="34" />
+              <rect x="640" y="186" width="34" height="34" /><rect x="674" y="186" width="34" height="34" />
+            </g>
+            <path d="M728 96 L728 70 L748 77 L728 84" fill="#5a2a2e" stroke="#5a2a2e" stroke-width="2" />
+            <path d="M470 196 L620 150" stroke="#5b7a68" stroke-width="3" stroke-dasharray="6 8" />
+            <circle cx="462" cy="198" r="13" fill="#8d97a3" />
+            <path d="M300 236 L448 204" stroke="#6b4b30" stroke-width="7" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h1 class="title" id="title"></h1>
+        <p class="dim tagline" id="tagline"></p>
+        <!-- 가로 홈 진행 띠(세로 화면에서는 숨김): 깬 레벨 막대 + 모은 별 -->
+        <div class="card home-progress" id="home-progress">
+          <div class="hp-bar"><div class="hp-fill" id="hp-fill"></div></div>
+          <div class="hp-row"><span id="hp-levels"></span><span class="dim" id="hp-stars"></span></div>
+        </div>
+        <button class="btn daily-btn" id="btn-daily">
+          <span id="daily-label"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <div class="start-row">
+          <button class="btn" id="btn-continue"></button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-levels"></button>
+          <button class="btn secondary" id="btn-records"></button>
+        </div>
+        <button class="btn secondary" id="btn-rules"></button>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="levels">
+        <h2 id="levels-title"></h2>
+        <p class="dim" id="levels-stars"></p>
+        <div class="level-grid" id="level-grid"></div>
+        <button class="btn secondary" id="btn-levels-back"></button>
+      </section>
+
+      <section class="screen game-screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit">←</button>
+          <span class="hud-stage" id="hud-stage"></span>
+          <span class="hud-score" id="hud-score">0</span>
+        </div>
+        <div class="hud2">
+          <span class="shots" id="hud-shots"></span>
+          <span class="flags" id="hud-flags"></span>
+          <span class="combo" id="hud-combo"></span>
+        </div>
+        <div class="table-wrap" id="table-wrap">
+          <canvas id="table"></canvas>
+          <div class="ff-badge" id="ff-badge" hidden></div>
+          <div class="float-layer" id="float-layer"></div>
+          <div class="out-panel" id="out-panel" hidden>
+            <p class="out-title" id="out-title"></p>
+            <button class="btn" id="btn-ad-shot"></button>
+            <p class="ad-notice dim" id="ad-shot-notice"></p>
+            <button class="btn secondary" id="btn-see-result"></button>
+          </div>
+        </div>
+        <p class="dim hint" id="hint"></p>
+        <div class="toast" id="toast" hidden></div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title"></h2>
+        <div class="result-stars" id="result-stars"></div>
+        <div class="card result-card">
+          <div class="row"><span class="dim" id="label-score"></span><span class="big" id="res-score"></span></div>
+          <div class="row"><span class="dim" id="label-shots"></span><span id="res-shots"></span></div>
+          <div class="row"><span class="dim" id="label-broken"></span><span id="res-broken"></span></div>
+          <div class="row"><span class="dim" id="label-cushion"></span><span id="res-cushion"></span></div>
+          <div class="row" id="res-best-row" hidden><span class="record" id="res-best"></span></div>
+        </div>
+        <button class="btn" id="btn-next"></button>
+        <button class="btn secondary" id="btn-share"></button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-retry"></button>
+          <button class="btn secondary" id="btn-result-levels"></button>
+          <button class="btn secondary" id="btn-home"></button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="rules">
+        <h2 id="rules-title"></h2>
+        <ol class="card rules-list" id="rules-list"></ol>
+        <button class="btn secondary" id="btn-rules-back"></button>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title"></h2>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-st-stars"></span><span id="st-stars">0</span></div>
+          <div class="row"><span class="dim" id="label-st-cleared"></span><span id="st-cleared">0</span></div>
+          <div class="row"><span class="dim" id="label-st-sum"></span><span id="st-sum">0</span></div>
+          <div class="row"><span class="dim" id="label-st-cushion"></span><span id="st-cushion">0</span></div>
+          <div class="row"><span class="dim" id="label-st-streak"></span><span id="st-streak">0</span></div>
+        </div>
+        <h3 class="sub-title" id="top-title"></h3>
+        <ol id="top-list" class="records"></ol>
+        <h3 class="sub-title" id="daily-title"></h3>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim center" id="records-empty" hidden></p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden></button>
+        <button class="btn secondary" id="btn-records-back"></button>
+      </section>
+    </div>
+  </body>
+</html>

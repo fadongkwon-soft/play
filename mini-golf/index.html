@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"mini-golf","name":"미니골프","nameEn":"Mini Golf","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.mini_golf","tossUrl":"https://fadongkwon.com/toss/mini-golf/","playQrUrl":"/assets/img/play-qr/mini-golf.png","tossQrUrl":"/assets/img/toss-qr/mini-golf.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/mini-golf/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>미니골프</title>
+    <script type="module" crossorigin src="./assets/index-DiGhJW4_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BTj1dLdH.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <!-- 홈: HOME-UI-GUIDE 7단 — 제목·태그라인 → 기록 카드 → 옵션 칸 격자 → 주 액션 → 보조 링크 → 프로모 -->
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">⛳ 미니골프</h1>
+        <p class="dim" id="tagline">뒤로 당겼다 놓으면 퍼트!<br />정원·사막·얼음 동굴 27홀</p>
+        <div class="card best-card" id="best-card" hidden>
+          <div class="best-col" data-course="garden"><div class="dim best-label"></div><div class="best-value"></div></div>
+          <div class="best-col" data-course="desert"><div class="dim best-label"></div><div class="best-value"></div></div>
+          <div class="best-col" data-course="ice"><div class="dim best-label"></div><div class="best-value"></div></div>
+        </div>
+        <div class="opt-grid" id="opt-grid"></div>
+        <div class="opts"></div>
+        <div class="start-row">
+          <button class="btn" id="btn-start">시작하기</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-guide">❓ 게임 방법</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <!-- 대결 선수 이름(2~4명) -->
+      <section class="screen" data-screen="players">
+        <h2 id="players-title">👥 선수 이름</h2>
+        <div class="player-list" id="player-list"></div>
+        <button class="btn" id="btn-players-start">라운드 시작</button>
+        <button class="btn secondary" id="btn-players-back">돌아가기</button>
+      </section>
+
+      <!-- 게임: HUD(← · 홀 · 파 · 타수 · 선수) + 캔버스 + 아래 줄(다시 치기 + 예고) -->
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-label" id="hud-hole">1/9</span>
+          <span class="hud-chip" id="hud-par">파 2</span>
+          <span class="hud-chip hud-strokes" id="hud-strokes">0타</span>
+        </div>
+        <div class="board-wrap" id="board-wrap">
+          <canvas id="cv" aria-label="미니골프"></canvas>
+          <div class="turn-banner" id="turn-banner" hidden>
+            <div class="turn-player" id="turn-player"></div>
+            <div class="turn-hole" id="turn-hole"></div>
+          </div>
+          <div class="hint" id="aim-hint" hidden></div>
+          <div class="toast" id="toast" hidden></div>
+          <!-- 보드 안 아래쪽 차례 알림(대결: "민수 차례" · "컴퓨터가 치는 중…") — 보드 안이라 배너와 무관 -->
+          <div class="turn-pill" id="turn-pill" hidden></div>
+        </div>
+        <div class="game-bar">
+          <!-- 선수 칩 줄: 색점 · 이름 · 이번 홀 타수, 지금 차례는 밝게 -->
+          <div class="player-strip" id="hud-players"></div>
+          <button class="btn secondary mull-btn" id="btn-mulligan" type="button">↩️ 다시 치기 (2)</button>
+        </div>
+        <p class="mull-note off" id="mull-note">📺 광고를 보면 방금 친 샷을 다시 칠 수 있어요</p>
+      </section>
+
+      <!-- 홀이 끝날 때마다 스코어카드 -->
+      <section class="screen" data-screen="card">
+        <h2 id="card-title">1번 홀 스코어</h2>
+        <div class="card-badges" id="card-badges"></div>
+        <div class="scorecard-wrap"><table class="scorecard" id="card-table"></table></div>
+        <button class="btn" id="btn-next">다음 홀 ▶</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🏁 라운드 완료!</h2>
+        <p class="dim result-sub" id="result-sub" hidden></p>
+        <div class="scorecard-wrap"><table class="scorecard" id="result-table"></table></div>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 기록</h2>
+        <div class="card rec-courses" id="rec-courses"></div>
+        <div class="card rec-vs" id="rec-vs">
+          <div class="dim rec-vs-title" id="rec-vs-title">컴퓨터 대결 전적</div>
+          <div class="rec-vs-rows" id="rec-vs-rows"></div>
+        </div>
+        <div class="dim rec-lb-title" id="rec-lb-title"></div>
+        <div id="records-periods"></div>
+        <ol class="records" id="records-list"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요</p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="guide">
+        <h2 id="guide-title">❓ 게임 방법</h2>
+        <ul class="guide-list" id="guide-list"></ul>
+        <button class="btn secondary" id="btn-guide-back">돌아가기</button>
+      </section>
+    </div>
+  </body>
+</html>

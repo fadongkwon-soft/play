@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"zodiac-pet","name":"띠 운세 펫","nameEn":"Zodiac Pet","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.zodiac_pet","tossUrl":"","playQrUrl":"/assets/img/play-qr/zodiac-pet.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/zodiac-pet/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>띠 운세 펫</title>
+    <script type="module" crossorigin src="./assets/index-CIdWwcBL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DiLUwQHo.css">
+  </head>
+  <body>
+    <!--
+      띠 운세 펫 — 화면 6개(DESIGN 8.1): home · setup · result(운세) · dex · records · guide.
+      모든 전환은 showScreen() 으로만. setup·dex·records·guide 의 .back-btn 은 토스에서 숨긴다(내비게이션 바 중복 반려).
+      글자는 main.ts 가 i18n 으로 채운다 — 여기 한국어는 첫 그리기 전 자리표시.
+    -->
+    <div id="app">
+      <!-- ===== 홈 7단(HOME-UI-GUIDE): 제목 → 무대 → daily-card → best-card → .opts → #btn-start(+간식) → .home-links → #promo ===== -->
+      <section class="screen active" data-screen="home" id="home">
+        <button type="button" class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+        <h1 class="title" id="title">띠 운세 펫</h1>
+        <p class="dim" id="tagline">내 띠 펫이 오늘의 운세 카드를 보여 줘요</p>
+
+        <!-- 펫 무대: 펫 SVG(#pet-slot) + 활력 3칸 알약 + 말풍선(absolute). 무대 안에 .btn 금지(home-audit 시작 버튼 판정) -->
+        <div class="stage" id="stage">
+          <div class="pet-slot" id="pet-slot" role="button" tabindex="0" aria-label="펫 쓰다듬기"></div>
+          <div class="vit-pill" id="vit-pill" aria-label="활력">
+            <i class="vit-cell"></i><i class="vit-cell"></i><i class="vit-cell"></i>
+            <span class="vit-label" id="vit-label"></span>
+          </div>
+          <p class="bubble" id="bubble" hidden></p>
+        </div>
+
+        <!-- 2단: 오늘의 도전 카드 = 오늘의 운세 상태 + 다음 절기까지 D-n -->
+        <button type="button" class="daily-card" id="daily-card">
+          <span class="daily-label" id="daily-label">오늘의 간지</span>
+          <span class="daily-main" id="daily-main"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+          <span class="daily-term" id="daily-term"></span>
+        </button>
+
+        <!-- 3단: 기록 카드 = 레벨·XP·스트릭 + 이정표 한 줄 -->
+        <div class="card" id="best-card">
+          <div class="bc-row">
+            <span class="bc-level" id="bc-level">Lv 1</span>
+            <span class="xp-bar" aria-hidden="true"><i id="xp-fill"></i></span>
+            <span class="bc-streak" id="bc-streak"></span>
+          </div>
+          <p class="bc-mile" id="bc-mile"></p>
+        </div>
+
+        <!-- 4단: Play '🔔 알림' 칩 자리(push-consent 가 홈 직계 .opts 에 주입). 비면 CSS 가 숨긴다 -->
+        <div class="opts"></div>
+
+        <!-- 5단: 주 액션(최대 2개) — 간식은 활력<100 ∧ 오늘 미사용일 때만 -->
+        <button type="button" class="btn" id="btn-start">오늘의 운세 받기</button>
+        <button type="button" class="btn" id="btn-snack" hidden>📺 간식 주기</button>
+        <p class="ad-note" id="snack-note" hidden>간식을 주기 전에 광고가 한 번 재생돼요</p>
+
+        <!-- 6단: 보조 링크 한 줄 -->
+        <div class="home-links" id="home-links">
+          <button type="button" class="btn secondary" id="btn-records">📅 기록</button>
+          <button type="button" class="btn secondary" id="btn-dex">📖 도감</button>
+          <button type="button" class="btn secondary" id="btn-guide">❓ 설명</button>
+        </div>
+
+        <!-- 7단: 앱 공유 + 다른 앱 목록 -->
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <!-- ===== setup: 생년 입력(모달이 아니라 화면) ===== -->
+      <section class="screen" data-screen="setup" id="setup">
+        <header class="sub-head">
+          <button type="button" class="back-btn" id="btn-setup-back">← 돌아가기</button>
+          <h2 class="sub-title" id="setup-title">내 띠 정하기</h2>
+        </header>
+        <p class="dim lead" id="setup-lead"></p>
+        <div class="seg" id="cal-seg" role="tablist">
+          <button type="button" class="seg-btn on" data-cal="solar" id="cal-solar">양력</button>
+          <button type="button" class="seg-btn" data-cal="lunar" id="cal-lunar">음력</button>
+        </div>
+        <div class="birth-row">
+          <label class="field"><span id="label-year">태어난 해</span><select id="sel-year"></select></label>
+          <label class="field"><span id="label-month">월</span><select id="sel-month"></select></label>
+          <label class="field"><span id="label-day">일</span><select id="sel-day"></select></label>
+        </div>
+        <p class="preview" id="setup-preview"></p>
+        <!-- 입춘/설 기준 띠가 다를 때만 보이는 칩 두 개 -->
+        <div class="basis-chips" id="basis-chips" hidden>
+          <button type="button" class="opt-chip on" data-basis="ipchun" id="basis-ipchun"></button>
+          <button type="button" class="opt-chip" data-basis="seollal" id="basis-seollal"></button>
+          <p class="dim basis-why" id="basis-why"></p>
+        </div>
+        <p class="dim hint" id="setup-hint" hidden></p>
+        <!-- 허브 프로필과 띠가 다를 때 안내 한 줄 -->
+        <p class="hub-mismatch" id="hub-mismatch" hidden>
+          <span id="hub-mismatch-text"></span>
+          <button type="button" class="link-btn" id="btn-hub-profile"></button>
+        </p>
+        <button type="button" class="btn" id="btn-setup-done">이 띠로 시작하기</button>
+      </section>
+
+      <!-- ===== result: 오늘의 운세(DESIGN 8.3 — 한 화면, 상단 ← 없음) ===== -->
+      <section class="screen" data-screen="result" id="fortune">
+        <div class="reaction" id="reaction">
+          <div class="mini-pet" id="reaction-pet"></div>
+          <p class="reaction-text" id="reaction-text"></p>
+        </div>
+
+        <div class="fc" id="fortune-card">
+          <div class="fc-inner" id="fc-inner">
+            <div class="fc-front" id="fc-front">
+              <p class="fc-head" id="fc-head"></p>
+              <div class="fc-gz-row">
+                <span class="fc-gz" id="fc-gz"></span>
+                <div class="fc-day-pet" id="fc-day-pet"></div>
+              </div>
+              <p class="fc-day" id="fc-day"></p>
+              <span class="rel-badge" id="fc-badge"></span>
+              <div class="fc-body" id="fc-body"></div>
+              <p class="fc-also" id="fc-also" hidden></p>
+              <div class="chips2" id="fc-chips"></div>
+              <p class="fc-disc" id="fc-disc"></p>
+            </div>
+            <div class="fc-back" id="fc-back" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- 부스트 칸: 버튼+예고 ↔ 열린 2장이 같은 높이(레이아웃 이동 0) -->
+        <div class="boost-slot" id="boost-slot">
+          <button type="button" class="btn" id="btn-boost">📺 행운 카드 2장 열기</button>
+          <p class="ad-note" id="boost-note">카드를 열기 전에 광고가 한 번 재생돼요</p>
+          <div class="chips2 boost-cards" id="boost-cards" hidden></div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button type="button" class="btn secondary" id="btn-result-dex">📖 도감</button>
+          <button type="button" class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+
+      <!-- ===== dex: 도감 12행 × 4단계 ===== -->
+      <section class="screen" data-screen="dex" id="dex">
+        <header class="sub-head">
+          <button type="button" class="back-btn" id="btn-dex-back">← 돌아가기</button>
+          <h2 class="sub-title" id="dex-title">도감</h2>
+        </header>
+        <p class="dim dex-progress" id="dex-progress"></p>
+        <p class="dim dex-wish" id="dex-wish" hidden></p>
+        <div class="dex-grid" id="dex-grid"></div>
+      </section>
+
+      <!-- ===== records: 달력 + 3칸 통계 + 30일 리스트 ===== -->
+      <section class="screen" data-screen="records" id="records">
+        <header class="sub-head">
+          <button type="button" class="back-btn" id="btn-records-back">← 돌아가기</button>
+          <h2 class="sub-title" id="records-title">기록</h2>
+        </header>
+        <div class="cal-head" id="cal-head"></div>
+        <div class="records-cal" id="records-cal"></div>
+        <div class="stats3" id="stats3">
+          <div class="stat"><span class="stat-v" id="stat-streak">0</span><span class="stat-k" id="stat-streak-k">현재 연속</span></div>
+          <div class="stat"><span class="stat-v" id="stat-best">0</span><span class="stat-k" id="stat-best-k">최장 연속</span></div>
+          <div class="stat"><span class="stat-v" id="stat-month">0</span><span class="stat-k" id="stat-month-k">이번 달 출석</span></div>
+        </div>
+        <h3 class="list-title" id="recent-title">최근 30일</h3>
+        <ol class="recent-list" id="recent-list"></ol>
+        <p class="dim" id="records-empty" hidden></p>
+        <button type="button" class="link-btn" id="btn-change-birth">생년 바꾸기</button>
+      </section>
+
+      <!-- ===== guide: 설명 6항목 ===== -->
+      <section class="screen" data-screen="guide" id="guide">
+        <header class="sub-head">
+          <button type="button" class="back-btn" id="btn-guide-back">← 돌아가기</button>
+          <h2 class="sub-title" id="guide-title">설명</h2>
+        </header>
+        <div class="guide-list" id="guide-list"></div>
+        <p class="dim fine" id="guide-disc"></p>
+      </section>
+
+      <!-- 도감 상세(오버레이, registerOverlay 로 등록·해제) -->
+      <div class="dex-detail" id="dex-detail" hidden>
+        <div class="dex-detail-body">
+          <div class="dex-detail-pet" id="dex-detail-pet"></div>
+          <h3 id="dex-detail-name"></h3>
+          <p class="dim" id="dex-detail-cond"></p>
+          <button type="button" class="btn" id="btn-dex-wish"></button>
+          <button type="button" class="btn secondary" id="btn-dex-close">닫기</button>
+        </div>
+      </div>
+
+      <!-- 토스트는 위쪽(DESIGN 2.3-6) — 바닥 고정이 아니라 배너와 무관 -->
+      <div class="toast" id="toast" role="status" hidden></div>
+    </div>
+  </body>
+</html>

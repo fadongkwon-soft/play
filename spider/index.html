@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"spider","name":"스파이더","nameEn":"Spider Solitaire","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.spider","tossUrl":"","playQrUrl":"/assets/img/play-qr/spider.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/spider/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>스파이더</title>
+    <script type="module" crossorigin src="./assets/index-DwvcuB6d.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DzAo9xxo.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="title">🕷️ 스파이더</h1>
+        <p class="dim" id="tagline">K부터 A까지 같은 무늬로 한 줄씩 완성</p>
+        <button class="btn daily-btn" id="btn-daily">
+          <span id="daily-label">📅 오늘의 스파이더</span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <div class="opt-grid" id="opt-grid"></div>
+        <button class="btn" id="btn-continue" hidden>▶ 이어하기</button>
+        <div class="start-row">
+          <button class="btn" id="btn-start">새 게임</button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-records">🏅 기록</button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" aria-label="나가기">←</button>
+          <span class="hud-mode dim" id="hud-mode"></span>
+          <span id="hud-time">0:00</span>
+          <span class="hud-moves"><span class="dim" id="hud-moves-label">이동 수</span> <b id="hud-moves">0</b></span>
+        </div>
+        <div class="board" id="board"></div>
+        <div class="toolbar">
+          <button class="tool" id="btn-undo"><span class="tool-ico">↶</span><span id="label-undo">되돌리기</span></button>
+          <!-- 가로/세로 전환(공용 @mini/platform orient) — 전환 불가 환경이면 모듈이 숨긴다 -->
+          <button class="tool" id="btn-rotate" type="button" title="가로 모드" hidden><span class="tool-ico">⟳</span><span id="label-rotate">가로</span></button>
+          <button class="tool accent" id="btn-deal"><span class="tool-ico">🃏</span><span id="label-deal">딜 5</span></button>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+        <div class="stuck-overlay" id="stuck" hidden>
+          <div class="stuck-card">
+            <div class="stuck-title" id="stuck-title">막혔어요</div>
+            <p class="stuck-desc" id="stuck-desc">더미도 다 썼고 옮길 수 있는 카드가 없어요.</p>
+            <button class="btn" id="btn-stuck-undo">↶ 되돌리기</button>
+            <button class="btn secondary" id="btn-stuck-restart">이 판 다시</button>
+            <button class="btn secondary" id="btn-stuck-new">새 판</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="records">
+        <h2 id="records-title">🏅 기록 TOP 10</h2>
+        <div class="modes" id="records-tabs"></div>
+        <div id="records-periods"></div>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim" id="records-empty" hidden>아직 기록이 없어요.</p>
+        <div class="card stats" id="stats">
+          <div class="row"><span class="dim" id="label-wins">클리어</span><span id="stat-wins">0</span></div>
+          <div class="row"><span class="dim" id="label-cur-streak">연속 데일리</span><span id="stat-cur-streak">0</span></div>
+          <div class="row"><span class="dim" id="label-best-streak">최고 연속</span><span id="stat-best-streak">0</span></div>
+          <div class="row"><span class="dim" id="label-daily-count">데일리 완료</span><span id="stat-daily-count">0</span></div>
+        </div>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden>🏆 토스 전체 랭킹</button>
+        <button class="btn secondary" id="btn-records-back">돌아가기</button>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title">🎉 클리어!</h2>
+        <div class="dim" id="result-mode"></div>
+        <div class="card">
+          <div class="row"><span class="dim" id="label-time">걸린 시간</span><span class="big" id="clear-time"></span></div>
+          <div class="row"><span class="dim" id="label-moves">이동 수</span><span id="clear-moves"></span></div>
+          <div class="row"><span class="dim" id="label-score">점수</span><span id="clear-score"></span></div>
+          <div class="row" id="rank-row" hidden><span class="record" id="rank-text"></span></div>
+        </div>
+        <button class="btn" id="btn-retry">다시하기</button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share">📤 자랑하기</button>
+          <button class="btn secondary" id="btn-result-records">🏅 기록</button>
+          <button class="btn secondary" id="btn-home">처음으로</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
