@@ -1,7 +1,7 @@
 {
   "hub": "quiz",
-  "builtAt": "2026-12-09T10:45:41.227Z",
-  "bridge": false,
+  "builtAt": "2026-12-15T13:33:46.390Z",
+  "bridge": true,
   "pages": [
     {
       "page": "quiz-battle",

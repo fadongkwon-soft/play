@@ -1,7 +1,7 @@
 {
   "hub": "edu",
-  "builtAt": "2026-12-15T13:00:35.038Z",
-  "bridge": false,
+  "builtAt": "2026-12-15T13:32:50.188Z",
+  "bridge": true,
   "pages": [
     {
       "page": "daily-history",

@@ -1,7 +1,7 @@
 {
   "hub": "fortune",
-  "builtAt": "2026-12-15T13:11:14.968Z",
-  "bridge": false,
+  "builtAt": "2026-12-15T13:32:02.436Z",
+  "bridge": true,
   "pages": [
     {
       "page": "face-fortune",
@@ -36,11 +36,6 @@
     {
       "page": "name-lotto",
       "game": "name-lotto",
-      "mode": "production"
-    },
-    {
-      "page": "lotto-fishing",
-      "game": "lotto-fishing",
       "mode": "production"
     },
     {

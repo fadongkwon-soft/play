@@ -1,7 +1,7 @@
 {
   "hub": "arcade",
-  "builtAt": "2026-12-15T12:59:57.041Z",
-  "bridge": false,
+  "builtAt": "2026-12-15T13:29:26.606Z",
+  "bridge": true,
   "pages": [
     {
       "page": "tap-bird",
