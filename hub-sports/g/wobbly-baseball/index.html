@@ -10,8 +10,8 @@
     <meta name="theme-color" content="#0d1630" />
     <title>말랑 야구</title>
     <script src="../../hub-env.js" data-hub-game="wobbly-baseball" data-hub-page="wobbly-baseball" data-hub-home="../../index.html"></script>
-    <script type="module" crossorigin src="./assets/index-Dd9Tc8oD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cm0IpoCJ.css">
+    <script type="module" crossorigin src="./assets/index-BYLqil8z.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0jqQoml.css">
   <link rel="icon" href="data:,"></head>
   <body>
     <div id="app">
@@ -22,6 +22,7 @@
 
       <!-- 홈 -->
       <section class="screen active" data-screen="home">
+        <canvas class="home-bg" id="home-bg" aria-hidden="true"></canvas>
         <div class="logo" aria-hidden="true">
           <svg viewBox="0 0 120 120" width="92" height="92">
             <circle cx="60" cy="68" r="44" fill="#f7f6f0" stroke="#c9c6ba" stroke-width="2" />
@@ -79,19 +80,21 @@
           <div class="hint" id="hint" hidden></div>
           <div class="banner" id="banner" hidden></div>
         </div>
-        <div class="bars" id="bars">
-          <div class="bar-row" id="hp-row">
-            <span class="bar-label" id="label-hp">체력</span>
-            <span class="bar hp"><i id="hp-fill"></i></span>
-            <span class="bar-num" id="hp-num">100</span>
+        <div class="game-footer">
+          <div class="bars" id="bars">
+            <div class="bar-row" id="hp-row">
+              <span class="bar-label" id="label-hp">체력</span>
+              <span class="bar hp"><i id="hp-fill"></i></span>
+              <span class="bar-num" id="hp-num">100</span>
+            </div>
+            <div class="bar-row" id="st-row">
+              <span class="bar-label" id="label-st">어깨</span>
+              <span class="bar st"><i id="st-fill"></i></span>
+              <span class="bar-num" id="st-num">100</span>
+            </div>
           </div>
-          <div class="bar-row" id="st-row">
-            <span class="bar-label" id="label-st">어깨</span>
-            <span class="bar st"><i id="st-fill"></i></span>
-            <span class="bar-num" id="st-num">100</span>
-          </div>
+          <div class="ballbar" id="ballbar"></div>
         </div>
-        <div class="ballbar" id="ballbar"></div>
       </section>
 
       <!-- 결과 -->
