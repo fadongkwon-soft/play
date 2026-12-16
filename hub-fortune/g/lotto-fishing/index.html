@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-fortune","name":"파동권 행운연구소","nameEn":"FDK Lucky Lab","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_fortune","tossUrl":"https://fadongkwon.com/toss/hub-fortune/","playQrUrl":"/assets/img/play-qr/hub-fortune.png","tossQrUrl":"/assets/img/toss-qr/hub-fortune.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-fortune/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>번호 낚시</title>
+    <script src="../../hub-env.js" data-hub-game="lotto-fishing" data-hub-page="lotto-fishing" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-Dw4f7gbn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-1lDbkGyn.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" data-i18n-aria="sound">🔊</button>
+
+      <section class="screen active" data-screen="home">
+        <h1 class="title" data-i18n="title"></h1>
+        <p class="dim tagline" data-i18n="tagline"></p>
+        <button class="btn daily-btn" id="btn-daily">
+          <span data-i18n="daily"></span>
+          <span class="daily-sub" id="daily-sub"></span>
+        </button>
+        <div class="start-row">
+          <button class="btn" id="btn-start" data-i18n="start"></button>
+          <button class="hearts-badge" id="hearts" type="button" hidden></button>
+        </div>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-dex" data-i18n="dex"></button>
+          <button class="btn secondary" id="btn-mine" data-i18n="mine"></button>
+          <button class="btn secondary" id="btn-rules" data-i18n="rules"></button>
+        </div>
+        <p class="dim fine" data-i18n="disclaimer"></p>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game">
+        <div class="hud">
+          <button class="hud-quit" id="btn-quit" data-i18n-aria="quit">←</button>
+          <span class="hud-casts" id="hud-casts"></span>
+          <span class="hud-score" id="hud-score"></span>
+        </div>
+        <div class="slots" id="slots"></div>
+        <div class="pond-wrap">
+          <canvas id="pond" width="360" height="470"></canvas>
+          <div class="toast" id="toast" hidden></div>
+        </div>
+        <button class="hold-btn" id="btn-hold" data-i18n="hold"></button>
+        <div class="extra-overlay" id="extra" hidden>
+          <div class="extra-card">
+            <div class="extra-title" data-i18n="extraTitle"></div>
+            <button class="btn" id="btn-extra-ad"></button>
+            <p class="ad-notice dim" id="extra-ad-notice"></p>
+            <button class="btn secondary" id="btn-extra-stop" data-i18n="extraStop"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <h2 id="result-title"></h2>
+        <div class="slots big" id="result-balls"></div>
+        <div class="card">
+          <div class="row"><span class="dim" data-i18n="labelScore"></span><span class="big" id="res-score">0</span></div>
+          <div class="row"><span class="dim" data-i18n="labelCasts"></span><span id="res-casts">0</span></div>
+          <div class="row" id="res-best-row" hidden><span class="record" id="res-best"></span></div>
+        </div>
+        <p class="dim fine" id="res-note"></p>
+        <button class="btn" id="btn-retry"></button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-share" data-i18n="share"></button>
+          <button class="btn secondary" id="btn-result-mine" data-i18n="resMine"></button>
+          <button class="btn secondary" id="btn-result-home" data-i18n="home"></button>
+        </div>
+        <p class="dim fine" data-i18n="disclaimer"></p>
+      </section>
+
+      <section class="screen" data-screen="dex">
+        <h2 data-i18n="dexTitle"></h2>
+        <p class="dim" id="dex-summary"></p>
+        <div class="dex-grid" id="dex-grid"></div>
+        <p class="dim fine" data-i18n="dexNote"></p>
+        <button class="btn secondary" id="btn-dex-back" data-i18n="back"></button>
+      </section>
+
+      <section class="screen" data-screen="mine">
+        <h2 data-i18n="mineTitle"></h2>
+        <ol id="mine-list" class="records"></ol>
+        <p class="dim center" id="mine-empty" data-i18n="mineEmpty" hidden></p>
+        <h3 class="sub-title" data-i18n="recordsTitle"></h3>
+        <ol id="records-list" class="records"></ol>
+        <p class="dim center" id="records-empty" data-i18n="recordsEmpty" hidden></p>
+        <button class="btn secondary rec-toss" id="btn-records-toss" hidden></button>
+        <div class="card">
+          <div class="row"><span class="dim" data-i18n="labelRuns"></span><span id="st-runs">0</span></div>
+          <div class="row"><span class="dim" data-i18n="labelDone"></span><span id="st-done">0</span></div>
+          <div class="row"><span class="dim" data-i18n="labelBest"></span><span id="st-best">0</span></div>
+          <div class="row"><span class="dim" data-i18n="labelFast"></span><span id="st-fast">-</span></div>
+        </div>
+        <p class="dim fine" id="mine-note"></p>
+        <button class="btn secondary" id="btn-mine-back" data-i18n="back"></button>
+      </section>
+
+      <section class="screen" data-screen="rules">
+        <h2 data-i18n="rulesTitle"></h2>
+        <ol class="card rules-list" id="rules-list"></ol>
+        <p class="dim fine" data-i18n="disclaimer"></p>
+        <button class="btn secondary" id="btn-rules-back" data-i18n="back"></button>
+      </section>
+    </div>
+  </body>
+</html>
