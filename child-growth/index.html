@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"child-growth","name":"우리 애 커서 몇 cm?","nameEn":"Future Height","playUrl":"","tossUrl":"","playQrUrl":"","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/child-growth/">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>우리 애 커서 몇 cm?</title>
+    <script type="module" crossorigin src="./assets/index-Dbe_L_1I.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B3c9r3Vj.css">
+  </head>
+  <body>
+    <main id="app">
+      <!-- HOME -->
+      <section class="screen active" data-screen="home">
+        <h1 class="title" id="home-title">우리 애 커서 몇 cm?</h1>
+        <p class="subtitle" id="tagline"></p>
+
+        <div id="child-bar" class="child-bar"></div>
+        <div id="home-content" class="home-content"></div>
+
+        <div class="opts" id="home-opts"></div>
+
+        <div class="actions home-actions" id="home-actions">
+          <button id="btn-start" class="btn primary" type="button"></button>
+          <button id="btn-coach" class="btn secondary" type="button"></button>
+        </div>
+
+        <div class="home-links" id="home-links">
+          <button id="link-chart" class="link-btn" type="button"></button>
+          <button id="link-records" class="link-btn" type="button"></button>
+          <button id="link-about" class="link-btn" type="button"></button>
+        </div>
+
+        <div id="share-slot"></div>
+        <div id="promo"></div>
+      </section>
+
+      <!-- PROFILE (Add / Edit Child) -->
+      <section class="screen" data-screen="profile">
+        <header class="sub-head">
+          <button class="hud-quit" id="back-profile" type="button" aria-label="back">←</button>
+          <h2 id="profile-title"></h2>
+        </header>
+        <form id="profile-form" class="card form-card" novalidate>
+          <label class="field">
+            <span id="lbl-name"></span>
+            <input id="inp-name" type="text" maxlength="24" required />
+          </label>
+          <div class="field">
+            <span id="lbl-sex"></span>
+            <div class="seg-row" id="sex-seg">
+              <button type="button" class="seg-btn active" data-sex="male" id="seg-male"></button>
+              <button type="button" class="seg-btn" data-sex="female" id="seg-female"></button>
+            </div>
+          </div>
+          <label class="field">
+            <span id="lbl-birth"></span>
+            <input id="inp-birth" type="date" required />
+          </label>
+          <div class="two-col">
+            <label class="field">
+              <span id="lbl-father"></span>
+              <input id="inp-father" type="number" step="0.1" min="120" max="230" inputmode="decimal" placeholder="175" />
+            </label>
+            <label class="field">
+              <span id="lbl-mother"></span>
+              <input id="inp-mother" type="number" step="0.1" min="120" max="230" inputmode="decimal" placeholder="162" />
+            </label>
+          </div>
+          <button id="btn-save-profile" class="btn primary" type="submit"></button>
+          <button id="btn-delete-profile" class="btn danger-outline" type="button" hidden></button>
+        </form>
+      </section>
+
+      <!-- ADD RECORD (Manual + AI Photo Estimate) -->
+      <section class="screen" data-screen="add">
+        <header class="sub-head">
+          <button class="hud-quit" id="back-add" type="button" aria-label="back">←</button>
+          <h2 id="add-title"></h2>
+        </header>
+
+        <div class="seg-row" id="add-tabs">
+          <button type="button" class="seg-btn active" data-tab="manual" id="tab-manual"></button>
+          <button type="button" class="seg-btn" data-tab="photo" id="tab-photo"></button>
+        </div>
+
+        <!-- Manual Pane -->
+        <form id="manual-form" class="card form-card" novalidate>
+          <label class="field">
+            <span id="lbl-date"></span>
+            <input id="inp-date" type="date" required />
+          </label>
+          <div class="two-col">
+            <label class="field">
+              <span id="lbl-height"></span>
+              <input id="inp-height" type="number" step="0.1" min="30" max="220" inputmode="decimal" placeholder="105.0" />
+            </label>
+            <label class="field">
+              <span id="lbl-weight"></span>
+              <input id="inp-weight" type="number" step="0.1" min="1" max="180" inputmode="decimal" placeholder="17.2" />
+            </label>
+          </div>
+          <label class="field" id="head-field">
+            <span id="lbl-head"></span>
+            <input id="inp-head" type="number" step="0.1" min="20" max="70" inputmode="decimal" placeholder="48.5" />
+          </label>
+          <label class="field">
+            <span id="lbl-note"></span>
+            <input id="inp-note" type="text" maxlength="100" />
+          </label>
+          <div id="live-preview" class="preview-box" hidden></div>
+          <button id="btn-save-record" class="btn primary" type="submit"></button>
+        </form>
+
+        <!-- On-Device Photo Ruler Pane -->
+        <div id="photo-pane" class="card form-card" hidden>
+          <p class="privacy-pill" id="photo-privacy"></p>
+          <input id="photo-input" type="file" accept="image/*" hidden />
+          <div id="photo-canvas-wrap" class="photo-canvas-wrap" hidden>
+            <canvas id="photo-canvas"></canvas>
+            <p class="dim-note" id="photo-guide"></p>
+          </div>
+          <button id="btn-pick-photo" class="btn secondary" type="button"></button>
+
+          <div class="two-col">
+            <label class="field">
+              <span id="lbl-ref"></span>
+              <select id="sel-ref">
+                <option value="door" id="opt-ref-door"></option>
+                <option value="a4" id="opt-ref-a4"></option>
+                <option value="parent" id="opt-ref-parent"></option>
+                <option value="custom" id="opt-ref-custom"></option>
+              </select>
+            </label>
+            <label class="field">
+              <span id="lbl-ref-cm"></span>
+              <input id="inp-ref-cm" type="number" step="0.1" min="10" max="300" inputmode="decimal" value="210" />
+            </label>
+          </div>
+
+          <div class="field">
+            <span id="lbl-build"></span>
+            <div class="seg-row seg-3" id="build-seg">
+              <button type="button" class="seg-btn" data-build="slim" id="seg-slim"></button>
+              <button type="button" class="seg-btn active" data-build="average" id="seg-avg"></button>
+              <button type="button" class="seg-btn" data-build="chubby" id="seg-chubby"></button>
+            </div>
+          </div>
+
+          <div id="estimate-result" class="estimate-card" hidden></div>
+        </div>
+      </section>
+
+      <!-- CHART -->
+      <section class="screen" data-screen="chart">
+        <header class="sub-head">
+          <button class="hud-quit" id="back-chart" type="button" aria-label="back">←</button>
+          <h2 id="chart-title"></h2>
+        </header>
+
+        <div class="chip-row" id="chart-metric-chips"></div>
+        <div class="chip-row" id="chart-range-chips"></div>
+
+        <div class="card chart-card">
+          <div id="chart-svg-wrap"></div>
+          <div id="chart-tooltip" class="chart-tooltip"></div>
+        </div>
+
+        <div id="chart-adult-card" class="card"></div>
+      </section>
+
+      <!-- COACH / OUTLIERS & ACTION GUIDE -->
+      <section class="screen" data-screen="coach">
+        <header class="sub-head">
+          <button class="hud-quit" id="back-coach" type="button" aria-label="back">←</button>
+          <h2 id="coach-title"></h2>
+        </header>
+
+        <div id="outlier-card" class="card"></div>
+        <div id="guide-card" class="card"></div>
+        <div id="checkup-card" class="card"></div>
+        <div id="consult-card" class="card"></div>
+
+        <div class="card form-card" id="smart-report-card">
+          <h3 id="smart-report-title"></h3>
+          <button id="btn-run-coach" class="btn primary" type="button"></button>
+          <p id="coach-ad-note" class="ad-note" hidden></p>
+          <div id="coach-result" class="coach-result" hidden></div>
+        </div>
+
+        <p class="disclaimer-inline" id="coach-disclaimer"></p>
+      </section>
+
+      <!-- RECORDS -->
+      <section class="screen" data-screen="records">
+        <header class="sub-head">
+          <button class="hud-quit" id="back-records" type="button" aria-label="back">←</button>
+          <h2 id="records-title"></h2>
+        </header>
+        <div id="records-list" class="records-list"></div>
+      </section>
+
+      <!-- ABOUT / BACKUP / DISCLAIMER -->
+      <section class="screen" data-screen="about">
+        <header class="sub-head">
+          <button class="hud-quit" id="back-about" type="button" aria-label="back">←</button>
+          <h2 id="about-title"></h2>
+        </header>
+
+        <div class="card info-card">
+          <h3 id="backup-title"></h3>
+          <p id="backup-desc" class="dim-text"></p>
+          <div class="two-col">
+            <button id="btn-export" class="btn secondary" type="button"></button>
+            <button id="btn-import" class="btn secondary" type="button"></button>
+          </div>
+          <input id="import-input" type="file" accept="application/json,.json" hidden />
+        </div>
+
+        <div class="card info-card">
+          <h3 id="source-title"></h3>
+          <p id="source-desc" class="dim-text"></p>
+          <p id="source-meta" class="meta-small"></p>
+        </div>
+
+        <div class="card info-card">
+          <h3 id="disclaimer-title"></h3>
+          <p id="disclaimer-text" class="dim-text"></p>
+        </div>
+      </section>
+
+      <div id="toast" class="mini-toast" hidden></div>
+    </main>
+  </body>
+</html>
