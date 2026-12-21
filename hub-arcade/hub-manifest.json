@@ -1,7 +1,7 @@
 {
   "hub": "arcade",
-  "builtAt": "2026-12-15T13:29:26.606Z",
-  "bridge": true,
+  "builtAt": "2026-12-21T17:21:00.479Z",
+  "bridge": false,
   "pages": [
     {
       "page": "tap-bird",
@@ -61,6 +61,11 @@
     {
       "page": "fortune-tycoon",
       "game": "fortune-tycoon",
+      "mode": "production"
+    },
+    {
+      "page": "pocket-synth",
+      "game": "pocket-synth",
       "mode": "production"
     }
   ]

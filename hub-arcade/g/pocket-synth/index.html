@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-arcade","name":"파동권 오락실","nameEn":"FDK Arcade","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_arcade","tossUrl":"https://fadongkwon.com/toss/hub-arcade/","playQrUrl":"/assets/img/play-qr/hub-arcade.png","tossQrUrl":"/assets/img/toss-qr/hub-arcade.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-arcade/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0e1018" />
+    <title>포켓 신스</title>
+    <script src="../../hub-env.js" data-hub-game="pocket-synth" data-hub-page="pocket-synth" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-BLbDDO1F.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DdNhAXE4.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <section class="screen active synth-screen" data-screen="home">
+        <!-- 상단 바: 무드 · BPM · 설정 -->
+        <header class="top-bar">
+          <button class="pill-btn mood-pill" id="btn-mood" type="button">
+            <span class="mood-emoji" id="mood-emoji">🌙</span>
+            <span class="mood-name" id="mood-name">새벽 감성</span>
+            <span class="chevron">▾</span>
+          </button>
+          <div class="top-right">
+            <button class="pill-btn bpm-pill" id="btn-bpm" type="button">
+              <b id="bpm-val">82</b>
+              <span class="bpm-unit">BPM</span>
+            </button>
+            <button class="circle-btn" id="btn-settings" type="button" aria-label="설정">⚙️</button>
+          </div>
+        </header>
+
+        <!-- 악기 프리셋 5종 가로 칩 -->
+        <nav class="inst-strip" id="inst-strip" aria-label="악기 선택"></nav>
+
+        <!-- 4마디 루프 진행 인디케이터 -->
+        <div class="loop-bar" id="loop-bar">
+          <div class="loop-progress" id="loop-progress"></div>
+          <div class="bar-ticks">
+            <span class="bar-dot" data-bar="0"></span>
+            <span class="bar-dot" data-bar="1"></span>
+            <span class="bar-dot" data-bar="2"></span>
+            <span class="bar-dot" data-bar="3"></span>
+          </div>
+          <span class="layer-badge" id="layer-badge" hidden></span>
+        </div>
+
+        <!-- 메인 3×4 터치 패드 캔버스 -->
+        <div class="pad-stage">
+          <canvas id="pad-canvas"></canvas>
+          <div class="tap-hint" id="tap-hint">
+            <div class="tap-hint-title" id="tap-hint-title">아무 데나 톡톡 눌러보세요</div>
+            <div class="tap-hint-sub" id="tap-hint-sub">드래그하면 음이 부드럽게 이어져요</div>
+          </div>
+        </div>
+
+        <!-- 하단 트랜스포트 바: 자동 반주 · 루프 녹음 · Undo/Clear -->
+        <footer class="transport-bar">
+          <button class="tr-btn backing-btn" id="btn-backing" type="button">
+            <span class="tr-icon" id="backing-icon">▶</span>
+            <span id="backing-label">반주</span>
+          </button>
+          <button class="tr-btn rec-btn" id="btn-rec" type="button">
+            <span class="rec-dot"></span>
+            <span id="rec-label">루프 녹음</span>
+          </button>
+          <button class="tr-icon-btn" id="btn-undo" type="button" aria-label="되돌리기" disabled>↩</button>
+          <button class="tr-icon-btn" id="btn-clear" type="button" aria-label="지우기" disabled>🗑</button>
+        </footer>
+      </section>
+
+      <!-- 바텀시트: 무드 & BPM -->
+      <div class="sheet-backdrop" id="sheet-mood" hidden>
+        <div class="sheet" role="dialog" aria-modal="true">
+          <div class="sheet-handle"></div>
+          <div class="sheet-head">
+            <h2 id="sheet-mood-title">무드 & 템포</h2>
+            <button class="sheet-close" id="btn-mood-close" type="button">✕</button>
+          </div>
+          <div class="bpm-control">
+            <div class="bpm-row">
+              <span class="dim" id="bpm-slider-label">BPM</span>
+              <b id="bpm-slider-val">82</b>
+            </div>
+            <input type="range" id="bpm-slider" min="65" max="165" value="82" />
+          </div>
+          <div class="mood-list" id="mood-list"></div>
+        </div>
+      </div>
+
+      <!-- 바텀시트: 설정 -->
+      <div class="sheet-backdrop" id="sheet-settings" hidden>
+        <div class="sheet" role="dialog" aria-modal="true">
+          <div class="sheet-handle"></div>
+          <div class="sheet-head">
+            <h2 id="sheet-settings-title">설정</h2>
+            <button class="sheet-close" id="btn-settings-close" type="button">✕</button>
+          </div>
+          <div class="settings-list">
+            <label class="setting-row">
+              <span id="lbl-sound">소리</span>
+              <input type="checkbox" id="opt-sound" checked />
+            </label>
+            <label class="setting-row">
+              <span id="lbl-haptic">터치 진동</span>
+              <input type="checkbox" id="opt-haptic" checked />
+            </label>
+            <label class="setting-row">
+              <span id="lbl-notes">패드 음이름 표시</span>
+              <input type="checkbox" id="opt-notes" checked />
+            </label>
+            <div class="setting-row">
+              <span id="lbl-theme">화면 테마</span>
+              <div class="seg-group" id="theme-seg">
+                <button type="button" class="seg-btn" data-theme="auto">무드 맞춤</button>
+                <button type="button" class="seg-btn" data-theme="dark">다크</button>
+                <button type="button" class="seg-btn" data-theme="light">라이트</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn secondary full-btn" id="btn-share" type="button">친구에게 공유하기</button>
+          <div class="promo-wrap" id="promo"></div>
+        </div>
+      </div>
+
+      <!-- 바텀시트: 보상형 광고 프리셋 영구 개방 -->
+      <div class="sheet-backdrop" id="sheet-unlock" hidden>
+        <div class="sheet" role="dialog" aria-modal="true">
+          <div class="sheet-handle"></div>
+          <div class="unlock-hero">
+            <div class="unlock-emoji" id="unlock-emoji">🌌</div>
+            <h2 id="unlock-title">프리셋 영구 개방</h2>
+            <p class="dim" id="unlock-target-name"></p>
+            <p class="dim small" id="unlock-desc"></p>
+          </div>
+          <div class="unlock-actions">
+            <button class="btn full-btn" id="btn-unlock-watch" type="button">📺 광고 보고 영구 개방</button>
+            <button class="btn secondary full-btn" id="btn-unlock-cancel" type="button">닫기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>
