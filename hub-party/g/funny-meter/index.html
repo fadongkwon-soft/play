@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-party","name":"파동권 복불복","nameEn":"FDK Lucky Pick","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_party","tossUrl":"https://fadongkwon.com/toss/hub-party/","playQrUrl":"/assets/img/play-qr/hub-party.png","tossQrUrl":"/assets/img/toss-qr/hub-party.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-party/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d0f14" />
+    <title>킹받는 미터기</title>
+    <script src="../../hub-env.js" data-hub-game="funny-meter" data-hub-page="funny-meter" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-B4j1Vsyq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CA_68il3.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home">
+        <div class="top-row">
+          <div class="brand">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <h1 class="title" id="title">킹받는 미터기</h1>
+          </div>
+          <div class="top-actions">
+            <button class="hearts-badge" id="hearts" type="button" hidden></button>
+            <button class="icon-btn" id="btn-sound" type="button" aria-label="소리">&#9835;</button>
+          </div>
+        </div>
+
+        <!-- 모드 전환 물리 스위치 -->
+        <div class="mode-bar" role="tablist" aria-label="미터기 모드">
+          <button class="mode-btn on" id="mode-taxi" type="button" data-mode="taxi" role="tab" aria-selected="true">
+            <span class="mode-ico">🚕</span><span class="mode-txt" id="mode-taxi-txt">친구 차</span>
+          </button>
+          <button class="mode-btn" id="mode-meeting" type="button" data-mode="meeting" role="tab" aria-selected="false">
+            <span class="mode-ico">🔥</span><span class="mode-txt" id="mode-meeting-txt">회의비</span>
+          </button>
+          <button class="mode-btn" id="mode-party" type="button" data-mode="party" role="tab" aria-selected="false">
+            <span class="mode-ico">🍻</span><span class="mode-txt" id="mode-party-txt">모임 1/N</span>
+          </button>
+        </div>
+
+        <!-- 레트로 택시 미터기 하드웨어 본체 -->
+        <div class="meter-chassis" id="meter-chassis">
+          <div class="chassis-head">
+            <span class="chassis-model" id="chassis-model">FDK-360 RETRO METER</span>
+            <div class="horse-track" id="horse-track" aria-hidden="true">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+          </div>
+
+          <div class="led-bezel">
+            <div class="lamp-row">
+              <span class="lamp green on" id="lamp-idle">빈차</span>
+              <span class="lamp red" id="lamp-running">주행</span>
+              <span class="lamp amber" id="lamp-surcharge">할증</span>
+              <span class="lamp blue" id="lamp-stopped">지불</span>
+            </div>
+
+            <div class="main-led-wrap" id="main-led-wrap">
+              <div class="led-ghost" aria-hidden="true">8,888,888</div>
+              <div class="led-value" id="led-total">0</div>
+              <span class="led-unit" id="led-unit">원</span>
+            </div>
+
+            <div class="meeting-burn" id="meeting-burn" hidden>
+              <div class="burn-line" id="burn-line"></div>
+              <div class="burn-eq" id="burn-eq"></div>
+            </div>
+
+            <div class="sub-led-grid">
+              <div class="sub-led-box">
+                <span class="sub-label" id="lbl-elapsed">경과 시간</span>
+                <span class="sub-val green" id="led-elapsed">00:00:00</span>
+              </div>
+              <div class="sub-led-box">
+                <span class="sub-label" id="lbl-right">배율</span>
+                <span class="sub-val amber" id="led-right">×1.0</span>
+              </div>
+            </div>
+
+            <div class="ticker" id="ticker">주행 시작을 누르고 친구 운전 실력을 채점해보세요</div>
+          </div>
+
+          <!-- 물리 제어 버튼 덱 -->
+          <div class="deck-controls">
+            <button class="hw-btn primary" id="btn-start" type="button">
+              <span class="hw-led"></span>
+              <span id="btn-start-txt">주행 시작</span>
+            </button>
+            <button class="hw-btn pay" id="btn-pay" type="button">
+              <span class="hw-led"></span>
+              <span id="btn-pay-txt">지불 · 영수증</span>
+            </button>
+            <button class="hw-btn reset" id="btn-reset" type="button" aria-label="초기화">↺</button>
+          </div>
+        </div>
+
+        <!-- 장난/할증/메뉴 추가 버튼 패드 -->
+        <div class="prank-section">
+          <div class="section-head">
+            <span class="section-title" id="prank-title">장난 할증 버튼</span>
+            <span class="section-hint" id="prank-hint">누를 때마다 띠링!</span>
+          </div>
+          <div class="prank-grid" id="prank-grid"></div>
+        </div>
+
+        <!-- 모드별 컴팩트 설정 패널 -->
+        <div class="settings-card" id="settings-card"></div>
+
+        <div class="promo" id="promo"></div>
+      </section>
+    </div>
+
+    <!-- 감열지 영수증 모달 -->
+    <div class="receipt-modal" id="receipt-modal" hidden>
+      <div class="receipt-sheet" id="receipt-sheet">
+        <div class="receipt-head">
+          <h2 id="receipt-modal-title">영수증 출력 완료</h2>
+          <button class="icon-btn small" id="btn-receipt-close" type="button" aria-label="닫기">✕</button>
+        </div>
+
+        <div class="receipt-slot">
+          <div class="receipt-paper-wrap" id="receipt-paper-wrap">
+            <img id="receipt-img" alt="영수증 카드" />
+          </div>
+        </div>
+        <p class="receipt-hint" id="receipt-hint"></p>
+
+        <div class="receipt-actions" id="receipt-actions">
+          <button class="btn primary wide" id="btn-save-img" type="button">📸 영수증 이미지 저장/공유</button>
+          <div class="receipt-sub-actions">
+            <button class="btn secondary" id="btn-share-text" type="button">💬 텍스트 공유</button>
+            <button class="btn secondary" id="btn-new-ride" type="button">🔄 새로 시작</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
