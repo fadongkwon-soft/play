@@ -10,8 +10,8 @@
     <meta name="theme-color" content="#0d0f18" />
     <title>AI 얼굴 챌린지</title>
     <script src="../../hub-env.js" data-hub-game="face-challenge" data-hub-page="face-challenge" data-hub-home="../../index.html"></script>
-    <script type="module" crossorigin src="./assets/index-CEJEt-Ns.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C3xunTCk.css">
+    <script type="module" crossorigin src="./assets/index-ClZArw7q.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DHob5JVz.css">
   <link rel="icon" href="data:,"></head>
   <body>
     <div id="app">
@@ -30,13 +30,10 @@
           <button type="button" class="mode-tab" data-mode="laugh" role="tab" aria-selected="false" id="tab-laugh">
             웃음 참기
           </button>
-          <button type="button" class="mode-tab" data-mode="turtle" role="tab" aria-selected="false" id="tab-turtle">
-            거북목 잔소리
-          </button>
         </div>
 
         <div class="mode-card" id="mode-card">
-          <div class="mode-icon" id="mode-icon" aria-hidden="true">👉</div>
+          <div class="mode-icon" id="mode-icon" aria-hidden="true">👉😎</div>
           <p class="mode-desc" id="mode-desc"></p>
           <div class="best-pill" id="best-pill"></div>
         </div>
@@ -75,22 +72,31 @@
             <p class="overlay-msg" id="overlay-msg"></p>
           </div>
 
-          <!-- 거북목 블러 & 잔소리 오버레이 -->
-          <div class="turtle-blur-overlay" id="turtle-blur-overlay" hidden>
-            <div class="turtle-emoji">🐢</div>
-            <p class="turtle-nag-text" id="turtle-nag-text"></p>
-          </div>
-
           <!-- AI 참참참 HUD -->
           <div class="cham-hud" id="cham-hud" hidden>
-            <div class="ai-finger" id="ai-finger">✋</div>
-            <div class="cham-banner" id="cham-banner"></div>
-            <div class="dir-chip" id="user-dir-chip"></div>
+            <div class="cham-top">
+              <div class="beat-dots" id="beat-dots">
+                <span class="beat-dot" id="dot-1"></span>
+                <span class="beat-dot" id="dot-2"></span>
+                <span class="beat-dot" id="dot-3"></span>
+              </div>
+              <div class="cham-timer-track" id="cham-timer-track">
+                <div class="cham-timer-fill" id="cham-timer-fill"></div>
+              </div>
+            </div>
+            <div class="ai-finger" id="ai-finger">✊</div>
+            <div class="cham-bottom">
+              <div class="cham-banner" id="cham-banner"></div>
+              <div class="dir-chip" id="user-dir-chip"></div>
+            </div>
           </div>
 
           <!-- 웃음 참기 HUD -->
           <div class="laugh-hud" id="laugh-hud" hidden>
-            <div class="laugh-taunt" id="laugh-taunt"></div>
+            <div class="laugh-voice-box">
+              <span class="dsp-badge" id="dsp-badge">🎙️</span>
+              <div class="laugh-taunt" id="laugh-taunt"></div>
+            </div>
             <div class="gauge-wrap">
               <div class="gauge-label-row">
                 <span id="laugh-status"></span>
@@ -101,34 +107,10 @@
               </div>
             </div>
           </div>
-
-          <!-- 거북목 감시 HUD -->
-          <div class="turtle-hud" id="turtle-hud" hidden>
-            <div class="turtle-stats-row">
-              <div class="mini-stat">
-                <span id="turtle-good-label"></span>
-                <strong id="turtle-good-val">00:00</strong>
-              </div>
-              <div class="mini-stat">
-                <span id="turtle-warn-label"></span>
-                <strong id="turtle-warn-val">0</strong>
-              </div>
-            </div>
-            <div class="gauge-wrap">
-              <div class="gauge-label-row">
-                <span id="turtle-status"></span>
-                <strong id="turtle-pct">0%</strong>
-              </div>
-              <div class="gauge-track">
-                <div class="gauge-fill turtle-fill" id="turtle-fill"></div>
-              </div>
-            </div>
-          </div>
         </div>
 
-        <!-- 하단 컨트롤 영역 -->
+        <!-- 하단 컨트롤 영역 (터치 폴백 패드) -->
         <div class="play-controls" id="play-controls">
-          <!-- 터치 폴백 패드 (참참참 전용) -->
           <div class="touch-pad" id="touch-pad" hidden>
             <button type="button" class="dir-btn" data-dir="up">⬆️</button>
             <div class="touch-pad-mid">
@@ -136,18 +118,6 @@
               <button type="button" class="dir-btn" data-dir="down">⬇️</button>
               <button type="button" class="dir-btn" data-dir="right">➡️</button>
             </div>
-          </div>
-
-          <!-- 거북목 전용 컨트롤 -->
-          <div class="turtle-controls" id="turtle-controls" hidden>
-            <div class="sens-row">
-              <span id="sens-label"></span>
-              <div class="sens-pills">
-                <button type="button" class="sens-btn active" data-sens="normal" id="sens-normal"></button>
-                <button type="button" class="sens-btn" data-sens="strict" id="sens-strict"></button>
-              </div>
-            </div>
-            <button type="button" class="btn danger" id="btn-turtle-stop"></button>
           </div>
         </div>
       </section>

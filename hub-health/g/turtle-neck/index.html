@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-health","name":"파동권 건강생활","nameEn":"Health Life","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_health","tossUrl":"https://fadongkwon.com/toss/hub-health/","playQrUrl":"/assets/img/play-qr/hub-health.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-health/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1512" />
+    <title>거북목 잔소리 알리미</title>
+    <script src="../../hub-env.js" data-hub-game="turtle-neck" data-hub-page="turtle-neck" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-JjkIgBNx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-6Z_wffSd.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <!-- ===== 홈 화면 ===== -->
+      <section class="screen active" data-screen="home" id="home">
+        <header class="hero">
+          <div class="hero-emblem" aria-hidden="true">🐢</div>
+          <h1 class="title" id="title">거북목 잔소리 알리미</h1>
+          <p class="dim" id="tagline"></p>
+        </header>
+
+        <div class="info-card">
+          <p class="info-desc" id="home-desc"></p>
+          <div class="best-pill" id="best-pill"></div>
+        </div>
+
+        <p class="privacy-badge" id="privacy-badge"></p>
+        <p class="error-banner" id="error-banner" hidden role="alert"></p>
+
+        <button type="button" class="btn primary" id="btn-start"></button>
+
+        <p class="disclaimer" id="home-disclaimer"></p>
+        <div class="home-links" id="home-links"></div>
+        <div id="promo"></div>
+      </section>
+
+      <!-- ===== 감시 화면 ===== -->
+      <section class="screen" data-screen="game" id="game">
+        <div class="top-bar">
+          <button type="button" class="chip-btn" id="btn-back-home"></button>
+          <button type="button" class="chip-btn" id="btn-voice-toggle"></button>
+          <button type="button" class="chip-btn" id="btn-recal"></button>
+        </div>
+
+        <div class="stage" id="stage">
+          <video id="cam-video" playsinline webkit-playsinline muted autoplay></video>
+
+          <div class="stage-overlay" id="stage-overlay" hidden>
+            <div class="spinner" id="stage-spinner"></div>
+            <p class="overlay-msg" id="overlay-msg"></p>
+          </div>
+
+          <div class="turtle-blur-overlay" id="turtle-blur-overlay" hidden>
+            <div class="turtle-emoji">🐢</div>
+            <p class="turtle-nag-text" id="turtle-nag-text"></p>
+          </div>
+
+          <div class="turtle-hud">
+            <div class="turtle-stats-row">
+              <div class="mini-stat">
+                <span id="good-label"></span>
+                <strong id="good-val">00:00</strong>
+              </div>
+              <div class="mini-stat">
+                <span id="warn-label"></span>
+                <strong id="warn-val">0</strong>
+              </div>
+            </div>
+            <div class="gauge-wrap">
+              <div class="gauge-label-row">
+                <span id="status-text"></span>
+                <strong id="pct-val">0%</strong>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill" id="gauge-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="sens-row">
+            <span id="sens-label"></span>
+            <div class="sens-pills">
+              <button type="button" class="sens-btn active" data-sens="normal" id="sens-normal"></button>
+              <button type="button" class="sens-btn" data-sens="strict" id="sens-strict"></button>
+            </div>
+          </div>
+          <button type="button" class="btn danger" id="btn-stop"></button>
+        </div>
+      </section>
+
+      <!-- ===== 결과 화면 ===== -->
+      <section class="screen" data-screen="result" id="result">
+        <div class="result-card">
+          <div class="result-emoji" id="res-emoji">🐢</div>
+          <h2 class="result-title" id="res-title"></h2>
+          <p class="result-sub" id="res-sub"></p>
+          <div class="result-grid">
+            <div class="mini-stat">
+              <span id="res-good-label"></span>
+              <strong id="res-good-val">00:00</strong>
+            </div>
+            <div class="mini-stat">
+              <span id="res-warn-label"></span>
+              <strong id="res-warn-val">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn primary" id="btn-retry"></button>
+          <button type="button" class="btn secondary" id="btn-share"></button>
+          <button type="button" class="btn ghost" id="btn-result-home"></button>
+        </div>
+
+        <p class="disclaimer" id="result-disclaimer"></p>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  </body>
+</html>
