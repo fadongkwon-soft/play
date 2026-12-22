@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"no-laugh","name":"웃음 참기 챌린지","nameEn":"Try Not to Laugh","playUrl":"","tossUrl":"","playQrUrl":"","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/no-laugh/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#140b1a" />
+    <title>웃음 참기 챌린지</title>
+    <script type="module" crossorigin src="./assets/index-CKyrL0gY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DHob5JVz.css">
+  </head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home" id="home">
+        <header class="hero">
+          <div class="hero-emblem" aria-hidden="true">😐😂</div>
+          <h1 class="title" id="title">웃음 참기 챌린지</h1>
+          <p class="dim" id="tagline"></p>
+        </header>
+
+        <div class="mode-card">
+          <p class="mode-desc" id="mode-desc"></p>
+          <div class="best-pill" id="best-pill"></div>
+        </div>
+
+        <p class="privacy-badge" id="privacy-badge"></p>
+        <p class="error-banner" id="error-banner" hidden role="alert"></p>
+
+        <div class="action-box">
+          <button type="button" class="btn primary" id="btn-start-cam"></button>
+        </div>
+
+        <p class="disclaimer" id="home-disclaimer"></p>
+        <div class="home-links" id="home-links"></div>
+        <div id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game" id="game">
+        <div class="top-bar">
+          <button type="button" class="chip-btn" id="btn-back-home"></button>
+          <span class="top-stat" id="top-stat">0.0s</span>
+          <span class="chip-btn" aria-hidden="true">🔊 ON</span>
+        </div>
+
+        <div class="stage" id="stage">
+          <video id="cam-video" playsinline webkit-playsinline muted autoplay></video>
+
+          <div class="stage-overlay" id="stage-overlay" hidden>
+            <div class="spinner" id="stage-spinner"></div>
+            <p class="overlay-msg" id="overlay-msg"></p>
+          </div>
+
+          <div class="laugh-hud" id="laugh-hud">
+            <div class="laugh-voice-box">
+              <span class="dsp-badge" id="dsp-badge">🎙️</span>
+              <div class="laugh-taunt" id="laugh-taunt"></div>
+            </div>
+            <div class="gauge-wrap">
+              <div class="gauge-label-row">
+                <span id="laugh-status"></span>
+                <strong id="laugh-pct">0%</strong>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill laugh-fill" id="laugh-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="result" id="result">
+        <div class="card-preview-wrap">
+          <canvas id="result-canvas"></canvas>
+        </div>
+
+        <div class="result-actions">
+          <div class="result-row">
+            <button type="button" class="btn secondary" id="btn-save-card"></button>
+            <button type="button" class="btn secondary" id="btn-share"></button>
+          </div>
+          <button type="button" class="btn primary" id="btn-retry"></button>
+          <button type="button" class="btn ghost" id="btn-result-home"></button>
+        </div>
+
+        <p class="disclaimer" id="result-disclaimer"></p>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  </body>
+</html>

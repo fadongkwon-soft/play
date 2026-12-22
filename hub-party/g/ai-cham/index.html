@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-party","name":"파동권 복불복","nameEn":"FDK Lucky Pick","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_party","tossUrl":"https://fadongkwon.com/toss/hub-party/","playQrUrl":"/assets/img/play-qr/hub-party.png","tossQrUrl":"/assets/img/toss-qr/hub-party.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-party/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d0f18" />
+    <title>AI 참참참</title>
+    <script src="../../hub-env.js" data-hub-game="ai-cham" data-hub-page="ai-cham" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-lJw6fF56.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DHob5JVz.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <section class="screen active" data-screen="home" id="home">
+        <header class="hero">
+          <div class="hero-emblem" aria-hidden="true">👉😎</div>
+          <h1 class="title" id="title">AI 참참참</h1>
+          <p class="dim" id="tagline"></p>
+        </header>
+
+        <div class="mode-card">
+          <p class="mode-desc" id="mode-desc"></p>
+          <div class="best-pill" id="best-pill"></div>
+        </div>
+
+        <p class="privacy-badge" id="privacy-badge"></p>
+        <p class="error-banner" id="error-banner" hidden role="alert"></p>
+
+        <div class="action-box">
+          <button type="button" class="btn primary" id="btn-start-cam"></button>
+          <button type="button" class="btn secondary" id="btn-start-touch"></button>
+        </div>
+
+        <p class="disclaimer" id="home-disclaimer"></p>
+        <div class="home-links" id="home-links"></div>
+        <div id="promo"></div>
+      </section>
+
+      <section class="screen" data-screen="game" id="game">
+        <div class="top-bar">
+          <button type="button" class="chip-btn" id="btn-back-home"></button>
+          <span class="top-stat" id="top-stat"></span>
+          <button type="button" class="chip-btn" id="btn-recal"></button>
+        </div>
+
+        <div class="stage" id="stage">
+          <video id="cam-video" playsinline webkit-playsinline muted autoplay></video>
+          <div class="stage-touch-bg" id="stage-touch-bg" hidden>
+            <p class="touch-hint" id="touch-hint"></p>
+          </div>
+
+          <div class="stage-overlay" id="stage-overlay" hidden>
+            <div class="spinner" id="stage-spinner"></div>
+            <p class="overlay-msg" id="overlay-msg"></p>
+          </div>
+
+          <div class="cham-hud" id="cham-hud">
+            <div class="cham-top">
+              <div class="beat-dots">
+                <span class="beat-dot" id="dot-1"></span>
+                <span class="beat-dot" id="dot-2"></span>
+                <span class="beat-dot" id="dot-3"></span>
+              </div>
+              <div class="cham-timer-track" id="cham-timer-track">
+                <div class="cham-timer-fill" id="cham-timer-fill"></div>
+              </div>
+            </div>
+            <div class="ai-finger" id="ai-finger">✊</div>
+            <div class="cham-bottom">
+              <div class="cham-banner" id="cham-banner"></div>
+              <div class="dir-chip" id="user-dir-chip"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="play-controls">
+          <div class="touch-pad" id="touch-pad" hidden>
+            <button type="button" class="dir-btn" data-dir="up">⬆️</button>
+            <div class="touch-pad-mid">
+              <button type="button" class="dir-btn" data-dir="left">⬅️</button>
+              <button type="button" class="dir-btn" data-dir="down">⬇️</button>
+              <button type="button" class="dir-btn" data-dir="right">➡️</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="result" id="result">
+        <div class="card-preview-wrap">
+          <canvas id="result-canvas"></canvas>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn gold" id="btn-revive" hidden></button>
+          <div class="result-row">
+            <button type="button" class="btn secondary" id="btn-save-card"></button>
+            <button type="button" class="btn secondary" id="btn-share"></button>
+          </div>
+          <button type="button" class="btn primary" id="btn-retry"></button>
+          <button type="button" class="btn ghost" id="btn-result-home"></button>
+        </div>
+
+        <p class="disclaimer" id="result-disclaimer"></p>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  </body>
+</html>
