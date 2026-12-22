@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-party","name":"파동권 복불복","nameEn":"FDK Lucky Pick","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_party","tossUrl":"https://fadongkwon.com/toss/hub-party/","playQrUrl":"/assets/img/play-qr/hub-party.png","tossQrUrl":"/assets/img/toss-qr/hub-party.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-party/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d0f18" />
+    <title>AI 얼굴 챌린지</title>
+    <script src="../../hub-env.js" data-hub-game="face-challenge" data-hub-page="face-challenge" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-BO1ACQdM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BX31diPS.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <!-- ===== 홈 화면 ===== -->
+      <section class="screen active" data-screen="home" id="home">
+        <header class="hero">
+          <div class="hero-emblem" aria-hidden="true">🎭</div>
+          <h1 class="title" id="title">AI 얼굴 챌린지</h1>
+          <p class="dim" id="tagline"></p>
+        </header>
+
+        <div class="mode-tabs" role="tablist" aria-label="챌린지 모드">
+          <button type="button" class="mode-tab active" data-mode="cham" role="tab" aria-selected="true" id="tab-cham">
+            AI 참참참
+          </button>
+          <button type="button" class="mode-tab" data-mode="laugh" role="tab" aria-selected="false" id="tab-laugh">
+            웃음 참기
+          </button>
+          <button type="button" class="mode-tab" data-mode="turtle" role="tab" aria-selected="false" id="tab-turtle">
+            거북목 잔소리
+          </button>
+        </div>
+
+        <div class="mode-card" id="mode-card">
+          <div class="mode-icon" id="mode-icon" aria-hidden="true">👉</div>
+          <p class="mode-desc" id="mode-desc"></p>
+          <div class="best-pill" id="best-pill"></div>
+        </div>
+
+        <p class="privacy-badge" id="privacy-badge"></p>
+        <p class="error-banner" id="error-banner" hidden role="alert"></p>
+
+        <div class="action-box">
+          <button type="button" class="btn primary" id="btn-start-cam"></button>
+          <button type="button" class="btn secondary" id="btn-start-touch"></button>
+        </div>
+
+        <p class="disclaimer" id="home-disclaimer"></p>
+        <div class="home-links" id="home-links"></div>
+        <div id="promo"></div>
+      </section>
+
+      <!-- ===== 플레이 화면 ===== -->
+      <section class="screen" data-screen="game" id="game">
+        <div class="top-bar">
+          <button type="button" class="chip-btn" id="btn-back-home"></button>
+          <span class="top-stat" id="top-stat"></span>
+          <button type="button" class="chip-btn" id="btn-recal"></button>
+        </div>
+
+        <div class="stage" id="stage">
+          <video id="cam-video" playsinline webkit-playsinline muted autoplay></video>
+          <div class="stage-touch-bg" id="stage-touch-bg" hidden>
+            <span class="touch-emoji" id="touch-emoji">🤖</span>
+            <p class="touch-hint" id="touch-hint"></p>
+          </div>
+
+          <!-- 로딩/영점 오버레이 -->
+          <div class="stage-overlay" id="stage-overlay" hidden>
+            <div class="spinner" id="stage-spinner"></div>
+            <p class="overlay-msg" id="overlay-msg"></p>
+          </div>
+
+          <!-- 거북목 블러 & 잔소리 오버레이 -->
+          <div class="turtle-blur-overlay" id="turtle-blur-overlay" hidden>
+            <div class="turtle-emoji">🐢</div>
+            <p class="turtle-nag-text" id="turtle-nag-text"></p>
+          </div>
+
+          <!-- AI 참참참 HUD -->
+          <div class="cham-hud" id="cham-hud" hidden>
+            <div class="ai-finger" id="ai-finger">✋</div>
+            <div class="cham-banner" id="cham-banner"></div>
+            <div class="dir-chip" id="user-dir-chip"></div>
+          </div>
+
+          <!-- 웃음 참기 HUD -->
+          <div class="laugh-hud" id="laugh-hud" hidden>
+            <div class="laugh-taunt" id="laugh-taunt"></div>
+            <div class="gauge-wrap">
+              <div class="gauge-label-row">
+                <span id="laugh-status"></span>
+                <strong id="laugh-pct">0%</strong>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill laugh-fill" id="laugh-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 거북목 감시 HUD -->
+          <div class="turtle-hud" id="turtle-hud" hidden>
+            <div class="turtle-stats-row">
+              <div class="mini-stat">
+                <span id="turtle-good-label"></span>
+                <strong id="turtle-good-val">00:00</strong>
+              </div>
+              <div class="mini-stat">
+                <span id="turtle-warn-label"></span>
+                <strong id="turtle-warn-val">0</strong>
+              </div>
+            </div>
+            <div class="gauge-wrap">
+              <div class="gauge-label-row">
+                <span id="turtle-status"></span>
+                <strong id="turtle-pct">0%</strong>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill turtle-fill" id="turtle-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 하단 컨트롤 영역 -->
+        <div class="play-controls" id="play-controls">
+          <!-- 터치 폴백 패드 (참참참 전용) -->
+          <div class="touch-pad" id="touch-pad" hidden>
+            <button type="button" class="dir-btn" data-dir="up">⬆️</button>
+            <div class="touch-pad-mid">
+              <button type="button" class="dir-btn" data-dir="left">⬅️</button>
+              <button type="button" class="dir-btn" data-dir="down">⬇️</button>
+              <button type="button" class="dir-btn" data-dir="right">➡️</button>
+            </div>
+          </div>
+
+          <!-- 거북목 전용 컨트롤 -->
+          <div class="turtle-controls" id="turtle-controls" hidden>
+            <div class="sens-row">
+              <span id="sens-label"></span>
+              <div class="sens-pills">
+                <button type="button" class="sens-btn active" data-sens="normal" id="sens-normal"></button>
+                <button type="button" class="sens-btn" data-sens="strict" id="sens-strict"></button>
+              </div>
+            </div>
+            <button type="button" class="btn danger" id="btn-turtle-stop"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 결과 화면 ===== -->
+      <section class="screen" data-screen="result" id="result">
+        <div class="card-preview-wrap">
+          <canvas id="result-canvas"></canvas>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn gold" id="btn-revive" hidden></button>
+          <div class="result-row">
+            <button type="button" class="btn secondary" id="btn-save-card"></button>
+            <button type="button" class="btn secondary" id="btn-share"></button>
+          </div>
+          <button type="button" class="btn primary" id="btn-retry"></button>
+          <button type="button" class="btn ghost" id="btn-result-home"></button>
+        </div>
+
+        <p class="disclaimer" id="result-disclaimer"></p>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  </body>
+</html>
