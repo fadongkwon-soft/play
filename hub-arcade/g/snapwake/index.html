@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-arcade","name":"파동권 오락실","nameEn":"FDK Arcade","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_arcade","tossUrl":"https://fadongkwon.com/toss/hub-arcade/","playQrUrl":"/assets/img/play-qr/hub-arcade.png","tossQrUrl":"/assets/img/toss-qr/hub-arcade.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-arcade/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0e0c18" />
+    <title>정신차려 알람 — 기상 콤보 챌린지</title>
+    <script src="../../hub-env.js" data-hub-game="snapwake" data-hub-page="snapwake" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-CqZVPisB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cj4Vt8AM.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <!-- 홈 화면 -->
+      <section class="screen active" data-screen="home" id="screen-home">
+        <header class="top-bar">
+          <div class="brand-badge">⚡ <span id="brand-title">정신차려 알람</span></div>
+          <button class="icon-btn" id="btn-sound" type="button" aria-label="소리">🔊</button>
+        </header>
+
+        <div class="hero-card" id="hero-card">
+          <div class="hero-emoji" id="hero-emoji">⏰</div>
+          <h1 class="hero-title" id="hero-title">정신 차려! 3단계 기상 콤보</h1>
+          <p class="hero-sub" id="hero-sub">도망가는 버튼 → 문구 따라 치기 → 리듬 챌린지를 연속으로 깨야 알람이 꺼져요!</p>
+          <div class="best-row">
+            <span class="best-pill" id="best-score-pill">최고 0점</span>
+            <span class="best-pill mint" id="best-time-pill">최단 --초</span>
+          </div>
+        </div>
+
+        <button class="primary-cta" id="btn-start" type="button">🔥 3단계 기상 콤보 도전!</button>
+
+        <div class="nap-box">
+          <div class="nap-head">
+            <span id="nap-title">⏱️ 미니 타이머 (화면 켜둔 상태)</span>
+            <b id="nap-countdown" hidden>00:10</b>
+          </div>
+          <div class="nap-chips">
+            <button class="chip-btn" data-sec="10" type="button">10초 체험</button>
+            <button class="chip-btn" data-sec="60" type="button">1분</button>
+            <button class="chip-btn" data-sec="300" type="button">5분 낮잠</button>
+            <button class="chip-btn danger" id="btn-nap-cancel" type="button" hidden>취소</button>
+          </div>
+        </div>
+
+        <div class="promo-wrap" id="promo-home"></div>
+      </section>
+
+      <!-- 플레이 화면 -->
+      <section class="screen" data-screen="play" id="screen-play">
+        <header class="play-hud">
+          <div class="stage-badge" id="stage-badge">1 / 3 단계</div>
+          <div class="timer-pill" id="play-timer">0.0s</div>
+          <button class="icon-btn small" id="btn-quit" type="button" aria-label="종료">✕</button>
+        </header>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="meme-banner" id="meme-banner">
+          <span id="meme-emoji">⚡</span>
+          <span id="meme-text">정신 차려! 지금 안 일어나면 지각이야</span>
+        </div>
+
+        <!-- Stage 1: 도망가는 버튼 -->
+        <div class="mission-panel" id="panel-runaway" hidden>
+          <div class="mission-title" id="runaway-title">🏃 도망가는 '끄기' 버튼 잡기</div>
+          <div class="mission-count" id="runaway-count">0 / 8</div>
+          <div class="runaway-arena" id="runaway-arena">
+            <button class="runaway-btn decoy" id="btn-decoy" type="button" hidden>가짜 😜</button>
+            <button class="runaway-btn real" id="btn-real-stop" type="button">끄기! 😈</button>
+          </div>
+        </div>
+
+        <!-- Stage 2: 문구 따라 치기 -->
+        <div class="mission-panel" id="panel-typing" hidden>
+          <div class="mission-title" id="typing-title">⌨️ 복사 금지! 정확히 따라 치기</div>
+          <div class="typing-target" id="typing-target"></div>
+          <input
+            class="typing-input"
+            id="typing-input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="오타 없이 직접 입력..."
+          />
+          <div class="typing-warn" id="typing-warn"></div>
+        </div>
+
+        <!-- Stage 3: 리듬 맞춰 말하기 / 탭 -->
+        <div class="mission-panel" id="panel-rhythm" hidden>
+          <div class="mission-title" id="rhythm-title">🎤 박자에 맞춰 말하거나 탭하세요!</div>
+          <div class="rhythm-status" id="rhythm-status">준비...</div>
+          <div class="rhythm-grid" id="rhythm-grid"></div>
+          <div class="mic-bar-wrap">
+            <div class="mic-bar-fill" id="mic-bar-fill"></div>
+          </div>
+          <div class="rhythm-actions">
+            <button class="beat-tap-btn" id="btn-beat-tap" type="button">🥁 박자 맞추기 (탭 / 소리)</button>
+            <button class="chip-btn" id="btn-mic-toggle" type="button">🎤 마이크 켜기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과 화면 -->
+      <section class="screen" data-screen="result" id="screen-result">
+        <div class="result-card">
+          <div class="result-emoji">🏆</div>
+          <h2 class="result-title" id="result-title">완벽한 기상 콤보 성공!</h2>
+          <div class="result-score" id="result-score">1,450점</div>
+          <div class="result-meta" id="result-meta">소요 14.2초 · 리듬 8/8 HIT</div>
+          <div class="result-badge" id="result-new-best" hidden>🎉 NEW BEST!</div>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-cta" id="btn-retry" type="button">🔄 다시 도전하기</button>
+          <div class="row-2">
+            <button class="secondary-btn" id="btn-share" type="button">📤 기록 공유</button>
+            <button class="secondary-btn" id="btn-home" type="button">🏠 홈으로</button>
+          </div>
+        </div>
+
+        <a
+          class="native-promo"
+          id="native-promo"
+          href="https://play.google.com/store/apps/details?id=com.fadongkwon.snapwake"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>⏰</span>
+          <div>
+            <b id="native-promo-title">진짜 잠금화면 기상 알람이 필요하다면?</b>
+            <small id="native-promo-sub">Google Play에서 '정신차려 알람' 네이티브 앱 설치하기 →</small>
+          </div>
+        </a>
+      </section>
+    </div>
+  </body>
+</html>
