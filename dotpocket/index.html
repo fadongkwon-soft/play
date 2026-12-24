@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"dotpocket","name":"도트포켓","nameEn":"DotPocket","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.dotpocket","tossUrl":"","playQrUrl":"/assets/img/play-qr/dotpocket.png","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/dotpocket/">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#141418" />
+    <title>도트포켓 — DotPocket</title>
+    <script type="module" crossorigin src="./assets/index-B2gl_ReA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DqN2FvXL.css">
+  </head>
+  <body>
+    <div id="app" class="dp-shell">
+      <header class="dp-top">
+        <div class="dp-brand">
+          <span class="dp-led"></span>
+          <strong id="dp-title">DOTPOCKET</strong>
+        </div>
+        <div class="dp-top-actions">
+          <button id="btn-flip" class="dp-chip-btn" type="button" title="카메라 전환">🔄 전환</button>
+          <button id="btn-stamp" class="dp-chip-btn active" type="button" title="날짜 스탬프">📅 스탬프</button>
+          <label class="dp-chip-btn" for="photo-upload">📁 사진 변환</label>
+          <input id="photo-upload" type="file" accept="image/*" hidden />
+        </div>
+      </header>
+
+      <main class="dp-stage-wrap">
+        <div class="dp-bezel">
+          <video id="dp-video" autoplay playsinline muted hidden></video>
+          <canvas id="dp-canvas" class="dp-canvas"></canvas>
+          <div id="dp-flash" class="dp-flash"></div>
+
+          <div id="dp-empty" class="dp-empty">
+            <div class="dp-empty-icon">📷</div>
+            <h2 id="dp-empty-title">레트로 토이 카메라</h2>
+            <p id="dp-empty-desc">카메라를 켜거나 사진을 불러와 영수증·필름·4색 도트·2003 VGA 감성으로 변환해 보세요.</p>
+            <div class="dp-empty-btns">
+              <button id="btn-start-cam" class="dp-primary-btn" type="button">📷 카메라 켜기</button>
+              <label class="dp-secondary-btn" for="photo-upload">📁 사진 불러오기</label>
+            </div>
+            <p id="dp-err" class="dp-err hidden"></p>
+          </div>
+        </div>
+      </main>
+
+      <section class="dp-controls">
+        <!-- 4 Retro Skins -->
+        <div class="dp-skins" role="radiogroup" aria-label="필터 스킨 선택">
+          <button class="dp-skin active" data-mode="0" type="button">🧾 영수증</button>
+          <button class="dp-skin" data-mode="1" type="button">🎞️ 일회용 필름</button>
+          <button class="dp-skin" data-mode="2" type="button">👾 4색 도트</button>
+          <button class="dp-skin" data-mode="3" type="button">📱 2003 VGA</button>
+        </div>
+
+        <!-- Exposure Slider -->
+        <div class="dp-ev-row">
+          <span>EV</span>
+          <input id="dp-ev" type="range" min="-0.35" max="0.35" step="0.02" value="0" aria-label="노출 밝기" />
+          <strong id="dp-ev-val">0.0</strong>
+        </div>
+
+        <!-- Shutter & Recent Shot -->
+        <div class="dp-shutter-row">
+          <a id="dp-thumb-link" class="dp-thumb hidden" download="dotpocket.png" title="최근 사진 저장">
+            <img id="dp-thumb-img" alt="최근 촬영" />
+          </a>
+          <div id="dp-thumb-placeholder" class="dp-thumb-empty"></div>
+
+          <button id="btn-shutter" class="dp-shutter" type="button" aria-label="촬영 및 저장">
+            <span class="dp-shutter-inner"></span>
+          </button>
+
+          <button id="btn-back-cam" class="dp-chip-btn hidden" type="button">📷 라이브</button>
+          <div id="dp-right-spacer" class="dp-thumb-empty"></div>
+        </div>
+      </section>
+    </div>
+
+  </body>
+</html>
