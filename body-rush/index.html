@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"body-rush","name":"바디러시","nameEn":"BodyRush","playUrl":"","tossUrl":"","playQrUrl":"","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/body-rush/">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b14" />
+    <title>바디러시 — BodyRush</title>
+    <script type="module" crossorigin src="./assets/index-BjtcW6dl.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-G6l0bVQZ.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Home Screen -->
+      <section class="screen active" data-screen="home">
+        <div class="panel menu-panel">
+          <div class="top-bar">
+            <div class="badge-row">
+              <span class="chip">BODYRUSH</span>
+            </div>
+            <div class="badge-row">
+              <button id="btn-input-toggle" class="mini-pill-btn active-pill" type="button">📷 카메라</button>
+              <button id="btn-bgm-menu" class="mini-pill-btn" type="button">🎵 ON</button>
+              <button id="btn-sfx-menu" class="mini-pill-btn" type="button">🔊 ON</button>
+              <button id="btn-open-stats" class="mini-pill-btn" type="button">📊 기록</button>
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <h1 id="app-title">바디러시</h1>
+            <p id="app-subtitle" class="subtitle">
+              몸으로 부수고, 피하고, 춤춰라! 원하는 모드 옆 <strong>시작</strong>을 눌러 바로 플레이
+            </p>
+          </div>
+
+          <div class="opts" id="home-opts"></div>
+
+          <!-- Daily Goal Strip -->
+          <div class="daily-card">
+            <div class="daily-top">
+              <span id="daily-goal-text">오늘의 목표: 0.0 / 30 kcal</span>
+              <strong id="daily-streak" class="streak-badge">🔥 0일 연속</strong>
+            </div>
+            <div class="daily-bar-track">
+              <div id="daily-bar-fill" class="daily-bar-fill"></div>
+            </div>
+          </div>
+
+          <p id="menu-error" class="error-banner hidden" role="alert"></p>
+
+          <!-- 7 Modes List with Inline Start / Unlock Buttons -->
+          <div class="mode-list" aria-label="게임 모드 목록">
+            <div class="mode-row" data-mode="catch-dodge">
+              <div class="mode-icon">✋</div>
+              <div class="mode-info">
+                <div class="mode-title-row">
+                  <h2>캐치 &amp; 닷지</h2>
+                  <span class="free-pill">FREE</span>
+                  <span class="best-badge" data-best="catch-dodge">BEST 0</span>
+                </div>
+                <p>양손 코인·별 캐치, 폭탄·레이저 스쿼트 회피</p>
+              </div>
+              <button id="btn-start" class="mode-action-btn" data-action-mode="catch-dodge" type="button">▶ 시작</button>
+            </div>
+
+            <div class="mode-row" data-mode="motion-run">
+              <div class="mode-icon">🏃</div>
+              <div class="mode-info">
+                <div class="mode-title-row">
+                  <h2>모션 런</h2>
+                  <span class="best-badge" data-best="motion-run">BEST 0</span>
+                </div>
+                <p>제자리 뛰기 가속 + 스텝·스쿼트·점프 3레인</p>
+              </div>
+              <button class="mode-action-btn" data-action-mode="motion-run" type="button">🎬 열기</button>
+            </div>
+
+            <div class="mode-row" data-mode="punch-weave">
+              <div class="mode-icon">🥊</div>
+              <div class="mode-info">
+                <div class="mode-title-row">
+                  <h2>펀치 &amp; 위빙</h2>
+                  <span class="best-badge" data-best="punch-weave">BEST 0</span>
+                </div>
+                <p>복싱 패드 펀치 격파 + 훅 더킹·좌우 위빙</p>
+              </div>
+              <button class="mode-action-btn" data-action-mode="punch-weave" type="button">🎬 열기</button>
+            </div>
+
+            <div class="mode-row" data-mode="header-hero">
+              <div class="mode-icon">⚽</div>
+              <div class="mode-info">
+                <div class="mode-title-row">
+                  <h2>헤딩 챌린지</h2>
+                  <span class="best-badge" data-best="header-hero">BEST 0</span>
+                </div>
+                <p>이마 헤어라인으로 축구공 연속 헤딩 &amp; GOAL</p>
+              </div>
+              <button class="mode-action-btn" data-action-mode="header-hero" type="button">🎬 열기</button>
+            </div>
+
+            <div class="mode-row" data-mode="kpop-pose">
+              <div class="mode-icon">💃</div>
+              <div class="mode-info">
+                <div class="mode-title-row">
+                  <h2>K-POP 리듬 포즈</h2>
+                  <span class="best-badge" data-best="kpop-pose">BEST 0</span>
+                </div>
+                <p>124 BPM 비트 + 54종 상·하체 콤보 안무</p>
+              </div>
+              <button class="mode-action-btn" data-action-mode="kpop-pose" type="button">🎬 열기</button>
+            </div>
+
+            <div class="mode-row" data-mode="human-tetris">
+              <div class="mode-icon">🧱</div>
+              <div class="mode-info">
+                <div class="mode-title-row">
+                  <h2>인간 테트리스</h2>
+                  <span class="best-badge" data-best="human-tetris">BEST 0</span>
+                </div>
+                <p>구멍 뚫린 벽이 다가온다! 몸 모양 맞춰 통과</p>
+              </div>
+              <button class="mode-action-btn" data-action-mode="human-tetris" type="button">🎬 열기</button>
+            </div>
+
+            <div class="mode-row" data-mode="face-dodge">
+              <div class="mode-icon">🎯</div>
+              <div class="mode-info">
+                <div class="mode-title-row">
+                  <h2>페이스 닷지</h2>
+                  <span class="best-badge" data-best="face-dodge">BEST 0</span>
+                </div>
+                <p>책상 앞 50cm 근거리! 고개로 과일 먹고 회피</p>
+              </div>
+              <button class="mode-action-btn" data-action-mode="face-dodge" type="button">🎬 열기</button>
+            </div>
+          </div>
+
+          <div id="promo-slot"></div>
+        </div>
+      </section>
+
+      <!-- Game Screen (Camera + Canvas + HUD) -->
+      <section class="screen" data-screen="game">
+        <video id="camera-video" class="camera-video" autoplay playsinline muted></video>
+        <canvas id="game-canvas" class="game-canvas"></canvas>
+
+        <header id="hud" class="hud hidden" aria-label="게임 상태">
+          <div class="hud-left">
+            <div class="stat-pill">
+              <span class="stat-label">SCORE</span>
+              <strong id="hud-score">0</strong>
+            </div>
+            <div class="stat-pill accent">
+              <span class="stat-label">COMBO</span>
+              <strong id="hud-combo">0</strong>
+            </div>
+            <div class="stat-pill workout">
+              <span class="stat-label">KCAL</span>
+              <strong id="hud-kcal">0.0</strong>
+            </div>
+          </div>
+          <div class="hud-right">
+            <div id="hud-lives" class="lives-pill" aria-label="남은 라이프">❤️❤️❤️</div>
+            <button id="btn-bgm-hud" class="icon-btn" type="button" aria-label="배경음악 켜기/끄기">🎵</button>
+            <button id="btn-sfx-hud" class="icon-btn" type="button" aria-label="효과음 켜기/끄기">🔊</button>
+            <button id="btn-skeleton" class="icon-btn" type="button" aria-label="스켈레톤 표시 전환">🦴</button>
+            <button id="btn-pause" class="icon-btn hud-quit" type="button" aria-label="일시정지">⏸</button>
+          </div>
+        </header>
+
+        <div id="touch-controls" class="touch-controls hidden">
+          <button id="btn-touch-duck" class="touch-action-btn" type="button">⬇ 숙이기 (S / ↓)</button>
+          <button id="btn-touch-jump" class="touch-action-btn" type="button">⬆ 점프·만세 (Space / ↑)</button>
+        </div>
+
+        <!-- Loading Sub-overlay -->
+        <div id="screen-loading" class="overlay-screen hidden">
+          <div class="panel compact-panel">
+            <div class="spinner" aria-hidden="true"></div>
+            <h2 id="loading-title">준비 중...</h2>
+            <p id="loading-status" class="subtitle">카메라를 준비하고 있습니다.</p>
+          </div>
+        </div>
+
+        <!-- Calibration Sub-overlay -->
+        <div id="screen-calibrating" class="overlay-screen transparent hidden">
+          <div class="cal-guide">
+            <div class="cal-frame" id="cal-frame">
+              <span class="cal-silhouette" aria-hidden="true">🧍</span>
+            </div>
+            <div class="cal-card">
+              <h2 id="cal-title">카메라 앞에 서서 자세를 맞춰주세요</h2>
+              <p id="cal-hint">머리~어깨가 화면에 들어오게 1~1.5m 거리를 두면 자동 측정됩니다.</p>
+              <div class="cal-progress-track">
+                <div id="cal-progress-bar" class="cal-progress-bar"></div>
+              </div>
+              <button id="btn-skip-cal" class="ghost-btn" type="button">지금 바로 시작</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pause Sub-overlay -->
+        <div id="screen-paused" class="overlay-screen hidden">
+          <div class="panel compact-panel">
+            <span class="chip">PAUSED</span>
+            <h2>일시정지</h2>
+            <p class="subtitle">잠시 숨을 고르고 다시 이어서 운동해 보세요!</p>
+            <div class="cta-row" style="width: 100%">
+              <button id="btn-resume" class="primary-btn" type="button">▶ 계속하기</button>
+              <button id="btn-pause-menu" class="secondary-btn" type="button">🏠 모드 선택</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result Screen -->
+      <section class="screen" data-screen="result">
+        <div class="panel summary-panel">
+          <div class="rank-row">
+            <div id="sum-rank" class="rank-circle">A</div>
+            <div class="rank-meta">
+              <span id="sum-new-best" class="chip accent-chip hidden">🏆 NEW BEST!</span>
+              <span class="chip green">WORKOUT COMPLETE</span>
+              <h2>운동 &amp; 게임 리포트</h2>
+            </div>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-box">
+              <span>최종 점수</span>
+              <strong id="sum-score">0</strong>
+            </div>
+            <div class="summary-box">
+              <span>최고 콤보</span>
+              <strong id="sum-combo">0</strong>
+            </div>
+            <div class="summary-box">
+              <span>운동 시간</span>
+              <strong id="sum-time">0초</strong>
+            </div>
+            <div class="summary-box accent">
+              <span>추정 소모 칼로리</span>
+              <strong id="sum-kcal">0.0 kcal</strong>
+            </div>
+          </div>
+          <div id="sum-details" class="detail-line"></div>
+          <div class="result-actions cta-row" style="width: 100%">
+            <button id="btn-retry" class="primary-btn" type="button">🔄 다시 도전</button>
+            <button id="btn-share" class="secondary-btn" type="button">📤 공유</button>
+            <button id="btn-back-menu" class="secondary-btn" type="button">🏠 홈</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Dashboard Modal -->
+      <div id="screen-stats" class="overlay-screen hidden">
+        <div class="panel summary-panel">
+          <div class="top-bar" style="width: 100%">
+            <span class="chip green">MY WORKOUT LOG</span>
+            <button id="btn-close-stats" class="icon-btn" type="button" aria-label="닫기">✕</button>
+          </div>
+          <h2>누적 운동 &amp; 게임 기록</h2>
+          <div class="summary-grid">
+            <div class="summary-box accent">
+              <span>누적 소모 칼로리</span>
+              <strong id="st-total-kcal">0.0 kcal</strong>
+            </div>
+            <div class="summary-box">
+              <span>연속 운동 스트릭</span>
+              <strong id="st-streak">0일</strong>
+            </div>
+            <div class="summary-box">
+              <span>누적 스쿼트</span>
+              <strong id="st-squats">0회</strong>
+            </div>
+            <div class="summary-box">
+              <span>누적 펀치 / 포즈</span>
+              <strong id="st-punches">0 / 0</strong>
+            </div>
+            <div class="summary-box">
+              <span>누적 스텝 / 헤딩</span>
+              <strong id="st-steps">0 / 0</strong>
+            </div>
+            <div class="summary-box">
+              <span>누적 운동 시간</span>
+              <strong id="st-time">0분</strong>
+            </div>
+          </div>
+          <button id="btn-close-stats-bottom" class="primary-btn" style="width: 100%; flex: none" type="button">
+            확인
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

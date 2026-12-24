@@ -1,8 +1,13 @@
 {
   "hub": "health",
-  "builtAt": "2026-12-24T14:17:16.193Z",
+  "builtAt": "2026-12-24T14:28:16.532Z",
   "bridge": false,
   "pages": [
+    {
+      "page": "body-rush",
+      "game": "body-rush",
+      "mode": "production"
+    },
     {
       "page": "exercise-count",
       "game": "exercise-count",
