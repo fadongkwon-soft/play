@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-studio","name":"파동권 스튜디오","nameEn":"FDK Studio","playUrl":"","tossUrl":"","playQrUrl":"","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-studio/">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#141418" />
+    <title>도트포켓 — DotPocket</title>
+    <script src="../../hub-env.js" data-hub-game="dotpocket" data-hub-page="dotpocket" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-DC0ZzeaF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-suH-zzX4.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app" class="dp-shell">
+      <header class="dp-top">
+        <div class="dp-brand">
+          <span class="dp-led"></span>
+          <strong id="dp-title">DOTPOCKET</strong>
+        </div>
+        <div class="dp-top-actions">
+          <button id="btn-flip" class="dp-chip-btn" type="button" title="카메라 전환">🔄 전환</button>
+          <button id="btn-stamp" class="dp-chip-btn active" type="button" title="날짜 스탬프">📅 스탬프</button>
+          <label class="dp-chip-btn" for="photo-upload">📁 사진 변환</label>
+          <button id="btn-share" class="dp-chip-btn" type="button" title="공유">📤</button>
+          <input id="photo-upload" type="file" accept="image/*" hidden />
+        </div>
+      </header>
+
+      <main class="dp-stage-wrap">
+        <div id="dp-bezel" class="dp-bezel">
+          <video id="dp-video" autoplay playsinline muted hidden></video>
+          <canvas id="dp-canvas" class="dp-canvas"></canvas>
+          <div id="dp-pan-hint" class="dp-pan-hint hidden">✋ 드래그해 위치 이동</div>
+          <div id="dp-flash" class="dp-flash"></div>
+
+          <div id="dp-empty" class="dp-empty">
+            <div class="dp-empty-icon">📷</div>
+            <h2 id="dp-empty-title">레트로 토이 카메라</h2>
+            <p id="dp-empty-desc">카메라를 켜거나 사진을 불러와 영수증·필름·4색 도트·2003 VGA 감성으로 변환해 보세요.</p>
+            <div class="dp-empty-btns">
+              <button id="btn-start-cam" class="dp-primary-btn" type="button">📷 카메라 켜기</button>
+              <label class="dp-secondary-btn" for="photo-upload">📁 사진 불러오기</label>
+            </div>
+            <p id="dp-err" class="dp-err hidden"></p>
+            <button id="btn-open-settings" class="dp-secondary-btn hidden" type="button">⚙️ 앱 설정 열기</button>
+          </div>
+        </div>
+      </main>
+
+      <section class="dp-controls">
+        <!-- 4 Retro Skins -->
+        <div class="dp-skins" role="radiogroup" aria-label="필터 스킨 선택">
+          <button class="dp-skin active" data-mode="0" type="button">🧾 영수증</button>
+          <button class="dp-skin" data-mode="1" type="button">🎞️ 일회용 필름</button>
+          <button class="dp-skin" data-mode="2" type="button">👾 4색 도트</button>
+          <button class="dp-skin" data-mode="3" type="button">📱 2003 VGA</button>
+        </div>
+
+        <!-- Aspect Ratio & Zoom Controls -->
+        <div class="dp-aspect-row" role="radiogroup" aria-label="화면 비율 선택">
+          <button class="dp-ratio active" data-ratio="free" type="button">원본</button>
+          <button class="dp-ratio" data-ratio="1:1" type="button">1:1</button>
+          <button class="dp-ratio" data-ratio="3:4" type="button">3:4 세로</button>
+          <button class="dp-ratio" data-ratio="4:3" type="button">4:3 가로</button>
+          <button id="btn-reset-pan" class="dp-ratio-reset" type="button" title="위치 초기화">⌖</button>
+        </div>
+
+        <!-- Exposure & Zoom Sliders -->
+        <div class="dp-sliders-grid">
+          <div class="dp-ev-row">
+            <span>EV</span>
+            <input id="dp-ev" type="range" min="-0.35" max="0.35" step="0.02" value="0" aria-label="노출 밝기" />
+            <strong id="dp-ev-val">0.0</strong>
+          </div>
+          <div class="dp-ev-row">
+            <span>ZOOM</span>
+            <input id="dp-zoom" type="range" min="1" max="2.5" step="0.05" value="1" aria-label="확대" />
+            <strong id="dp-zoom-val">1.0x</strong>
+          </div>
+        </div>
+
+        <!-- Shutter & Recent Shot -->
+        <div class="dp-shutter-row">
+          <a id="dp-thumb-link" class="dp-thumb hidden" download="dotpocket.png" title="최근 사진 저장">
+            <img id="dp-thumb-img" alt="최근 촬영" />
+          </a>
+          <div id="dp-thumb-placeholder" class="dp-thumb-empty"></div>
+
+          <button id="btn-shutter" class="dp-shutter" type="button" aria-label="촬영 및 저장">
+            <span class="dp-shutter-inner"></span>
+          </button>
+
+          <button id="btn-back-cam" class="dp-chip-btn hidden" type="button">📷 라이브</button>
+          <div id="dp-right-spacer" class="dp-thumb-empty"></div>
+        </div>
+      </section>
+    </div>
+
+  </body>
+</html>

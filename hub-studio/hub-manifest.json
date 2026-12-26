@@ -1,0 +1,22 @@
+{
+  "hub": "studio",
+  "builtAt": "2026-12-26T12:16:29.772Z",
+  "bridge": false,
+  "pages": [
+    {
+      "page": "dotpocket",
+      "game": "dotpocket",
+      "mode": "production"
+    },
+    {
+      "page": "pocket-synth",
+      "game": "pocket-synth",
+      "mode": "production"
+    },
+    {
+      "page": "tukmemo",
+      "game": "tukmemo",
+      "mode": "production"
+    }
+  ]
+}
