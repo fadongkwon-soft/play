@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#14131a" />
     <title>레트로 네컷 — Retro 4-Cut</title>
-    <script type="module" crossorigin src="./assets/index-Dilbi0EZ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Duim3dil.css">
+    <script type="module" crossorigin src="./assets/index-WUyIILXZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D1muDFJC.css">
   </head>
   <body>
     <div id="app" class="pb-shell">
@@ -36,8 +36,8 @@
               <h2 id="pb-empty-title">레트로 네컷 포토부스</h2>
               <p id="pb-empty-desc">카메라로 3초마다 4컷 연속 촬영하거나, 사진 4장을 불러와 나만의 네컷 프레임을 만들어 보세요.</p>
               <div class="pb-empty-btns">
-                <button id="btn-start-cam" class="pb-primary" type="button">📷 카메라 켜기</button>
-                <label class="pb-secondary" for="pb-upload">📁 사진 불러오기</label>
+                <button id="btn-start-cam" class="pb-primary" type="button">📷 카메라</button>
+                <label class="pb-secondary" for="pb-upload">📁 사진 선택</label>
               </div>
               <p id="pb-err" class="pb-err hidden"></p>
               <button id="btn-settings" class="pb-secondary hidden" type="button">⚙️ 앱 설정 열기</button>
@@ -65,7 +65,7 @@
           <button type="button" class="pb-pill" data-filter="sepia">세피아</button>
         </div>
 
-        <div class="pb-row" id="pb-frames">
+        <div class="pb-row hidden" id="pb-frames">
           <button type="button" class="pb-swatch active" data-frame="black" style="--sw:#18181b">블랙</button>
           <button type="button" class="pb-swatch" data-frame="cream" style="--sw:#f5efe6;color:#1c1917">크림</button>
           <button type="button" class="pb-swatch" data-frame="pink" style="--sw:#fb7185">Y2K 핑크</button>
@@ -73,14 +73,14 @@
           <button type="button" class="pb-swatch" data-frame="mint" style="--sw:#2dd4bf;color:#0f172a">민트</button>
         </div>
 
-        <div class="pb-caption-row">
+        <div class="pb-caption-row hidden" id="pb-caption-row">
           <input id="pb-caption" type="text" maxlength="28" placeholder="하단 문구 (예: TODAY'S MEMORY)" />
           <button id="btn-stamp" type="button" class="pb-chip active">📅</button>
         </div>
 
         <div class="pb-bottom-bar" id="pb-cam-bar">
           <button id="btn-clear" type="button" class="pb-secondary">초기화</button>
-          <button id="btn-shoot-auto" type="button" class="pb-primary">⏱️ 4컷 자동 촬영</button>
+          <button id="btn-shoot-auto" type="button" class="pb-primary">⏱️ 4컷 자동</button>
           <button id="btn-shoot-one" type="button" class="pb-secondary">📸 1컷</button>
         </div>
 
