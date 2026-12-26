@@ -1,6 +1,6 @@
 {
   "hub": "studio",
-  "builtAt": "2026-12-26T12:16:29.772Z",
+  "builtAt": "2026-12-26T12:28:29.779Z",
   "bridge": false,
   "pages": [
     {
@@ -9,8 +9,28 @@
       "mode": "production"
     },
     {
+      "page": "retro-photobooth",
+      "game": "retro-photobooth",
+      "mode": "production"
+    },
+    {
+      "page": "pixel-paint",
+      "game": "pixel-paint",
+      "mode": "production"
+    },
+    {
       "page": "pocket-synth",
       "game": "pocket-synth",
+      "mode": "production"
+    },
+    {
+      "page": "lofi-mixer",
+      "game": "lofi-mixer",
+      "mode": "production"
+    },
+    {
+      "page": "vibe-pomodoro",
+      "game": "vibe-pomodoro",
       "mode": "production"
     },
     {

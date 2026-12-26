@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-studio","name":"파동권 스튜디오","nameEn":"FDK Studio","playUrl":"","tossUrl":"","playQrUrl":"","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-studio/">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1e1714" />
+    <title>감성 뽀모도로 — Vibe Pomodoro</title>
+    <script src="../../hub-env.js" data-hub-game="vibe-pomodoro" data-hub-page="vibe-pomodoro" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-EiTFSUnS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BNYWrsKE.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app" class="vp-shell" data-theme="sunset">
+      <header class="vp-top">
+        <div class="vp-brand">
+          <span>🍅</span>
+          <strong>VIBE POMODORO</strong>
+        </div>
+        <div class="vp-actions">
+          <button id="btn-theme" class="vp-chip" type="button">🌅 테마</button>
+          <button id="btn-rain" class="vp-chip" type="button">🌧️ OFF</button>
+          <button id="btn-share" class="vp-chip" type="button">📤</button>
+        </div>
+      </header>
+
+      <div class="vp-task-wrap">
+        <input id="vp-task" type="text" maxlength="40" placeholder="지금 집중할 한 가지를 적어보세요..." />
+      </div>
+
+      <main class="vp-center">
+        <div class="vp-phase-tabs">
+          <button type="button" class="vp-phase active" data-phase="focus" id="tab-focus">집중</button>
+          <button type="button" class="vp-phase" data-phase="break" id="tab-break">휴식</button>
+        </div>
+
+        <div class="vp-ring-wrap">
+          <svg class="vp-ring" viewBox="0 0 240 240">
+            <circle class="vp-ring-bg" cx="120" cy="120" r="102" />
+            <circle class="vp-ring-fg" id="vp-arc" cx="120" cy="120" r="102" />
+          </svg>
+          <div class="vp-time-overlay">
+            <div class="vp-time" id="vp-time">25:00</div>
+            <div class="vp-sub" id="vp-sub">FOCUS SESSION</div>
+          </div>
+        </div>
+
+        <div class="vp-presets" id="vp-presets">
+          <button type="button" class="vp-pre active" data-f="25" data-b="5">25 / 5</button>
+          <button type="button" class="vp-pre" data-f="50" data-b="10">50 / 10</button>
+          <button type="button" class="vp-pre" data-f="15" data-b="3">15 / 3</button>
+        </div>
+
+        <div class="vp-stats" id="vp-stats"></div>
+      </main>
+
+      <footer class="vp-footer">
+        <button id="btn-reset" class="vp-btn-sub" type="button">↺</button>
+        <button id="btn-start" class="vp-btn-main" type="button">▶ 집중 시작</button>
+        <button id="btn-skip" class="vp-btn-sub" type="button">⏭</button>
+      </footer>
+    </div>
+  </body>
+</html>

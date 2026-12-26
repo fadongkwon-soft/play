@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"pixel-paint","name":"픽셀 그림판","nameEn":"Pixel Paint","playUrl":"","tossUrl":"","playQrUrl":"","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/pixel-paint/">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#141522" />
+    <title>픽셀 그림판 — Pixel Paint</title>
+    <script type="module" crossorigin src="./assets/index-CYaZyWr2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ChRla2S1.css">
+  </head>
+  <body>
+    <div id="app" class="pp-shell">
+      <header class="pp-top">
+        <div class="pp-brand">
+          <span class="pp-logo">🎨</span>
+          <strong>PIXEL PAINT</strong>
+        </div>
+        <div class="pp-top-actions">
+          <button id="btn-size" class="pp-chip" type="button">16×16</button>
+          <button id="btn-grid" class="pp-chip active" type="button">#</button>
+          <button id="btn-mirror" class="pp-chip" type="button" title="좌우 대칭">🪞</button>
+          <button id="btn-share" class="pp-chip" type="button">📤</button>
+        </div>
+      </header>
+
+      <main class="pp-stage">
+        <div class="pp-board-wrap">
+          <canvas id="pp-canvas"></canvas>
+        </div>
+      </main>
+
+      <section class="pp-controls">
+        <div class="pp-tools">
+          <button type="button" class="pp-tool active" data-tool="pen">✏️ <span data-k="pen">펜</span></button>
+          <button type="button" class="pp-tool" data-tool="fill">🪣 <span data-k="fill">채우기</span></button>
+          <button type="button" class="pp-tool" data-tool="eraser">🧹 <span data-k="eraser">지우개</span></button>
+          <button type="button" class="pp-tool" data-tool="pick">💧 <span data-k="pick">스포이드</span></button>
+          <button id="btn-undo" type="button" class="pp-tool" title="실행 취소">↩️</button>
+          <button id="btn-redo" type="button" class="pp-tool" title="다시 실행">↪️</button>
+        </div>
+
+        <div class="pp-pal-bar">
+          <div class="pp-pal-tabs" id="pp-pal-tabs">
+            <button type="button" class="pp-ptab active" data-pal="retro">Retro</button>
+            <button type="button" class="pp-ptab" data-pal="pastel">Pastel</button>
+            <button type="button" class="pp-ptab" data-pal="gb">GB-4</button>
+          </div>
+          <label class="pp-color-pick">
+            <input id="pp-custom-color" type="color" value="#6366f1" />
+            <span>+</span>
+          </label>
+        </div>
+
+        <div class="pp-swatches" id="pp-swatches"></div>
+
+        <div class="pp-bottom">
+          <button id="btn-clear" type="button" class="pp-btn-ghost">🗑️ 비우기</button>
+          <button id="btn-save" type="button" class="pp-btn-primary">💾 PNG 저장</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

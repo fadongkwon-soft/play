@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-studio","name":"파동권 스튜디오","nameEn":"FDK Studio","playUrl":"","tossUrl":"","playQrUrl":"","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-studio/">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#14131a" />
+    <title>레트로 네컷 — Retro 4-Cut</title>
+    <script src="../../hub-env.js" data-hub-game="retro-photobooth" data-hub-page="retro-photobooth" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-Dilbi0EZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Duim3dil.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app" class="pb-shell">
+      <header class="pb-top">
+        <div class="pb-brand">
+          <span class="pb-dot"></span>
+          <strong id="pb-title">RETRO 4-CUT</strong>
+        </div>
+        <div class="pb-actions">
+          <button id="btn-flip" class="pb-chip" type="button">🔄</button>
+          <button id="btn-layout" class="pb-chip" type="button">1×4</button>
+          <label class="pb-chip" for="pb-upload">📁</label>
+          <button id="btn-share" class="pb-chip" type="button">📤</button>
+          <input id="pb-upload" type="file" accept="image/*" multiple hidden />
+        </div>
+      </header>
+
+      <main class="pb-stage">
+        <div id="pb-cam-view" class="pb-view">
+          <div class="pb-preview-box">
+            <video id="pb-video" autoplay playsinline muted></video>
+            <div id="pb-countdown" class="pb-countdown hidden">3</div>
+            <div id="pb-flash" class="pb-flash"></div>
+            <div id="pb-empty" class="pb-empty">
+              <div class="pb-empty-ico">🎞️</div>
+              <h2 id="pb-empty-title">레트로 네컷 포토부스</h2>
+              <p id="pb-empty-desc">카메라로 3초마다 4컷 연속 촬영하거나, 사진 4장을 불러와 나만의 네컷 프레임을 만들어 보세요.</p>
+              <div class="pb-empty-btns">
+                <button id="btn-start-cam" class="pb-primary" type="button">📷 카메라 켜기</button>
+                <label class="pb-secondary" for="pb-upload">📁 사진 불러오기</label>
+              </div>
+              <p id="pb-err" class="pb-err hidden"></p>
+              <button id="btn-settings" class="pb-secondary hidden" type="button">⚙️ 앱 설정 열기</button>
+            </div>
+          </div>
+
+          <div class="pb-slots" id="pb-slots">
+            <button type="button" class="pb-slot" data-idx="0"><span>1</span></button>
+            <button type="button" class="pb-slot" data-idx="1"><span>2</span></button>
+            <button type="button" class="pb-slot" data-idx="2"><span>3</span></button>
+            <button type="button" class="pb-slot" data-idx="3"><span>4</span></button>
+          </div>
+        </div>
+
+        <div id="pb-result-view" class="pb-result hidden">
+          <canvas id="pb-out-canvas"></canvas>
+        </div>
+      </main>
+
+      <section class="pb-controls">
+        <div class="pb-row" id="pb-filters">
+          <button type="button" class="pb-pill active" data-filter="none">원본</button>
+          <button type="button" class="pb-pill" data-filter="film">필름</button>
+          <button type="button" class="pb-pill" data-filter="bw">흑백</button>
+          <button type="button" class="pb-pill" data-filter="sepia">세피아</button>
+        </div>
+
+        <div class="pb-row" id="pb-frames">
+          <button type="button" class="pb-swatch active" data-frame="black" style="--sw:#18181b">블랙</button>
+          <button type="button" class="pb-swatch" data-frame="cream" style="--sw:#f5efe6;color:#1c1917">크림</button>
+          <button type="button" class="pb-swatch" data-frame="pink" style="--sw:#fb7185">Y2K 핑크</button>
+          <button type="button" class="pb-swatch" data-frame="receipt" style="--sw:#e7e5e4;color:#1c1917">영수증</button>
+          <button type="button" class="pb-swatch" data-frame="mint" style="--sw:#2dd4bf;color:#0f172a">민트</button>
+        </div>
+
+        <div class="pb-caption-row">
+          <input id="pb-caption" type="text" maxlength="28" placeholder="하단 문구 (예: TODAY'S MEMORY)" />
+          <button id="btn-stamp" type="button" class="pb-chip active">📅</button>
+        </div>
+
+        <div class="pb-bottom-bar" id="pb-cam-bar">
+          <button id="btn-clear" type="button" class="pb-secondary">초기화</button>
+          <button id="btn-shoot-auto" type="button" class="pb-primary">⏱️ 4컷 자동 촬영</button>
+          <button id="btn-shoot-one" type="button" class="pb-secondary">📸 1컷</button>
+        </div>
+
+        <div class="pb-bottom-bar hidden" id="pb-res-bar">
+          <button id="btn-back-edit" type="button" class="pb-secondary">← 다시 찍기</button>
+          <button id="btn-save" type="button" class="pb-primary">💾 네컷 저장</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
