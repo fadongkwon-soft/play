@@ -1,6 +1,6 @@
 {
   "hub": "arcade",
-  "builtAt": "2026-12-26T12:16:39.737Z",
+  "builtAt": "2026-12-26T13:09:17.654Z",
   "bridge": false,
   "pages": [
     {
@@ -61,11 +61,6 @@
     {
       "page": "fortune-tycoon",
       "game": "fortune-tycoon",
-      "mode": "production"
-    },
-    {
-      "page": "snapwake",
-      "game": "snapwake",
       "mode": "production"
     }
   ]

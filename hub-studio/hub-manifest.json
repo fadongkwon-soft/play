@@ -1,6 +1,6 @@
 {
   "hub": "studio",
-  "builtAt": "2026-12-26T13:06:31.879Z",
+  "builtAt": "2026-12-26T13:09:09.009Z",
   "bridge": false,
   "pages": [
     {
@@ -36,6 +36,11 @@
     {
       "page": "tukmemo",
       "game": "tukmemo",
+      "mode": "production"
+    },
+    {
+      "page": "snapwake",
+      "game": "snapwake",
       "mode": "production"
     }
   ]
