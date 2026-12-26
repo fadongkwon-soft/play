@@ -10,8 +10,8 @@
     <meta name="theme-color" content="#0f1018" />
     <title>AI 관상 · 손금</title>
     <script src="../../hub-env.js" data-hub-game="face-fortune" data-hub-page="face-fortune" data-hub-home="../../index.html"></script>
-    <script type="module" crossorigin src="./assets/index-B_FPlNGc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CshQc5iz.css">
+    <script type="module" crossorigin src="./assets/index-Cjg0yxNM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CT53GzYD.css">
   <link rel="icon" href="data:,"></head>
   <body>
     <div id="app">
@@ -45,7 +45,10 @@
 
         <!-- 단일 사진 모드 액션 -->
         <div class="action-box" id="single-actions">
-          <button type="button" class="btn primary" id="btn-pick-photo">📷 사진 선택 / 촬영하기</button>
+          <div class="photo-btn-row">
+            <button type="button" class="btn primary" id="btn-take-photo">📸 카메라 촬영</button>
+            <button type="button" class="btn secondary" id="btn-pick-photo">🖼️ 사진 선택</button>
+          </div>
         </div>
 
         <!-- 2인 궁합 모드 액션 -->
@@ -57,6 +60,7 @@
           <button type="button" class="btn primary" id="btn-run-compat" disabled>✨ 두 분의 관상 궁합 보기</button>
         </div>
 
+        <input type="file" id="file-input-cam" accept="image/*" capture="user" hidden />
         <input type="file" id="file-input" accept="image/*" hidden />
         <input type="file" id="file-input-a" accept="image/*" hidden />
         <input type="file" id="file-input-b" accept="image/*" hidden />
