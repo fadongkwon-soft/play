@@ -9,10 +9,9 @@
     />
     <meta name="theme-color" content="#101116" />
     <title>한글 연금술</title>
-    <script src="../../toss-bridge.js"></script>
     <script src="../../hub-env.js" data-hub-game="hangul-alchemy" data-hub-page="hangul-alchemy" data-hub-home="../../index.html"></script>
-    <script type="module" crossorigin src="./assets/index-FWWL7Zbe.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BciHJpAs.css">
+    <script type="module" crossorigin src="./assets/index-BftPe5i9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BX3soJQh.css">
   <link rel="icon" href="data:,"></head>
   <body>
     <div id="app">
@@ -22,6 +21,7 @@
         <div class="logo" aria-hidden="true"><span>ㄱ</span><span>ㅏ</span><span class="eq">→</span><span>가</span></div>
         <h1 class="title" id="title"></h1>
         <p class="dim tagline" id="tagline"></p>
+        <div class="rank-pill" id="home-rank"></div>
         <div class="start-row">
           <button class="btn daily-btn" id="btn-daily">
             <span id="daily-label"></span>
@@ -29,6 +29,10 @@
           </button>
           <button class="hearts-badge" id="hearts" type="button" hidden></button>
         </div>
+        <button class="btn speed-btn" id="btn-speed">
+          <span id="speed-label"></span>
+          <span class="daily-sub" id="speed-sub"></span>
+        </button>
         <button class="btn" id="btn-free"></button>
         <p class="dim free-sub" id="free-sub"></p>
         <div class="home-links">
@@ -46,28 +50,85 @@
             <div class="hud-title" id="hud-title"></div>
             <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
           </div>
+          <button class="cheat-btn" id="btn-cheat" type="button">📖</button>
           <button class="hint-btn" id="btn-hint"><span id="hint-label"></span></button>
         </div>
         <p class="ad-notice dim" id="hint-ad-notice" hidden></p>
+        <div class="speed-bar" id="speed-bar" hidden>
+          <div class="speed-stat"><span class="speed-timer" id="speed-timer">60.0s</span></div>
+          <div class="speed-target-wrap">
+            <span class="speed-target-lbl" id="speed-target-lbl"></span>
+            <span class="speed-target" id="speed-target"></span>
+          </div>
+          <button class="speed-skip" id="btn-speed-skip" type="button"></button>
+        </div>
+        <div class="bounty-card" id="bounty-card" hidden>
+          <div class="bounty-left">
+            <span class="bounty-tag" id="bounty-tag"></span>
+            <div class="bounty-chosung" id="bounty-chosung"></div>
+          </div>
+          <div class="bounty-actions">
+            <button class="bounty-act" id="btn-bounty-peek" type="button" title="글자 하나 보기">🔍</button>
+            <button class="bounty-act" id="btn-bounty-skip" type="button" title="다른 의뢰">🔄</button>
+          </div>
+        </div>
         <div class="targets" id="targets" hidden></div>
-        <div class="bench">
-          <button class="slot" id="slot-a"></button>
-          <span class="op">+</span>
-          <button class="slot" id="slot-b"></button>
-          <span class="op">=</span>
-          <div class="slot result" id="slot-r"></div>
+        <div class="bench-wrap" id="bench-wrap">
+          <div class="combo-badge" id="combo-badge" hidden></div>
+          <div class="bench">
+            <button class="slot" id="slot-a" type="button"></button>
+            <span class="op">+</span>
+            <button class="slot" id="slot-b" type="button"></button>
+            <span class="op">=</span>
+            <button class="slot result" id="slot-r" type="button"></button>
+          </div>
+          <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+          <div class="fx-pop" id="fx-pop" aria-hidden="true"></div>
         </div>
         <p class="msg" id="msg"></p>
+        <div class="inv-tools" id="inv-tools">
+          <div class="inv-tabs" id="inv-tabs">
+            <button class="inv-tab active" data-tab="all" type="button"></button>
+            <button class="inv-tab" data-tab="jamo" type="button"></button>
+            <button class="inv-tab" data-tab="syllable" type="button"></button>
+            <button class="inv-tab" data-tab="piece" type="button"></button>
+            <button class="inv-tab" data-tab="word" type="button"></button>
+          </div>
+          <button class="inv-toggle" id="btn-hide-done" type="button"></button>
+        </div>
         <div class="inv" id="inv"></div>
         <div class="overlay" id="chapter-overlay" hidden>
           <div class="overlay-card">
-            <div class="overlay-emoji">🎉</div>
+            <div class="overlay-emoji" id="chapter-emoji">🎉</div>
             <div class="overlay-title" id="chapter-title"></div>
             <p class="dim" id="chapter-desc"></p>
             <button class="btn" id="btn-chapter-ok"></button>
           </div>
         </div>
+        <div class="overlay" id="cheat-overlay" hidden>
+          <div class="overlay-card cheat-card">
+            <div class="overlay-title" id="cheat-title"></div>
+            <div class="cheat-body" id="cheat-body"></div>
+            <button class="btn" id="btn-cheat-ok"></button>
+          </div>
+        </div>
         <div class="toast" id="toast" hidden></div>
+      </section>
+
+      <section class="screen" data-screen="speed-result">
+        <h2 id="speed-res-title"></h2>
+        <div class="result-words" id="speed-res-words"></div>
+        <div class="card res-card">
+          <div class="row"><span class="dim" id="label-sp-score"></span><span class="big" id="sp-score"></span></div>
+          <div class="row"><span class="dim" id="label-sp-count"></span><span id="sp-count"></span></div>
+          <div class="row"><span class="dim" id="label-sp-combo"></span><span id="sp-combo"></span></div>
+          <div class="row" id="sp-best-row" hidden><span class="record" id="sp-best"></span></div>
+        </div>
+        <button class="btn speed-btn" id="btn-sp-retry"></button>
+        <div class="result-actions">
+          <button class="btn secondary" id="btn-sp-share"></button>
+          <button class="btn secondary" id="btn-sp-home"></button>
+        </div>
       </section>
 
       <section class="screen" data-screen="result">
@@ -105,6 +166,7 @@
         <div class="card">
           <div class="row"><span class="dim" id="label-found"></span><span id="st-found"></span></div>
           <div class="row"><span class="dim" id="label-st-moves"></span><span id="st-moves"></span></div>
+          <div class="row"><span class="dim" id="label-st-speed"></span><span id="st-speed"></span></div>
           <div class="row"><span class="dim" id="label-st-daily"></span><span id="st-daily"></span></div>
           <div class="row"><span class="dim" id="label-st-streak"></span><span id="st-streak"></span></div>
         </div>
