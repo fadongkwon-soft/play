@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>우리 애 커서 몇 cm?</title>
-    <script type="module" crossorigin src="./assets/index-YZhzZcdr.js"></script>
+    <script type="module" crossorigin src="./assets/index-BuafmUOR.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-B3c9r3Vj.css">
   </head>
   <body>
@@ -115,12 +115,16 @@
         <!-- On-Device Photo Ruler Pane -->
         <div id="photo-pane" class="card form-card" hidden>
           <p class="privacy-pill" id="photo-privacy"></p>
+          <input id="photo-input-cam" type="file" accept="image/*" capture="environment" hidden />
           <input id="photo-input" type="file" accept="image/*" hidden />
           <div id="photo-canvas-wrap" class="photo-canvas-wrap" hidden>
             <canvas id="photo-canvas"></canvas>
             <p class="dim-note" id="photo-guide"></p>
           </div>
-          <button id="btn-pick-photo" class="btn secondary" type="button"></button>
+          <div class="two-col">
+            <button id="btn-take-photo" class="btn primary" type="button"></button>
+            <button id="btn-pick-photo" class="btn secondary" type="button"></button>
+          </div>
 
           <div class="two-col">
             <label class="field">
