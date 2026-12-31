@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"bungeoppang-tycoon","name":"레트로 붕어빵 타이쿤","nameEn":"Bungeoppang Tycoon","playUrl":"","tossUrl":"","playQrUrl":"","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/bungeoppang-tycoon/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1c1410" />
+    <title>Bungeoppang Tycoon</title>
+    <script type="module" crossorigin src="./assets/index-Dfd0owQ5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CGihCXA0.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" aria-label="Sound">🔊</button>
+
+      <!-- 홈 화면 -->
+      <section class="screen active" data-screen="home">
+        <div class="stall-awning" aria-hidden="true"></div>
+        <div class="home-hero">
+          <div class="home-emblem" aria-hidden="true">
+            <svg viewBox="0 0 120 80" class="hero-fish">
+              <defs>
+                <linearGradient id="fishGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fde047" />
+                  <stop offset="55%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </linearGradient>
+              </defs>
+              <path d="M18 40 C26 15, 62 12, 86 28 L108 16 L102 40 L108 64 L86 52 C62 68, 26 65, 18 40 Z" fill="url(#fishGold)" stroke="#78350f" stroke-width="4" stroke-linejoin="round" />
+              <circle cx="36" cy="34" r="4" fill="#451a03" />
+              <path d="M48 25 C54 35, 54 45, 48 55" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round" />
+              <path d="M60 22 C66 34, 66 46, 60 58" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round" />
+              <path d="M72 25 C77 35, 77 45, 72 55" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h1 class="title" id="home-title"></h1>
+          <p class="dim tagline" id="home-tagline"></p>
+          <p class="home-best" id="home-best" hidden></p>
+        </div>
+
+        <div class="opts"></div>
+
+        <div class="start-row">
+          <button class="btn primary-cta" id="btn-start" type="button"></button>
+          <button class="btn secondary endless-btn" id="btn-endless" type="button"></button>
+        </div>
+
+        <div class="home-links">
+          <button class="btn secondary" id="btn-home-shop" type="button"></button>
+          <button class="btn secondary" id="btn-home-stats" type="button"></button>
+          <button class="btn secondary" id="btn-home-guide" type="button"></button>
+        </div>
+
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <!-- 게임 화면 -->
+      <section class="screen game-screen" data-screen="game">
+        <header class="hud">
+          <button class="hud-quit" id="btn-quit" type="button" aria-label="Quit">←</button>
+          <div class="hud-center">
+            <span class="hud-day" id="hud-day">DAY 1</span>
+            <span class="hud-timer" id="hud-timer">01:05</span>
+          </div>
+          <div class="hud-right">
+            <div class="hud-sales">
+              <b id="hud-revenue">₩0</b>
+              <small id="hud-goal">목표 ₩7,000</small>
+            </div>
+            <button class="hud-chip" id="btn-haptic" type="button">📳</button>
+          </div>
+        </header>
+
+        <!-- 피버 / 황금철판 상태 배너 + 부스트 & 보온 트레이 바 -->
+        <div class="status-strip">
+          <div class="combo-pill" id="combo-pill" hidden>0 콤보</div>
+          <div class="warmer-bar" id="warmer-bar">
+            <span class="warmer-lbl" id="lbl-warmer"></span>
+            <div class="warmer-slots" id="warmer-slots"></div>
+          </div>
+          <button class="boost-btn" id="btn-golden-boost" type="button"></button>
+        </div>
+
+        <div class="fever-banner" id="fever-banner" hidden></div>
+
+        <!-- 손님 대기열 -->
+        <div class="customer-row" id="customer-row"></div>
+
+        <!-- 붕어빵 철판 (6구 / 9구) -->
+        <div class="grill-frame" id="grill-frame">
+          <div class="grill-grid" id="grill-grid"></div>
+        </div>
+
+        <!-- 속재료 팔레트 -->
+        <div class="filling-bar" id="filling-bar"></div>
+
+        <div class="toast" id="toast" hidden></div>
+      </section>
+
+      <!-- 결과 / 정산 / 연장 모달 -->
+      <div class="sheet-backdrop" id="modal-result" hidden>
+        <div class="sheet-card">
+          <h3 id="res-title"></h3>
+          <div class="res-grid">
+            <div class="res-box">
+              <span id="lbl-res-rev"></span>
+              <b id="val-res-rev"></b>
+            </div>
+            <div class="res-box" id="box-res-goal">
+              <span id="lbl-res-goal"></span>
+              <b id="val-res-goal"></b>
+            </div>
+            <div class="res-box">
+              <span id="lbl-res-sold"></span>
+              <b id="val-res-sold"></b>
+            </div>
+            <div class="res-box">
+              <span id="lbl-res-perf"></span>
+              <b id="val-res-perf"></b>
+            </div>
+            <div class="res-box">
+              <span id="lbl-res-burnt"></span>
+              <b id="val-res-burnt"></b>
+            </div>
+            <div class="res-box">
+              <span id="lbl-res-combo"></span>
+              <b id="val-res-combo"></b>
+            </div>
+          </div>
+
+          <div class="res-actions" id="res-actions-settle">
+            <button type="button" class="btn primary-cta" id="btn-res-extend" hidden></button>
+            <button type="button" class="btn primary-cta" id="btn-res-double" hidden></button>
+            <button type="button" class="btn secondary" id="btn-res-collect"></button>
+          </div>
+
+          <div class="res-actions" id="res-actions-after" hidden>
+            <button type="button" class="btn primary-cta" id="btn-res-next"></button>
+            <div class="result-actions">
+              <button type="button" class="btn secondary" id="btn-res-shop"></button>
+              <button type="button" class="btn secondary" id="btn-res-home"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 포장마차 업그레이드 상점 모달 -->
+      <div class="sheet-backdrop" id="modal-shop" hidden>
+        <div class="sheet-card tall">
+          <div class="sheet-head">
+            <h3 id="shop-title"></h3>
+            <span class="shop-money-pill" id="shop-money"></span>
+          </div>
+          <div class="shop-list" id="shop-list"></div>
+          <button type="button" class="btn secondary" id="btn-shop-close"></button>
+        </div>
+      </div>
+
+      <!-- 영업 기록 모달 -->
+      <div class="sheet-backdrop" id="modal-stats" hidden>
+        <div class="sheet-card tall">
+          <h3 id="stats-title"></h3>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div class="stats-footer">
+            <button type="button" class="btn danger small-btn" id="btn-reset"></button>
+            <button type="button" class="btn secondary" id="btn-stats-close"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 굽는 법 모달 -->
+      <div class="sheet-backdrop" id="modal-guide" hidden>
+        <div class="sheet-card">
+          <h3 id="guide-title"></h3>
+          <ul class="guide-list" id="guide-list"></ul>
+          <p class="dim guide-hint" id="guide-key-hint"></p>
+          <button type="button" class="btn primary-cta" id="btn-guide-close"></button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 {
   "hub": "arcade",
-  "builtAt": "2026-12-31T07:01:36.268Z",
+  "builtAt": "2026-12-31T07:37:28.914Z",
   "bridge": false,
   "pages": [
     {
@@ -66,6 +66,11 @@
     {
       "page": "sword-forge",
       "game": "sword-forge",
+      "mode": "production"
+    },
+    {
+      "page": "bungeoppang-tycoon",
+      "game": "bungeoppang-tycoon",
       "mode": "production"
     }
   ]
