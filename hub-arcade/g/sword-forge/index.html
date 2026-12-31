@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"hub-arcade","name":"파동권 오락실","nameEn":"FDK Arcade","playUrl":"https://play.google.com/store/apps/details?id=com.fadongkwon.hub_arcade","tossUrl":"https://fadongkwon.com/toss/hub-arcade/","playQrUrl":"/assets/img/play-qr/hub-arcade.png","tossQrUrl":"/assets/img/toss-qr/hub-arcade.png"};</script><link rel="canonical" href="https://fadongkwon.com/play/hub-arcade/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d0f16" />
+    <title>Forge +30</title>
+    <script src="../../hub-env.js" data-hub-game="sword-forge" data-hub-page="sword-forge" data-hub-home="../../index.html"></script>
+    <script type="module" crossorigin src="./assets/index-B7Vcfn59.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DS1Jcj7W.css">
+  <link rel="icon" href="data:,"></head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" data-i-aria="soundAria">🔊</button>
+
+      <!-- 홈 화면 -->
+      <section class="screen active" data-screen="home">
+        <div class="home-emblem" aria-hidden="true">⚔️</div>
+        <h1 class="title" id="home-title"></h1>
+        <p class="dim tagline" id="home-tagline"></p>
+        <p class="home-best" id="home-best" hidden></p>
+        <div class="opts"></div>
+        <button class="btn forge-cta" id="btn-start"></button>
+        <div class="home-links">
+          <button class="btn secondary" id="btn-home-codex" type="button"></button>
+          <button class="btn secondary" id="btn-home-rates" type="button"></button>
+          <button class="btn secondary" id="btn-home-stats" type="button"></button>
+        </div>
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <!-- 메인 대장간 화면 -->
+      <section class="screen game-screen" data-screen="game">
+        <header class="hud">
+          <button class="hud-quit" id="btn-quit" type="button" data-i-aria="quitAria">←</button>
+          <div class="hud-resources">
+            <button class="res-chip gold-chip" id="btn-gold-chip" type="button">
+              <span class="res-ico">🪙</span>
+              <b id="hud-gold">500</b>
+            </button>
+            <button class="res-chip scroll-chip" id="btn-scroll-chip" type="button">
+              <span class="res-ico">📜</span>
+              <b id="hud-scrolls">2</b>
+              <span class="res-plus">+</span>
+            </button>
+          </div>
+          <button class="hud-chip" id="btn-haptic" type="button">📳</button>
+        </header>
+
+        <!-- 검 스테이지 (Canvas) -->
+        <div class="stage-wrap">
+          <div class="sword-badge">
+            <span class="lv-pill" id="sword-lv">+0</span>
+            <span class="tier-name" id="sword-name"></span>
+          </div>
+          <canvas id="forge-canvas"></canvas>
+          <div class="outcome-banner" id="outcome-banner" hidden></div>
+        </div>
+
+        <!-- 현재 단계 확률 바 -->
+        <div class="rates-strip" id="rates-strip">
+          <div class="rate-cell good"><span id="lbl-suc"></span><b id="val-suc">95%</b></div>
+          <div class="rate-cell"><span id="lbl-keep"></span><b id="val-keep">5%</b></div>
+          <div class="rate-cell warn"><span id="lbl-down"></span><b id="val-down">0%</b></div>
+          <div class="rate-cell bad"><span id="lbl-brk"></span><b id="val-brk">0%</b></div>
+        </div>
+
+        <!-- 파괴 방지 & 자동 강화 컨트롤 -->
+        <div class="controls-card">
+          <div class="ctrl-row">
+            <label class="toggle-chip" id="protect-wrap">
+              <input type="checkbox" id="chk-protect" />
+              <span class="toggle-txt">
+                <b id="lbl-protect"></b>
+                <small id="val-protect-need"></small>
+              </span>
+            </label>
+            <button class="mini-action-btn" id="btn-shop" type="button"></button>
+          </div>
+
+          <div class="ctrl-row auto-row">
+            <div class="target-stepper">
+              <span class="dim" id="lbl-target"></span>
+              <button type="button" class="step-btn" id="btn-target-minus">−</button>
+              <b id="val-target">+10</b>
+              <button type="button" class="step-btn" id="btn-target-plus">+</button>
+            </div>
+            <label class="auto-sell-chk">
+              <input type="checkbox" id="chk-auto-sell" />
+              <span id="lbl-auto-sell"></span>
+            </label>
+            <button type="button" class="auto-btn" id="btn-auto"></button>
+          </div>
+        </div>
+
+        <!-- 메인 액션 버튼 -->
+        <div class="action-bar">
+          <button type="button" class="btn enhance-btn" id="btn-enhance">
+            <span class="enh-title" id="enh-title"></span>
+            <span class="enh-cost" id="enh-cost"></span>
+          </button>
+          <button type="button" class="btn secondary sell-btn" id="btn-sell"></button>
+        </div>
+
+        <!-- 파산/부족 시 빠른 구제 행 -->
+        <div class="rescue-row" id="rescue-row" hidden>
+          <button type="button" class="btn rescue-btn" id="btn-scrap" hidden></button>
+          <button type="button" class="btn rescue-btn ad" id="btn-quick-ad-gold" hidden></button>
+          <button type="button" class="btn rescue-btn ad" id="btn-quick-ad-scroll" hidden></button>
+        </div>
+
+        <!-- 하단 메뉴 바 -->
+        <nav class="bottom-nav">
+          <button type="button" class="nav-btn" id="nav-codex"></button>
+          <button type="button" class="nav-btn" id="nav-rates"></button>
+          <button type="button" class="nav-btn" id="nav-stats"></button>
+          <button type="button" class="nav-btn" id="nav-share"></button>
+        </nav>
+
+        <div class="toast" id="toast" hidden></div>
+      </section>
+
+      <!-- 파괴 복구 모달 (+10 이상 파괴 시 1회 한정) -->
+      <div class="sheet-backdrop" id="modal-recover" hidden>
+        <div class="sheet-card">
+          <div class="sheet-icon">💥</div>
+          <h3 id="rec-title"></h3>
+          <p class="dim" id="rec-body"></p>
+          <button type="button" class="btn forge-cta" id="btn-rec-ad"></button>
+          <button type="button" class="btn secondary" id="btn-rec-skip"></button>
+        </div>
+      </div>
+
+      <!-- 판매 2배 모달 -->
+      <div class="sheet-backdrop" id="modal-sell" hidden>
+        <div class="sheet-card">
+          <div class="sheet-icon">🪙</div>
+          <h3 id="sell-modal-title"></h3>
+          <p class="dim" id="sell-modal-body"></p>
+          <button type="button" class="btn forge-cta" id="btn-sell-ad"></button>
+          <button type="button" class="btn secondary" id="btn-sell-normal"></button>
+          <button type="button" class="btn ghost" id="btn-sell-cancel"></button>
+        </div>
+      </div>
+
+      <!-- 대장간 상점 모달 -->
+      <div class="sheet-backdrop" id="modal-shop" hidden>
+        <div class="sheet-card">
+          <h3 id="shop-title"></h3>
+          <div class="shop-list">
+            <button type="button" class="btn secondary shop-item" id="btn-buy-1"></button>
+            <button type="button" class="btn secondary shop-item" id="btn-buy-5"></button>
+            <button type="button" class="btn forge-cta shop-item" id="btn-shop-ad-scroll"></button>
+            <button type="button" class="btn forge-cta shop-item" id="btn-shop-ad-gold"></button>
+          </div>
+          <button type="button" class="btn ghost" id="btn-shop-close"></button>
+        </div>
+      </div>
+
+      <!-- 검 진화 도감 모달 -->
+      <div class="sheet-backdrop" id="modal-codex" hidden>
+        <div class="sheet-card tall">
+          <h3 id="codex-title"></h3>
+          <div class="codex-grid" id="codex-grid"></div>
+          <button type="button" class="btn secondary" id="btn-codex-close"></button>
+        </div>
+      </div>
+
+      <!-- 전체 확률표 모달 -->
+      <div class="sheet-backdrop" id="modal-rates" hidden>
+        <div class="sheet-card tall">
+          <h3 id="rates-title"></h3>
+          <div class="rates-table-wrap">
+            <table class="rates-table">
+              <thead>
+                <tr>
+                  <th id="th-lv"></th>
+                  <th id="th-suc"></th>
+                  <th id="th-keep"></th>
+                  <th id="th-down"></th>
+                  <th id="th-brk"></th>
+                  <th id="th-scr"></th>
+                </tr>
+              </thead>
+              <tbody id="rates-tbody"></tbody>
+            </table>
+          </div>
+          <button type="button" class="btn secondary" id="btn-rates-close"></button>
+        </div>
+      </div>
+
+      <!-- 기록 및 업적 모달 -->
+      <div class="sheet-backdrop" id="modal-stats" hidden>
+        <div class="sheet-card tall">
+          <h3 id="stats-title"></h3>
+          <div class="stats-grid" id="stats-grid"></div>
+          <h4 class="sub-heading" id="ach-title"></h4>
+          <div class="ach-list" id="ach-list"></div>
+          <div class="stats-footer">
+            <button type="button" class="btn danger small-btn" id="btn-reset"></button>
+            <button type="button" class="btn secondary" id="btn-stats-close"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

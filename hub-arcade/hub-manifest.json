@@ -1,6 +1,6 @@
 {
   "hub": "arcade",
-  "builtAt": "2026-12-31T01:49:33.914Z",
+  "builtAt": "2026-12-31T01:53:18.250Z",
   "bridge": false,
   "pages": [
     {
@@ -61,6 +61,11 @@
     {
       "page": "fortune-tycoon",
       "game": "fortune-tycoon",
+      "mode": "production"
+    },
+    {
+      "page": "sword-forge",
+      "game": "sword-forge",
       "mode": "production"
     }
   ]
