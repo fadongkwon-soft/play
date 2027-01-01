@@ -10,8 +10,8 @@
     <meta name="theme-color" content="#ff7eb6" />
     <title>Arcade Claw Machine</title>
     <script src="../../hub-env.js" data-hub-game="claw-machine" data-hub-page="claw-machine" data-hub-home="../../index.html"></script>
-    <script type="module" crossorigin src="./assets/index-DmxFvlpG.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CjlhvNm0.css">
+    <script type="module" crossorigin src="./assets/index-alI8xfl8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DSWr1Bfq.css">
   <link rel="icon" href="data:,"></head>
   <body>
     <div id="app">
@@ -21,7 +21,7 @@
       <section class="screen active" data-screen="home">
         <div class="marquee-bar" aria-hidden="true">
           <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-          <span class="marquee-tag">CLAW ARCADE</span>
+          <span class="marquee-tag">3D CLAW ARCADE</span>
           <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         </div>
 
@@ -72,7 +72,7 @@
         <div class="promo" id="promo"></div>
       </section>
 
-      <!-- 게임 화면 -->
+      <!-- 3D 게임 화면 -->
       <section class="screen game-screen" data-screen="game">
         <header class="hud">
           <button class="hud-quit" id="btn-quit" type="button" aria-label="Quit">←</button>
@@ -93,30 +93,37 @@
           </div>
         </header>
 
-        <!-- 머신 캐비닛 -->
+        <!-- 3D 머신 캐비닛 -->
         <div class="cabinet-wrap" id="cabinet-wrap">
           <div class="cabinet-sign" id="cabinet-sign">
-            <span class="sign-dot"></span>
-            <span id="sign-text">ARCADE CLAW</span>
+            <span class="sign-left">
+              <span class="sign-dot"></span>
+              <span id="sign-text">ARCADE CLAW 3D</span>
+            </span>
             <span class="regen-tag" id="hud-regen"></span>
-            <span class="sign-dot"></span>
+            <button class="cam-btn" id="btn-cam" type="button">🎥 정면</button>
           </div>
           <div class="canvas-stage" id="canvas-stage">
             <canvas id="claw-canvas"></canvas>
           </div>
         </div>
 
-        <!-- 조작부 + 보상형 광고 훅 바 -->
+        <!-- 3D 4방향 아케이드 조작부 + 보상형 광고 훅 바 -->
         <div class="control-deck">
           <div class="action-hooks">
             <button class="hook-btn super-btn" id="btn-super-grip" type="button"></button>
             <button class="hook-btn leg-btn" id="btn-refill-leg" type="button"></button>
             <button class="hook-btn free-btn" id="btn-refill-free" type="button"></button>
           </div>
-          <div class="arcade-controls">
-            <button class="dir-btn" id="btn-left" type="button" aria-label="Move Left">◀</button>
-            <button class="drop-btn" id="btn-drop" type="button"></button>
-            <button class="dir-btn" id="btn-right" type="button" aria-label="Move Right">▶</button>
+          <div class="arcade-deck-3d">
+            <div class="dpad" aria-label="Crane Direction">
+              <button class="dir-btn d-up" id="btn-up" type="button" aria-label="Move Back">▲</button>
+              <button class="dir-btn d-left" id="btn-left" type="button" aria-label="Move Left">◀</button>
+              <div class="dpad-center" aria-hidden="true"></div>
+              <button class="dir-btn d-right" id="btn-right" type="button" aria-label="Move Right">▶</button>
+              <button class="dir-btn d-down" id="btn-down" type="button" aria-label="Move Front">▼</button>
+            </div>
+            <button class="drop-btn-3d" id="btn-drop" type="button"></button>
           </div>
         </div>
 
