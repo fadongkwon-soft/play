@@ -8,4 +8,10 @@
   function clean(o) { var r = {}; for (var k in o || {}) if (o[k]) r[k] = o[k]; return r; }
   var ads = clean(C.ads); var per = clean((C.adsByGame || {})[g]); for (var k in per) ads[k] = per[k];
   window.__HUB__ = { id: C.id, game: g, page: s.getAttribute('data-hub-page') || g, home: s.getAttribute('data-hub-home') || '../../index.html', ads: ads };
+  if (window.TossAdsBridge) {
+    window.__HUB__.tossNongame = true;
+    var st = document.createElement('style');
+    st.textContent = ".hud-quit,#btn-quiz-quit,#btn-history-back,#btn-stats-back,#btn-history-quit,#btn-stats-quit,#btn-dex-back,#btn-rules-back,#btn-records-back{display:none!important}";
+    (document.head || document.documentElement).appendChild(st);
+  }
 })();
