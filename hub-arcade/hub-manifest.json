@@ -1,6 +1,6 @@
 {
   "hub": "arcade",
-  "builtAt": "2026-12-31T09:10:14.371Z",
+  "builtAt": "2027-01-01T15:01:24.225Z",
   "bridge": false,
   "pages": [
     {
@@ -76,6 +76,11 @@
     {
       "page": "claw-machine",
       "game": "claw-machine",
+      "mode": "production"
+    },
+    {
+      "page": "parking-master",
+      "game": "parking-master",
       "mode": "production"
     }
   ]

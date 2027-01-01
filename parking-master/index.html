@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- web-play-inject --><script>window.__miniPortal='web-demo';window.__miniWebApp={"id":"parking-master","name":"주차의 달인","nameEn":"Parking Master","playUrl":"","tossUrl":"","playQrUrl":"","tossQrUrl":""};</script><link rel="canonical" href="https://fadongkwon.com/play/parking-master/">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Parking Master</title>
+    <script type="module" crossorigin src="./assets/index-4R0TzNjQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Joj3rzJW.css">
+  </head>
+  <body>
+    <div id="app">
+      <button class="icon-btn" id="btn-sound" type="button" aria-label="Sound">🔊</button>
+
+      <!-- 홈 화면 -->
+      <section class="screen active" data-screen="home">
+        <div class="home-hero">
+          <div class="home-emblem" aria-hidden="true">
+            <svg viewBox="0 0 120 88" class="hero-svg">
+              <rect x="8" y="8" width="104" height="72" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="3" />
+              <rect x="18" y="16" width="84" height="56" rx="8" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 4" />
+              <text x="28" y="53" fill="#facc15" font-size="28" font-weight="900" font-family="system-ui,sans-serif">P</text>
+              <g transform="translate(76, 44) rotate(-90)">
+                <rect x="-24" y="-13" width="48" height="26" rx="7" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5" />
+                <rect x="-12" y="-9.5" width="24" height="19" rx="4" fill="#0f172a" opacity="0.82" />
+                <rect x="-6" y="-7" width="13" height="14" rx="3" fill="#e0f2fe" />
+                <rect x="21" y="-9" width="3" height="5" fill="#fef08a" />
+                <rect x="21" y="4" width="3" height="5" fill="#fef08a" />
+                <rect x="-24" y="-9" width="3" height="5" fill="#ef4444" />
+                <rect x="-24" y="4" width="3" height="5" fill="#ef4444" />
+              </g>
+            </svg>
+          </div>
+          <h1 class="title" id="home-title">Parking Master</h1>
+          <p class="dim tagline" id="home-tagline"></p>
+          <p class="home-progress" id="home-progress"></p>
+        </div>
+
+        <div class="opts">
+          <button class="opt-chip" id="btn-ctrl-mode" type="button"></button>
+          <button class="opt-chip" id="btn-haptic" type="button"></button>
+        </div>
+
+        <div class="start-row">
+          <button class="btn primary-cta" id="btn-start" type="button"></button>
+        </div>
+
+        <div class="home-links">
+          <button class="btn secondary" id="btn-home-stages" type="button"></button>
+          <button class="btn secondary" id="btn-home-garage" type="button"></button>
+          <button class="btn secondary" id="btn-home-guide" type="button"></button>
+        </div>
+
+        <div class="promo" id="promo"></div>
+      </section>
+
+      <!-- 게임 화면 -->
+      <section class="screen game-screen" data-screen="game">
+        <header class="hud">
+          <button class="hud-quit" id="btn-quit" type="button" aria-label="Quit">←</button>
+          <div class="hud-pills">
+            <button class="hud-pill stage-pill" id="btn-hud-stages" type="button">
+              <b id="hud-stage">STG 1</b>
+              <span class="hud-theme-dot" id="hud-theme-dot"></span>
+            </button>
+            <div class="hud-pill stat-pill">
+              <span>⏱</span>
+              <b id="hud-time">0.0s</b>
+            </div>
+            <button class="hud-pill coin-pill" id="btn-hud-garage" type="button">
+              <span>🪙</span>
+              <b id="hud-coins">0</b>
+            </button>
+          </div>
+          <button class="hud-skip-btn" id="btn-hud-skip" type="button"></button>
+        </header>
+
+        <!-- 2D 탑뷰 캔버스 영역 -->
+        <div class="stage-wrap" id="stage-wrap">
+          <canvas id="parking-canvas"></canvas>
+          <div class="trial-badge" id="trial-badge" hidden></div>
+          <button class="mini-reset-btn" id="btn-quick-reset" type="button" aria-label="Restart">↻</button>
+        </div>
+
+        <!-- 하단 조작 데크: 좌측 스티어링(휠 또는 버튼) + 중앙 D/R 기어 + 우측 브레이크/엑셀 -->
+        <div class="control-deck">
+          <div class="steer-zone">
+            <!-- 스티어링 휠 모드 -->
+            <div class="wheel-wrap" id="wheel-wrap">
+              <div class="steering-wheel" id="steering-wheel" role="slider" aria-label="Steering Wheel">
+                <div class="wheel-rim"></div>
+                <div class="wheel-spoke-h"></div>
+                <div class="wheel-spoke-v"></div>
+                <div class="wheel-hub"></div>
+                <div class="wheel-marker"></div>
+              </div>
+            </div>
+            <!-- 버튼 모드 -->
+            <div class="steer-btns" id="steer-btns" hidden>
+              <button class="steer-btn" id="btn-steer-left" type="button" aria-label="Steer Left">◀</button>
+              <button class="steer-btn" id="btn-steer-right" type="button" aria-label="Steer Right">▶</button>
+            </div>
+          </div>
+
+          <!-- 기어 토글 (D / R) -->
+          <div class="gear-box" id="gear-box">
+            <button class="gear-btn active" id="btn-gear-d" type="button">D</button>
+            <button class="gear-btn" id="btn-gear-r" type="button">R</button>
+          </div>
+
+          <!-- 페달 (브레이크 / 엑셀) -->
+          <div class="pedal-zone">
+            <button class="pedal-btn brake-pedal" id="btn-brake" type="button">
+              <span class="pedal-grip"></span>
+              <span class="pedal-lbl" id="lbl-brake">BRAKE</span>
+            </button>
+            <button class="pedal-btn accel-pedal" id="btn-accel" type="button">
+              <span class="pedal-grip"></span>
+              <span class="pedal-lbl" id="lbl-accel">GAS</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" hidden></div>
+      </section>
+
+      <!-- 모달: 접촉 사고 / 3초 전 되감기 -->
+      <div class="modal-backdrop" id="modal-crash" hidden>
+        <div class="modal-card">
+          <div class="crash-ico">💥</div>
+          <h2 id="crash-title"></h2>
+          <p class="dim" id="crash-desc"></p>
+          <div class="modal-actions">
+            <button class="btn primary-cta" id="btn-crash-rewind" type="button"></button>
+            <button class="btn secondary" id="btn-crash-retry" type="button"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 모달: 스테이지 클리어 -->
+      <div class="modal-backdrop" id="modal-clear" hidden>
+        <div class="modal-card">
+          <div class="clear-stars" id="clear-stars">★★★</div>
+          <h2 id="clear-title"></h2>
+          <div class="clear-stats">
+            <div class="cs-item"><span id="cs-acc-lbl"></span><b id="cs-acc-val"></b></div>
+            <div class="cs-item"><span id="cs-time-lbl"></span><b id="cs-time-val"></b></div>
+            <div class="cs-item"><span id="cs-shift-lbl"></span><b id="cs-shift-val"></b></div>
+            <div class="cs-item"><span id="cs-coin-lbl"></span><b id="cs-coin-val"></b></div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn ad-cta" id="btn-clear-double" type="button"></button>
+            <div class="modal-row">
+              <button class="btn secondary" id="btn-clear-retry" type="button"></button>
+              <button class="btn primary-cta" id="btn-clear-next" type="button"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 모달: 80단계 코스 선택 -->
+      <div class="modal-backdrop" id="modal-stages" hidden>
+        <div class="modal-card modal-tall">
+          <div class="modal-head">
+            <h2 id="stages-title"></h2>
+            <button class="modal-x" id="btn-stages-close" type="button">✕</button>
+          </div>
+          <div class="theme-tabs" id="theme-tabs"></div>
+          <div class="stage-grid" id="stage-grid"></div>
+        </div>
+      </div>
+
+      <!-- 모달: 차고 (차량 7종) -->
+      <div class="modal-backdrop" id="modal-garage" hidden>
+        <div class="modal-card modal-tall">
+          <div class="modal-head">
+            <h2 id="garage-title"></h2>
+            <button class="modal-x" id="btn-garage-close" type="button">✕</button>
+          </div>
+          <div class="garage-meta" id="garage-meta"></div>
+          <div class="garage-list" id="garage-list"></div>
+        </div>
+      </div>
+
+      <!-- 모달: 주차 요령 -->
+      <div class="modal-backdrop" id="modal-guide" hidden>
+        <div class="modal-card">
+          <div class="modal-head">
+            <h2 id="guide-title"></h2>
+            <button class="modal-x" id="btn-guide-close" type="button">✕</button>
+          </div>
+          <ol class="guide-list" id="guide-list"></ol>
+          <p class="guide-key" id="guide-key"></p>
+          <button class="btn primary-cta" id="btn-guide-ok" type="button"></button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
